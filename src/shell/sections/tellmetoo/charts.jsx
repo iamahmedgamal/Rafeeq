@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { count, dayName } from './words'
 
-// Checked for colour blindness and for contrast on white. Order is fixed; red is kept for trouble and never used here.
-export const INK = ['#c98500', '#2a63d4', '#0f8a6a', '#8a4fbf']
-const REST = '#9a9a9a'
+// The values are in section.css, one set for each look, both checked for colour blindness and contrast. Order is fixed;
+// red is kept for trouble and never used here.
+export const INK = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)']
+const REST = 'var(--rest)'
 
 function useWidth() {
   const ref = useRef(null)
@@ -87,7 +88,7 @@ export function Lines({ title, days, series, height = 220, name = day => dayName
             )
           })}
           {shown && <line className="tmt-hair" x1={x(at)} x2={x(at)} y1={pad.top} y2={base} />}
-          {series.map(line => <circle key={line.field} cx={x(at ?? days.length - 1)} cy={y(days[at ?? days.length - 1][line.field])} r="4.5" fill={line.color} stroke="#fff" strokeWidth="2" />)}
+          {series.map(line => <circle key={line.field} cx={x(at ?? days.length - 1)} cy={y(days[at ?? days.length - 1][line.field])} r="4.5" fill={line.color} stroke="var(--card)" strokeWidth="2" />)}
         </svg>
       )}
       {shown && (

@@ -35,8 +35,8 @@ export default function People({ desk, origin, readOnly, start = '', open, tab, 
                 <button type="button" onClick={() => setOpen(user.id)}>
                   <span className="tmt-someone"><Face user={user} /><Name user={user} /><span><Marks user={user} /></span></span>
                   <span data-label="رسايل">{count(user.messages)}</span>
-                  <span data-label="متابعين">{count(user.followers)}</span>
-                  <span data-label="بلاغات" className={user.reports ? 'tmt-red' : undefined}>{count(user.reports)}</span>
+                  <span data-label="متابعين" data-none={!user.followers || undefined}>{count(user.followers)}</span>
+                  <span data-label="بلاغات" data-none={!user.reports || undefined} className={user.reports ? 'tmt-red' : undefined}>{count(user.reports)}</span>
                   <span data-label="ظهر">{user.seen ? ago(user.seen) : '—'}</span>
                   <span data-label="سجّل">{ago(user.created)}</span>
                 </button>

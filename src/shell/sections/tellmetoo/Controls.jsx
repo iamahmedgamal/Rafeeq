@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { useAction, useFetched } from './hooks'
-import { Confirm, Loading, Panel, Problem } from './parts'
+import { Confirm, Loading, Panel, Problem, Tabs } from './parts'
 import { NoticePlace, placeOf } from './Notices'
 import { THEMES, cairoClock, cairoTime, count, lines, noticeLink, versionName } from './words'
 
@@ -161,75 +161,105 @@ function Words({ title, about, words, readOnly, save }) {
 // How the line looks on the yellow first screen, so its length is judged before anyone sees it.
 const Poster = ({ text }) => <p className="tmt-poster tmt-wide" aria-hidden="true">{text || 'خلّي الناس تقولك اللي مش هتقوله في وشك'}</p>
 
-const FEATURES = [
+const TALK = [
   ['sending', 'إرسال الرسايل', 'الناس تقدر تبعت رسايل للصفحات.', 'كل الصفحات هتبطل تستقبل رسايل لحد ما تفتحه تاني.'],
   ['signups', 'الحسابات الجديدة', 'أي حد يقدر يعمل حساب.', 'محدش جديد هيعرف يسجّل. اللي عنده حساب هيفضل شغال عادي.'],
   ['pictures', 'رفع الصور', 'صورة البروفايل والرد بصورة. الصور القديمة بتفضل ظاهرة لو قفلته.'],
-  ['explore', 'Explore', 'صفحة اكتشاف الردود والناس.'],
-  ['likes', 'اللايكات', 'الإعجاب بالردود المنشورة.'],
-  ['follows', 'المتابعة', 'متابعة ناس جديدة.'],
   ['voice', 'الرد بالصوت', 'لمشتركين Plus.'],
+  ['promptLinks', 'لينكات بسؤال', 'صاحب الصفحة يعمل لينك لكل سؤال وينزّله ستوري.'],
+  ['storyTemplates', 'قوالب الستوري', 'أشكال جاهزة لصورة اللينك والردود.'],
+  ['support', 'رسايل الدعم', 'الناس تكتبلك من الإعدادات، وترد عليهم من صفحة الدعم.'],
+]
+const SOCIAL = [
+  ['explore', 'Explore', 'صفحة اكتشاف الردود والناس.'],
+  ['follows', 'المتابعة', 'متابعة ناس جديدة.'],
+  ['likes', 'اللايكات', 'الإعجاب بالردود المنشورة.'],
   ['reactions', 'التفاعل بالإيموجي', 'ضحك وتصفيق وغيره على الردود المنشورة.'],
   ['polls', 'الاستطلاعات', 'سؤال باختيارات أو صور، والتصويت مجهول.'],
-  ['support', 'رسايل الدعم', 'الناس تكتبلك من الإعدادات، وترد عليهم من صفحة الدعم.'],
-  ['crashes', 'تقارير الأعطال', 'التطبيق يبعتلك لو وقع، من غير بيانات اليوزر.'],
   ['randomAsk', 'سؤال لحد عشوائي', 'زرار بيفتح صفحة حد من اللي ظاهرين في Explore عشان تسأله.'],
-  ['storyTemplates', 'قوالب الستوري', 'أشكال جاهزة لصورة اللينك والردود.'],
   ['birthdays', 'عيد الميلاد', 'اللي يكتب يوم ميلاده بياخد تهنئة، ومحدش غيره بيشوفه.'],
-  ['photoCheck', 'مراجعة الصور', 'برنامج ببلاش بيبص على الصور المنشورة، واللي يشك فيها بتستخبى لحد قرارك.'],
-  ['holdFlagged', 'مراجعة الشتيمة', 'الرسايل اللي فيها شتيمة بتستنى قرارك يوم. لو قفلته بتروح للمتفلتر على طول.'],
 ]
 const HABITS = [
   ['daily', 'الأسئلة اليومية', 'سؤال جديد كل يوم لكل واحد من بنك الأسئلة.'],
   ['streak', 'الستريك', 'عدد الأيام ورا بعض اللي رد فيها على سؤال.'],
   ['streakAds', 'رجوع الستريك بإعلان', 'سيبه مقفول لحد ما الإعلانات تتركّب في التطبيق.'],
+]
+const REWARDS = [
   ['badges', 'الأوسمة', 'على الردود واللايكات والستريك والدعوات.'],
   ['visitors', 'عدد الزوار', 'صاحب Plus بيشوف كام حد فتح صفحته، من غير أسماء.'],
   ['invites', 'الدعوات', 'اللي يجيب صاحبه بياخد مكافأة أول ما صاحبه يرد على سؤال.'],
 ]
+const GUARDS = [
+  ['holdFlagged', 'مراجعة الشتيمة', 'الرسايل اللي فيها شتيمة بتستنى قرارك يوم. لو قفلته بتروح للمتفلتر على طول.'],
+  ['photoCheck', 'مراجعة الصور', 'برنامج ببلاش بيبص على الصور المنشورة، واللي يشك فيها بتستخبى لحد قرارك.'],
+]
+const REPORTING = [['crashes', 'تقارير الأعطال', 'التطبيق يبعتلك لو وقع، من غير بيانات اليوزر.']]
+const PAGES = [['features', 'المميزات'], ['look', 'الشكل والكلام'], ['guard', 'الحماية'], ['app', 'الحدود والتحديث']]
 
-export default function Controls({ desk, readOnly }) {
+export default function Controls({ desk, readOnly, tab, setTab }) {
   const { data: settings, failed, reload, set } = useFetched(useCallback(() => desk.settings(), [desk]))
   if (!settings) return failed ? <Problem retry={reload}>{failed}</Problem> : <Loading />
 
   const save = key => async value => { set(await desk.saveSettings({ [key]: value })) }
   const shared = key => ({ readOnly, save: save(key) })
+  const switches = list => list.filter(([key]) => key in settings).map(([key, title, about, warn]) => <Switch key={key} title={title} about={about} warn={warn} on={settings[key]} {...shared(key)} />)
+  // Typed again from the server's value after each save, so the box never shows a number that was not kept.
+  const amount = (key, title, about, low, high) => key in settings && <Amount key={`${key}${settings[key]}`} title={title} about={about} value={settings[key]} low={low} high={high} {...shared(key)} />
+  const words = (key, title, about) => settings[key] && <Words key={`${key}${settings[key].join('|')}`} title={title} about={about} words={settings[key]} {...shared(key)} />
+  const at = PAGES.some(([id]) => id === tab) ? tab : 'features'
   return (
     <>
+      <Tabs label="أقسام التحكم" tabs={PAGES} value={at} onChange={setTab} />
       <p className="tmt-soft">أي تغيير هنا بيوصل للموقع والتطبيق في خلال دقيقة، من غير تحديث.</p>
-      <div className="tmt-board tmt-controls">
-        <Panel title="تشغيل وقفل">{FEATURES.filter(([key]) => key in settings).map(([key, title, about, warn]) => <Switch key={key} title={title} about={about} warn={warn} on={settings[key]} {...shared(key)} />)}</Panel>
-        <Panel title="الستريك والمكافآت">
-          {HABITS.map(([key, title, about]) => <Switch key={key} title={title} about={about} on={settings[key]} {...shared(key)} />)}
-          <Amount key={`x${settings.streakMaxDays}`} title="أيام ينفع ترجع" about="لو فوّت أكتر من كده، الستريك مش بيرجع غير من عندك." value={settings.streakMaxDays} low={0} high={7} {...shared('streakMaxDays')} />
-          <Amount key={`z${settings.plusFreezes}`} title="أيام حماية مع Plus" about="في الشهر. بتتحسب لوحدها لما يفوّت يوم." value={settings.plusFreezes} low={0} high={10} {...shared('plusFreezes')} />
-          <Amount key={`i${settings.inviteFreezes}`} title="مكافأة الدعوة: أيام حماية" about="لكل صاحب سجّل ورد على سؤال." value={settings.inviteFreezes} low={0} high={5} {...shared('inviteFreezes')} />
-          <Amount key={`p${settings.invitePlusDays}`} title="مكافأة الدعوة: أيام Plus" about="0 يعني من غير Plus." value={settings.invitePlusDays} low={0} high={30} {...shared('invitePlusDays')} />
-        </Panel>
-        <div className="tmt-stack">
-          <Panel title="ألوان الصفحات"><p className="tmt-soft">الألوان اللي أصحاب الصفحات يقدروا يختاروا منها.</p><Colours themes={settings.themes} {...shared('themes')} /></Panel>
-          <Panel title="حدود">
-            <Amount key={`m${settings.maxMessage}`} title="أطول رسالة" about="عدد الحروف في الرسالة الواحدة." value={settings.maxMessage} low={50} high={500} {...shared('maxMessage')} />
-            <Amount key={`v${settings.voiceSeconds}`} title="أطول رد صوتي" about="بالثواني." value={settings.voiceSeconds} low={5} high={60} {...shared('voiceSeconds')} />
-            {'handleMin' in settings && <><Amount key={`hm${settings.handleMin}`} title="أقصر لينك" about="للحسابات الجديدة. اللي عنده أقصر بيفضل شغال." value={settings.handleMin} low={3} high={10} {...shared('handleMin')} />
-            <Amount key={`hx${settings.handleMax}`} title="أطول لينك" about="للحسابات الجديدة." value={settings.handleMax} low={12} high={24} {...shared('handleMax')} /></>}
-            <Amount key={`d${settings.sendsPerDay}`} title="رسايل الجهاز في اليوم" about="بعدها الجهاز بيستنى لبكرة." value={settings.sendsPerDay} low={5} high={500} {...shared('sendsPerDay')} />
-            <Amount key={`s${settings.autoStrikes}`} title="محاولات كلام ممنوع" about="لو جهاز وصل للعدد ده في يوم، بيقف يوم كامل." value={settings.autoStrikes} low={2} high={50} {...shared('autoStrikes')} />
-            <Amount key={`r${settings.autoReporters}`} title="ناس بلّغت عن نفس الجهاز" about="لو وصلوا للعدد ده في شهر، بيقف أسبوع." value={settings.autoReporters} low={2} high={50} {...shared('autoReporters')} />
+      {at === 'features' && (
+        <div className="tmt-board tmt-controls">
+          <Panel title="الحسابات والرسايل">{switches(TALK)}</Panel>
+          <Panel title="الاكتشاف والتفاعل">{switches(SOCIAL)}</Panel>
+          <Panel title="الأسئلة والستريك">
+            {switches(HABITS)}
+            {amount('streakMaxDays', 'أيام ينفع ترجع', 'لو فوّت أكتر من كده، الستريك مش بيرجع غير من عندك.', 0, 7)}
+            {amount('plusFreezes', 'أيام حماية مع Plus', 'في الشهر. بتتحسب لوحدها لما يفوّت يوم.', 0, 10)}
+          </Panel>
+          <Panel title="المكافآت">
+            {switches(REWARDS)}
+            {amount('inviteFreezes', 'مكافأة الدعوة: أيام حماية', 'لكل صاحب سجّل ورد على سؤال.', 0, 5)}
+            {amount('invitePlusDays', 'مكافأة الدعوة: أيام Plus', '0 يعني من غير Plus.', 0, 30)}
           </Panel>
         </div>
-        {'updateText' in settings && <Update key={`u${settings.minAndroid}${JSON.stringify(settings.updateText)}`} desk={desk} settings={settings} readOnly={readOnly} save={async changes => set(await desk.saveSettings(changes))} />}
-        <Both key={`h${JSON.stringify(settings.headline)}`} title="الجملة الرئيسية" about="الكلام الكبير في أول شاشة في الموقع والتطبيق." preview={Poster} max={60} put="انشر الجملة" take="رجّع الأصلية" now={settings.headline} {...shared('headline')} />
-        <div className="tmt-stack">
-        <Banner key={`n${JSON.stringify(settings.notice)}`} now={settings.notice} {...shared('notice')} />
-        <Both key={`q${JSON.stringify(settings.question)}`} title="سؤال مقترح للصفحات" about="التطبيق بيقترح على صاحب الصفحة سؤال يكتبه للناس. لو كتبت سؤال هنا، هيظهر هو الأول لحد ما تشيله." max={100} put="انشر السؤال" take="شيله" now={settings.question} {...shared('question')} />
+      )}
+      {at === 'look' && (
+        <div className="tmt-board tmt-controls">
+          <Both key={`h${JSON.stringify(settings.headline)}`} title="الجملة الرئيسية" about="الكلام الكبير في أول شاشة في الموقع والتطبيق." preview={Poster} max={60} put="انشر الجملة" take="رجّع الأصلية" now={settings.headline} {...shared('headline')} />
+          <Banner key={`n${JSON.stringify(settings.notice)}`} now={settings.notice} {...shared('notice')} />
+          <Both key={`q${JSON.stringify(settings.question)}`} title="سؤال مقترح للصفحات" about="التطبيق بيقترح على صاحب الصفحة سؤال يكتبه للناس. لو كتبت سؤال هنا، هيظهر هو الأول لحد ما تشيله." max={100} put="انشر السؤال" take="شيله" now={settings.question} {...shared('question')} />
+          <Panel title="ألوان الصفحات"><p className="tmt-soft">الألوان اللي أصحاب الصفحات يقدروا يختاروا منها.</p><Colours themes={settings.themes} {...shared('themes')} /></Panel>
         </div>
-        <div className="tmt-stack">
-        <Words key={`b${settings.blockWords.join('|')}`} title="كلمات بتمنع الرسالة" about="الرسالة اللي فيها كلمة من دول مش بتتبعت أصلًا. دي زيادة على القايمة الموجودة في السيرفر." words={settings.blockWords} {...shared('blockWords')} />
-        {settings.reservedNames && <Words key={`r${settings.reservedNames.join('|')}`} title="أسامي محدش ياخدها" about="زي اسم شركة أو حد مشهور. أسامي زي official وsupport وtellmetoo واللي شبههم محجوزة لوحدها، وإنت تقدر تدّيها لحد من صفحته." words={settings.reservedNames} {...shared('reservedNames')} />}
-        <Words key={`f${settings.filterWords.join('|')}`} title="كلمات محتاجة مراجعة" about="الرسالة بتقف في المراجعة لحد ما تقرر. لو المراجعة مقفولة، بتروح للمتفلتر." words={settings.filterWords} {...shared('filterWords')} />
+      )}
+      {at === 'guard' && (
+        <div className="tmt-board tmt-controls">
+          <Panel title="المراجعة قبل ما الناس تشوف">{switches(GUARDS)}</Panel>
+          <Panel title="وقف الأجهزة لوحده">
+            {amount('sendsPerDay', 'رسايل الجهاز في اليوم', 'بعدها الجهاز بيستنى لبكرة.', 5, 500)}
+            {amount('autoStrikes', 'محاولات كلام ممنوع', 'لو جهاز وصل للعدد ده في يوم، بيقف يوم كامل.', 2, 50)}
+            {amount('autoReporters', 'ناس بلّغت عن نفس الجهاز', 'لو وصلوا للعدد ده في شهر، بيقف أسبوع.', 2, 50)}
+          </Panel>
+          {words('blockWords', 'كلمات بتمنع الرسالة', 'الرسالة اللي فيها كلمة من دول مش بتتبعت أصلًا. دي زيادة على القايمة الموجودة في السيرفر.')}
+          {words('filterWords', 'كلمات محتاجة مراجعة', 'الرسالة بتقف في المراجعة لحد ما تقرر. لو المراجعة مقفولة، بتروح للمتفلتر.')}
         </div>
-      </div>
+      )}
+      {at === 'app' && (
+        <div className="tmt-board tmt-controls">
+          <Panel title="الحدود">
+            {amount('maxMessage', 'أطول رسالة', 'عدد الحروف في الرسالة الواحدة.', 50, 500)}
+            {amount('voiceSeconds', 'أطول رد صوتي', 'بالثواني.', 5, 60)}
+            {amount('handleMin', 'أقصر لينك', 'للحسابات الجديدة. اللي عنده أقصر بيفضل شغال.', 3, 10)}
+            {amount('handleMax', 'أطول لينك', 'للحسابات الجديدة.', 12, 24)}
+            {switches(REPORTING)}
+          </Panel>
+          {'updateText' in settings && <Update key={`u${settings.minAndroid}${JSON.stringify(settings.updateText)}`} desk={desk} settings={settings} readOnly={readOnly} save={async changes => set(await desk.saveSettings(changes))} />}
+          {words('reservedNames', 'أسامي محدش ياخدها', 'زي اسم شركة أو حد مشهور. أسامي زي official وsupport وtellmetoo واللي شبههم محجوزة لوحدها، وإنت تقدر تدّيها لحد من صفحته.')}
+        </div>
+      )}
     </>
   )
 }
