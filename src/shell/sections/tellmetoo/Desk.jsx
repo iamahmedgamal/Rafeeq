@@ -17,6 +17,7 @@ import Held from './Held'
 import Usage from './Usage'
 import Support from './Support'
 import Crashes from './Crashes'
+import Coins from './Coins'
 import Team from './Team'
 
 // In the order they are needed: what is happening, who is here, what is wrong, and how the app is set.
@@ -24,12 +25,12 @@ const GROUPS = [
   ['المتابعة', [['home', 'الرئيسية'], ['daily', 'الأرقام'], ['usage', 'الاستخدام']]],
   ['المحتوى', [['people', 'الناس'], ['answers', 'المنشور'], ['questions', 'بنك الأسئلة']]],
   ['الأمان', [['reports', 'البلاغات'], ['held', 'المراجعة'], ['bans', 'المحظورين'], ['support', 'الدعم']]],
-  ['التطبيق', [['notices', 'الإشعارات'], ['controls', 'التحكم'], ['crashes', 'الأعطال'], ['team', 'المشرفين'], ['log', 'السجل']]],
+  ['التطبيق', [['notices', 'الإشعارات'], ['controls', 'التحكم'], ['coins', 'العملات والهدايا'], ['crashes', 'الأعطال'], ['team', 'المشرفين'], ['log', 'السجل']]],
 ]
 const PAGES = GROUPS.flatMap(([, pages]) => pages)
 const known = PAGES.map(([id]) => id)
 // Which right opens each page. A page named after its right is not listed.
-const RIGHT = { home: 'numbers', daily: 'numbers', usage: 'numbers', answers: 'content', questions: 'content', reports: 'safety', held: 'safety', bans: 'safety', controls: 'app', crashes: 'app', team: 'owner', log: 'owner' }
+const RIGHT = { home: 'numbers', daily: 'numbers', usage: 'numbers', answers: 'content', questions: 'content', reports: 'safety', held: 'safety', bans: 'safety', controls: 'app', crashes: 'app', team: 'owner', coins: 'owner', log: 'owner' }
 
 // The page and the open person live after the # in the address, so a refresh, the Back button and a copied link all
 // land in the same place. The shell owns the path before it.
@@ -118,6 +119,7 @@ export default function Desk({ origin, site, getToken, readOnly }) {
           {page === 'bans' && <Bans {...shared} onUser={findUser} onOpen={openUser} />}
           {page === 'notices' && <Notices {...shared} key={place.find} start={place.find} onOpen={openUser} />}
           {page === 'controls' && <Controls {...shared} />}
+          {page === 'coins' && <Coins {...shared} onOpen={openUser} />}
           {page === 'crashes' && <Crashes {...shared} onChanged={refresh} />}
           {page === 'team' && <Team {...shared} onOpen={openUser} onLog={id => go('log', { find: id })} />}
           {page === 'log' && <Log desk={desk} key={place.find} start={place.find} onUser={findUser} />}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
 import { appById, mayKnock, mayOpenApp, onlyApp } from '../src/shell/apps.js'
-import { ago, change, csv, detail, openedIn, lines, merge, plusEnd, readPlace, urgentFirst, writePlace, noticeLink, version, cairoClock, cairoTime, pairs, returning } from '../src/shell/sections/tellmetoo/words.js'
+import { ago, change, csv, detail, openedIn, lines, merge, plusEnd, readPlace, urgentFirst, writePlace, noticeLink, version, cairoClock, cairoTime, pairs, returning, packs, packLine } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
 const make = over => createDesk({ origin: 'https://t.example', getToken: async () => 'tok', ...over })
@@ -141,4 +141,16 @@ test('new refusals are explained, a picture is sent as it is, and the log says w
   assert.equal(seen.init.body, blob)
   assert.equal(detail('ask'), 'سأل')
   assert.equal(detail('handleMin: 6, reservedNames'), 'أقصر لينك بقى 6، أسامي محجوزة')
+})
+
+test('coin packs are read a line at a time, and one bad line stops the lot', () => {
+  assert.deepEqual(packs('coins_500 500\n\n coins_100  100 '), [{ id: 'coins_100', coins: 100 }, { id: 'coins_500', coins: 500 }])
+  assert.deepEqual(packs(''), [])
+  for (const bad of ['coins_100', 'coins 100 5', 'a_b 0', 'x1 5\nx1 6', 'Coins 5']) assert.equal(packs(bad), null, bad)
+  assert.equal(packLine({ id: 'coins_100', coins: 100 }), 'coins_100 100')
+})
+
+test('coin changes read as words in the log', () => {
+  assert.equal(detail('boostHour: 15, giftItems'), 'سعر ساعة الظهور بقى 15، أسعار الهدايا')
+  assert.equal(detail('birthdays: off'), 'قفل عيد الميلاد')
 })

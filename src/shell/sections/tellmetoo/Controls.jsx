@@ -5,7 +5,7 @@ import { NoticePlace, placeOf } from './Notices'
 import { THEMES, cairoClock, cairoTime, count, lines, noticeLink, versionName } from './words'
 
 // A feature is flipped at once. Closing sending or sign-ups stops the whole app for people, so that asks first.
-function Switch({ on, title, about, warn, readOnly, save }) {
+export function Switch({ on, title, about, warn, readOnly, save }) {
   const [asking, setAsking] = useState(false)
   const { busy, error, run } = useAction()
   const flip = async () => { await run(() => save(!on), `${title}: ${on ? 'اتقفل' : 'اتفتح'}`); setAsking(false) }
@@ -21,7 +21,7 @@ function Switch({ on, title, about, warn, readOnly, save }) {
   )
 }
 
-function Amount({ title, about, value, low, high, readOnly, save }) {
+export function Amount({ title, about, value, low, high, readOnly, save }) {
   const [typed, setTyped] = useState(String(value))
   const { busy, error, run } = useAction()
   const next = Number(typed)
@@ -173,8 +173,9 @@ const FEATURES = [
   ['polls', 'الاستطلاعات', 'سؤال باختيارات أو صور، والتصويت مجهول.'],
   ['support', 'رسايل الدعم', 'الناس تكتبلك من الإعدادات، وترد عليهم من صفحة الدعم.'],
   ['crashes', 'تقارير الأعطال', 'التطبيق يبعتلك لو وقع، من غير بيانات اليوزر.'],
-  ['gifts', 'الهدايا والعملات', 'لسه بتتعمل. هتفضل مقفولة لحد ما الدفع يتفعّل.'],
-  ['boosts', 'الظهور المدفوع في Explore', 'لسه بيتعمل. هيفضل مقفول لحد ما الدفع يتفعّل.'],
+  ['randomAsk', 'سؤال لحد عشوائي', 'زرار بيفتح صفحة حد من اللي ظاهرين في Explore عشان تسأله.'],
+  ['storyTemplates', 'قوالب الستوري', 'أشكال جاهزة لصورة اللينك والردود.'],
+  ['birthdays', 'عيد الميلاد', 'اللي يكتب يوم ميلاده بياخد تهنئة، ومحدش غيره بيشوفه.'],
   ['photoCheck', 'مراجعة الصور', 'برنامج ببلاش بيبص على الصور المنشورة، واللي يشك فيها بتستخبى لحد قرارك.'],
   ['holdFlagged', 'مراجعة الشتيمة', 'الرسايل اللي فيها شتيمة بتستنى قرارك يوم. لو قفلته بتروح للمتفلتر على طول.'],
 ]
