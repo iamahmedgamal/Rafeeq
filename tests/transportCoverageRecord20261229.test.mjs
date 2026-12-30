@@ -40,7 +40,7 @@ test('the gap is repaired in stages with a pause between pairs', () => {
   // still with four seconds between pairs. The staging itself is tested in transportGapPlan20261229.
   const yml = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
   const step = yml.slice(yml.indexOf('name: Read the origins the day is missing'), yml.indexOf('name: Merge the train set'))
-  assert.match(step, /GAP_MAX_ORIGINS: '20'/)
+  assert.match(step, /GAP_MAX_ORIGINS: \$\{\{ \(inputs\.read \|\| 'core'\) == 'gap' && '60' \|\| '20' \}\}/)
   assert.match(step, /GAP_PACE_MS: '4000'/, 'four seconds between pairs, not four hundred milliseconds')
-  assert.match(step, /GOBUS_BREAKER=off/)
+  assert.match(step, /GOBUS_BREAKER: \$\{\{ \(inputs\.read \|\| 'core'\) == 'gap' && 'on' \|\| 'off' \}\}/)
 })

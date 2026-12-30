@@ -71,5 +71,5 @@ test('every class the client knows is named here', () => {
   // profileAssets and customAvatars joined on 19 Dec 2026 by the owner's decision: the app reads the studio
   // assets and the custom avatar list off this channel, not off settings/*, so the class has to exist for the
   // publish to carry it. The guard keeps its meaning: a class added anywhere else is added here too.
-  assert.deepEqual([...PACK_CLASSES].sort(), ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'customAvatars', 'intercityData', 'prayerCard', 'profileAssets', 'services', 'transitData'])
+  assert.deepEqual([...PACK_CLASSES].sort(), ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'customAvatars', 'intercityData', 'prayerCard', 'productVerdicts', 'profileAssets', 'services', 'transitData'])
 })

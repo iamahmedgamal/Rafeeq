@@ -49,7 +49,7 @@ test('with neither name configured it still refuses', async () => {
 
 test('the Worker runs the snapshot on its own hourly trigger, not on the night one', () => {
   const wrangler = read('workers/hijri-watch/wrangler.toml')
-  assert.match(wrangler, /crons = \["\*\/20 15-23 \* \* \*", "0 \* \* \* \*"\]/, 'both schedules live on the one Worker')
+  assert.match(wrangler, /crons = \["\*\/20 15-23 \* \* \*", "0 \* \* \* \*"[,\]]/, 'both schedules live on the one Worker')
   const worker = read('workers/hijri-watch/src/index.js')
   assert.match(worker, /export const SNAPSHOT_CRON = '0 \* \* \* \*'/)
   assert.match(worker, /if \(String\(event\?\.cron \|\| ''\)\.trim\(\) === SNAPSHOT_CRON\) return rebuildSnapshot\(env\)/, 'the two jobs are told apart by the trigger that fired')

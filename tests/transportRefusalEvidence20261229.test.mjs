@@ -39,7 +39,7 @@ test('the pass counts refusals by status and keeps the first few in full', () =>
   assert.match(src, /const byStatus = \{\}/)
   assert.match(src, /byStatus\[key\] = \(byStatus\[key\] \|\| 0\) \+ 1/)
   assert.match(src, /refusalSamples\.push\(\{ from: a\.nameAr, to: b\.nameAr, status: r\.status \|\| 0, body: r\.text \|\| r\.error \|\| "", gapMs: r\.gapMs \}\)/)
-  assert.match(src, /pairs: \{ asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples \}/)
+  assert.match(src, /pairs: \{ asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples, stoppedByClock \}/)
 })
 
 test('the gap since the previous request is recorded, not estimated', () => {

@@ -55,7 +55,7 @@ test('the workflow asks the plan, twenty at a time, four seconds apart', () => {
   const yml = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
   const step = yml.slice(yml.indexOf('name: Read the origins the day is missing'), yml.indexOf('name: Merge the train set'))
   assert.match(step, /planGap\(/)
-  assert.match(step, /GAP_MAX_ORIGINS: '20'/)
+  assert.match(step, /GAP_MAX_ORIGINS: \$\{\{ \(inputs\.read \|\| 'core'\) == 'gap' && '60' \|\| '20' \}\}/)
   assert.match(step, /GAP_PACE_MS: '4000'/)
   assert.match(step, /--read-kind gap/)
 })

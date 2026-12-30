@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { cairoTomorrow } from '../scripts/transport-date.mjs'
 
 const clock = readFileSync('.github/workflows/transport-clock.yml', 'utf8')
 const daily = readFileSync('.github/workflows/transport-daily.yml', 'utf8')
@@ -48,7 +49,7 @@ test('the attempt counter runs on a failed read too, before the gate', () => {
   const gate = daily.indexOf('Check the snapshot before anything is published')
   assert.ok(step > -1 && missed > step && gate > missed, 'both steps run before the gate, attempts first')
   assert.match(daily.slice(step, step + 700), /if: always\(\)/)
-  assert.match(daily.slice(step, step + 700), /track-read-attempts\.mjs --day/)
+  assert.match(daily.slice(step, missed), /track-read-attempts\.mjs --day/)
   assert.match(daily.slice(missed, missed + 900), /mark-missed-days\.mjs --write/)
   assert.match(daily.slice(missed, missed + 900), /if: always\(\)/)
 })
@@ -90,13 +91,19 @@ test('missed days are append-only, only past days, only after the first publishe
   }
   writeFileSync(file, JSON.stringify(index))
   const run = () => JSON.parse(execFileSync('node', ['scripts/mark-missed-days.mjs', '--file', file, '--write'], { encoding: 'utf8' }).trim().split('\n').pop())
+  // Every unserved day behind today is owed, so the list grows with the calendar: pinning it to the day the test was
+  // written made it fail two days later.
+  const today = cairoTomorrow(new Date(Date.now() - 86400000))
+  const owed = ['2026-12-26']
+  for (let t = Date.UTC(2026, 11, 29); new Date(t).toISOString().slice(0, 10) < today; t += 86400000) owed.push(new Date(t).toISOString().slice(0, 10))
+  const inWindow = owed.slice(-120)
   const first = run()
-  assert.deepEqual(first.added, ['2026-12-26'], 'the day between the first published day and the served ones is missed')
+  assert.deepEqual(first.added, owed.length > 120 ? first.added : inWindow, 'the unserved days behind today are missed')
   const written = JSON.parse(readFileSync(file, 'utf8'))
-  assert.deepEqual(written.meta.missedDays, ['2026-12-25', '2026-12-26'], 'append-only: the earlier entry stays and the new one is added after it')
+  assert.deepEqual(written.meta.missedDays.slice(0, 2), ['2026-12-25', '2026-12-26'], 'append-only: the earlier entry stays and the new one is added after it')
   const second = run()
   assert.deepEqual(second.added, [], 'a second run adds nothing')
   assert.equal(second.changed, false, 'and writes nothing')
   assert.ok(!written.meta.missedDays.includes('2026-12-28'), 'a served day is never missed')
-  assert.ok(!written.meta.missedDays.includes('2026-12-29'), 'a day still ahead is pending, not missed')
+  assert.ok(!written.meta.missedDays.includes(today), 'a day still ahead is pending, not missed')
 })

@@ -258,7 +258,7 @@ test('a document changed on another phone is reported on screen, and this phone 
   const w = await mountAndSettle(dom, { uid: UID })
   await unlock(w)
 
-  assert.ok(await waitFor(w, /اتغيّروا على جهاز تاني/), `the conflict was never shown; screen said: ${screenText(w).slice(0, 600)}`)
+  assert.ok(await waitFor(w, /مستند اتغيّر على جهاز تاني/), `the conflict was never shown; screen said: ${screenText(w).slice(0, 600)}`)
   assert.ok(!/اتغيّر على التليفون التاني/.test(screenText(w)), 'the other phone\'s copy replaced this phone\'s document')
 
   const { VAULT_DOCUMENTS, vaultTransaction } = await import('../src/utils/vaultStorage.js')
@@ -283,6 +283,6 @@ test('turning the cloud copy on reports what the server refused to take', async 
 
   await click(w, /فعّل النسخة السحابية/)
 
-  assert.ok(await waitFor(w, /اتغيّروا على جهاز تاني/), `the refused upload was not reported; screen said: ${screenText(w).slice(0, 600)}`)
+  assert.ok(await waitFor(w, /مستند اتغيّر على جهاز تاني/), `the refused upload was not reported; screen said: ${screenText(w).slice(0, 600)}`)
   assert.ok(globalThis.__FS__.docs[`users/${UID}/vaultDocs/v_mine`].enc.ct === newer.enc.ct, 'the newer cloud copy was overwritten by this phone')
 })

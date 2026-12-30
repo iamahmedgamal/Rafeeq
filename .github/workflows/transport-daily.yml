@@ -288,6 +288,19 @@ jobs:
             --pass-date "${{ steps.dates.outputs.pass }}" \
             --cache /tmp/enr-cache.jsonl --workers 20
 
+      - name: Name the train set in the index before the buses are read
+        # The bus read deletes every chunk file of a day the index does not name (pruneChunkFiles), and the train read
+        # writes D+1's files before anything names them. A run reading its own day therefore threw away the 39 train
+        # files it had just read, the merge below then named files that were gone, and the gate refused the whole day:
+        # «the train set for 2026-12-31 names train-1231-01.json, which is not there» on 29 and 30 Dec 2026, so the site
+        # served no buses for the 30th. The same script runs again after the buses, where it finds the day already
+        # merged and only restates its files from the disk.
+        if: always() && steps.trains.outcome == 'success'
+        run: |
+          set -euo pipefail
+          node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}" \
+            --travel-date "${{ steps.dates.outputs.train }}"
+
       - name: The day's core
         id: core
         # Not in a trains-only pass (that read never touches a bus), and not in a gap pass: a gap pass asks the origins

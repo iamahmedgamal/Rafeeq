@@ -36,7 +36,7 @@ test('no probe pairs means no verdict: the read runs as it always did', () => {
 test('the run summary carries what the pass did, so a closed source cannot print `refused: false` alone', () => {
   // The summary gained `byStatus` and `refusals` on 29 Dec 2026: a refusal count with no reason cannot tell pace from
   // headers from a captcha, and main asked for the reason by the second.
-  assert.match(SOURCE, /pairs: \{ asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples \}/)
+  assert.match(SOURCE, /pairs: \{ asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples, stoppedByClock \}/)
   assert.match(SOURCE, /const pairs = out\.pairs \? \{ pairs: out\.pairs \} : \{\}/)
   assert.match(SOURCE, /const GOBUS_BREAKER_SAMPLE = 20;/)
 })

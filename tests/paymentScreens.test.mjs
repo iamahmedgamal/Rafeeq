@@ -333,9 +333,9 @@ test('the member form: a phone photo is shrunk and sent, an unreadable one says 
     // 3. A receipt still over the ceiling after the shrink says the real size and what to do about it.
     globalThis.__CANVAS_DATA__ = 'data:image/jpeg;base64,' + 'A'.repeat(1500000)
     chooseFile(fileInput, new w.File([new Uint8Array(200000)], 'huge.jpg', { type: 'image/jpeg' }))
-    await waitFor(() => /بعد الضغط الإيصال لسه/.test(text()), 'the still-too-big message')
-    assert.match(text(), /بعد الضغط الإيصال لسه [0-9]+ كيلو/, 'the message carries the size it ended up at')
-    assert.match(text(), /اقصّ الجزء اللي فيه التحويل/, 'and what to do about it')
+    await waitFor(() => /بعد الضغط، حجم الإيصال لسه/.test(text()), 'the still-too-big message')
+    assert.match(text(), /بعد الضغط، حجم الإيصال لسه [0-9]+ كيلو/, 'the message carries the size it ended up at')
+    assert.match(text(), /قصّ الجزء اللي فيه التحويل/, 'and what to do about it')
     globalThis.__CANVAS_DATA__ = RECEIPT
 
     // 4. A receipt that passes is attached.

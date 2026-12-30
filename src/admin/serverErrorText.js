@@ -4,6 +4,7 @@
 // map translates, and the old text stays only for builds already installed on a phone, which read `error` raw.
 const TEXTS = {
   source_unavailable: { ar: 'المصدر مش متاح دلوقتي؛ جرّب تاني.', en: 'The source is unavailable right now; try again.' },
+  feed_unavailable: { ar: 'المجتمع مش متاح دلوقتي', en: 'The community is not available right now' },
   service_unavailable: { ar: 'الخدمة غير متاحة على هذا الخادم', en: 'The service is not available on this server' },
   sign_in_required: { ar: 'لازم تسجيل الدخول الأول', en: 'Sign in first' },
   forbidden: { ar: 'معندكش صلاحية للطلب ده.', en: 'You do not have permission for this request.' },
