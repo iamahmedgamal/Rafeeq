@@ -444,7 +444,7 @@ const PANEL_HOST_NAMES = ["ijimmy", "rafeeq-panel"];
 
 // Every app on the dashboard lives at its own path (src/shell/apps.js owns the same list for the client). A path
 // missing here answers 404 before React runs, so adding an app means a line here and a line in apps.js.
-const SHELL_APP_PATHS = new Set(["/tellmetoo", "/cvlineo", "/readvoxa", "/kaffini"]);
+const SHELL_APP_PATHS = new Set(["/rafeeq", "/tellmetoo", "/cvlineo", "/readvoxa", "/kaffini"]);
 
 export async function onRequest(context) {
   const path = (() => { try { const p = new URL(context.request.url).pathname; return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p; } catch { return ""; } })();
@@ -480,15 +480,20 @@ async function handle(context) {
   // 29 Dec 2026: the dashboard holds every app at its own path on one origin (Ahmed's decision: one navigation, one
   // deploy, one sign-in). These addresses are not pages of the public site - that site is a download page and nothing
   // else - so they answer with the app shell on a panel host and fall through to the 404 page everywhere else.
-  if (SHELL_APP_PATHS.has(path)) {
+  const onPanel = PANEL_HOST_NAMES.some(name => {
     const host = url.hostname.toLowerCase();
-    if (PANEL_HOST_NAMES.some(name => host === `${name}.pages.dev` || host.endsWith(`.${name}.pages.dev`))) {
+    return host === `${name}.pages.dev` || host.endsWith(`.${name}.pages.dev`);
+  });
+  if (SHELL_APP_PATHS.has(path)) {
+    if (onPanel) {
       const shell = await context.env.ASSETS.fetch(new URL("/index.html", url));
       if (shell.ok) return shell;
     }
   }
 
   if (/^\/admin(\/|$)/i.test(path)) {
+    // On the dashboard the root is the page of all the apps, so the old /admin goes to Rafeeq's own address.
+    if (onPanel) return Response.redirect(new URL("/rafeeq", url).toString(), 302);
     const target = new URL('/', url);
     target.hash = '#admin';
     // 302, not 301: a browser keeps a permanent redirect forever, and a panel that later moves off #admin would

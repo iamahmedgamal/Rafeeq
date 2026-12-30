@@ -1,0 +1,83 @@
+/* Rafeeq's console, 30 Dec 2026 redesign. One calm layer over dashboard.css, which carries the older layers and their
+   fixes: flat surfaces, one radius, colour only where something is chosen or waits for a person. The sidebar follows
+   the page's day and night, because the dark rail beside it already holds the edge of the screen.
+   The repeated class outranks the older layers' own !important rules without an id. */
+.rf-admin-shell{
+  --k-card:#fff;--k-ground:#eef3f2;--k-side:#fff;--k-ink:#123238;--k-soft:#4c666b;--k-line:#d9e4e1;--k-tint:#e3efec;--k-brand:#0f766e;--k-on:#fff;--k-wait:#fff4d9;--k-wait-ink:#6b4700;
+}
+.dark .rf-admin-shell,.rf-admin-shell.dark{
+  --k-card:#14252a;--k-ground:#0c191c;--k-side:#101f23;--k-ink:#eaf4f1;--k-soft:#a9c1bd;--k-line:#22383d;--k-tint:#1b3338;--k-brand:#7fd1bf;--k-on:#08201f;--k-wait:#33290f;--k-wait-ink:#f7cf73;
+}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell:not(.rf-admin-gate){background:var(--k-ground)!important;color:var(--k-ink)}
+
+/* ---------- sidebar ---------- */
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar{background:var(--k-side)!important;border-inline-end:1px solid var(--k-line);border-radius:0!important;color:var(--k-ink)}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar [class*="text-white"]{color:var(--k-soft)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar nav>div:first-child p:first-child{color:var(--k-ink)!important;font-size:16px;font-weight:700}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar nav>div:first-child img{box-shadow:none}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar form[role="search"]>div{background:var(--k-ground);border-color:transparent;border-radius:12px}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar form[role="search"]>div:focus-within{border-color:var(--k-brand);box-shadow:none}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar form[role="search"] input{color:var(--k-ink)!important;box-shadow:none;outline:0}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar form[role="search"] input::placeholder{color:var(--k-soft)}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar .rf-nav-group-head{margin-top:0!important;font-size:13px!important;font-weight:600!important;color:var(--k-soft)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar .rf-nav-group-head:hover{background:var(--k-ground)!important;color:var(--k-ink)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list>li>button{border-radius:12px;color:var(--k-ink)!important;font-size:14px;font-weight:500}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list>li>button svg{color:var(--k-soft)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list>li>button:hover{background:var(--k-ground)!important;color:var(--k-ink)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list>li>button[aria-current="page"][aria-current="page"]{background:var(--k-brand)!important;color:var(--k-on)!important;font-weight:600;box-shadow:none!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list>li>button[aria-current="page"][aria-current="page"] svg{color:var(--k-on)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list>li>button[aria-current="page"]::before{content:none}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list .rf-num{background:var(--k-wait);color:var(--k-wait-ink)}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar nav>div:last-child{border-color:var(--k-line)}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar nav>div:last-child span.rounded-full{background:var(--k-tint);color:var(--k-ink)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar nav button:hover{background:var(--k-ground)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar .rf-admin-scroll{scrollbar-color:var(--k-line) transparent}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar :focus-visible{outline-color:var(--k-brand)}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-sidebar>button{background:var(--k-ground)}
+
+/* ---------- top bar ---------- */
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell header.sticky{min-height:68px;background:var(--k-ground)!important;border-bottom:1px solid var(--k-line)!important;box-shadow:none;backdrop-filter:none}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell header.sticky h1{font-size:20px;color:var(--k-ink)}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell header.sticky h1+p,.rf-admin-shell.rf-admin-shell.rf-admin-shell header.sticky p{display:none}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell header.sticky button{border-radius:12px}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell header.sticky button:hover{background:var(--k-tint);color:var(--k-ink)}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell header.sticky button:has(kbd){background:var(--k-card);border-color:var(--k-line)}
+/* The dashboard's rail turns day and night for every app, so the console's own copy of the switch steps aside there. */
+.rfq-shell .rf-admin-shell header.sticky>button:last-child{display:none}
+
+/* ---------- surfaces ---------- */
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell :is(.rf-a-card,.rf-admin-card,.rf-a-stat){background:var(--k-card)!important;border-color:var(--k-line)!important;border-radius:18px!important;box-shadow:none!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-a-card>header{border-color:var(--k-line)!important;padding:16px 20px!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-a-stat::before{content:none}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-a-stat{padding:18px 20px!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-a-stat>div:first-child{min-height:0}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-a-stat>div:first-child svg{display:none}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-a-stat-num{text-align:start!important;color:var(--k-ink)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-a-stat-num[dir=ltr]{text-align:end!important}
+[dir=ltr] .rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-a-stat-num[dir=ltr],.rf-admin-shell.rf-admin-shell.rf-admin-shell[dir=ltr] .rf-a-stat-num[dir=ltr]{text-align:start!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell button.rf-a-card:hover{border-color:var(--k-brand)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-page-header:not(.rf-page-header--bare){background:none!important;border:0!important;padding:4px 2px!important;min-height:0;border-radius:0!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-page-header::before{content:none}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-main table thead th{background:var(--k-tint)!important;color:var(--k-ink)!important}
+.rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-main button.bg-brand:not(:disabled){box-shadow:none}
+
+html.dark .rf-admin-shell.rf-admin-shell.rf-admin-shell .rf-admin-main button.border-line{background:var(--k-tint)!important;border-color:var(--k-line)!important}
+
+/* ---------- what is waiting ---------- */
+.rf-admin-shell .rf-queue-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--k-line);border-radius:0 0 17px 17px;overflow:hidden}
+.rf-admin-shell .rf-queue-list>li{background:var(--k-card)}
+.rf-admin-shell.rf-admin-shell .rf-queue-list>li>button{height:100%;padding:18px 20px;border-radius:0!important}
+.rf-admin-shell .rf-queue-list>li>button>span{display:grid;gap:2px}
+.rf-admin-shell .rf-queue-list>li>button>span>span:first-child{font-size:14px;font-weight:600;color:var(--k-ink)}
+.rf-admin-shell .rf-queue-list .rf-num{order:-1;font-size:30px!important;font-weight:700!important;line-height:1.3!important;color:var(--k-ink)}
+.rf-admin-shell .rf-queue-list>li>button:hover{background:var(--k-tint)}
+.rf-admin-shell .rf-queue-list>li>button:focus-visible{outline-offset:-4px}
+@media (max-width:640px){
+  .rf-admin-shell .rf-queue-list{grid-template-columns:minmax(0,1fr)}
+  .rf-admin-shell.rf-admin-shell .rf-queue-list>li>button{padding:12px 16px}
+  .rf-admin-shell .rf-queue-list>li>button>span{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
+  .rf-admin-shell .rf-queue-list .rf-num{grid-row:1/3;min-width:1.3em;font-size:26px!important}
+}
+
+/* ---------- sign-in ---------- */
+.rf-admin-shell.rf-admin-gate .rf-admin-gate-logo{box-shadow:none}

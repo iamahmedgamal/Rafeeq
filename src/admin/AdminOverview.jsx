@@ -454,7 +454,7 @@ export default function AdminOverview({ quotaGate, canCleanNotifications = false
       {queueShown&&<div className="min-w-0">
         <Card title={<span className="inline-flex items-center gap-2">{at('محتاج انتباهك')}{queueNeeds>0&&<span title={at('بلاغات ومراجعات عبر الأقسام، مش تذاكر الدعم')} aria-label={at('بلاغات ومراجعات عبر الأقسام، مش تذاكر الدعم')} className="rf-num inline-flex min-w-6 items-center justify-center rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{at(queueNeeds===1?(queueItems===1?'قسم واحد · بلاغ واحد':'قسم واحد · {items} بلاغ'):(queueItems===1?'{sections} فئة · بلاغ واحد':'{sections} فئة · {items} بلاغ'),{sections:fmtNum(queueNeeds),items:fmtNum(queueItems)})}{measuredQueues.length<queue.length?'+':''}</span>}</span>} subtitle={queueNote||undefined} pad={false}>
           {visibleQueue.length ? (
-            <ul className="divide-y divide-line dark:divide-night-line">
+            <ul className="rf-queue-list">
               {visibleQueue.map(item => {
                 const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
                 return <li key={item.tab}>

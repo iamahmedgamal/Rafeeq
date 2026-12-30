@@ -8,6 +8,6 @@ test('landing/dashboard PWA isolation leaves the Android offline worker unchange
  assert.ok(vite.includes("'manifest.json','dashboard-manifest.json'"))
  assert.ok(vite.includes("href=\"/dashboard-manifest.json\""))
  assert.ok(main.includes("VITE_LANDING_ONLY!=='1'"))
- assert.equal(manifest.display,'standalone');assert.equal(manifest.short_name,'لوحة رفيق')
+ assert.equal(manifest.display,'standalone');assert.equal(manifest.short_name,'iJimmy')
  assert.ok(manifest.icons.some(i=>i.sizes==='192x192'));assert.ok(manifest.icons.some(i=>i.sizes==='512x512'))
 })

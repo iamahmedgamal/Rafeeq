@@ -8,6 +8,7 @@ import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {watchAuthRole} from './admin/authRoleSource'
 
 export const can=(s,p)=>s.role==='owner'||s.role==='superadmin'||!!s.perms?.[p]
+export const endStaffSession=()=>signOut(auth)
 export function useAuthRole(){
   const [s,set]=useState({user:null,role:null,perms:{},loading:true,error:null})
   const [attempt,setAttempt]=useState(0)

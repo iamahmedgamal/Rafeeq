@@ -59,6 +59,9 @@ import { canUseCommunityAdmin } from './utils/communityAdminAccess'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
 import './admin/dashboard.css'
+import './admin/console.css'
+import AppMarks from './shell/ui/AppMarks'
+import { readLook, writeLook, watchLook } from './shell/look'
 import {getAdminLang,saveAdminLang,adminText,adminDir} from './admin/adminI18n'
 import { summarizePayments } from './admin/paymentMetrics'
 import { pendingAdminSources, readAdminSource, sourceFailure, sourceHasData } from './admin/sourceStatus'
@@ -357,7 +360,7 @@ function AdminSession({s}){
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
   const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
-  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[threadsUrl,setThreadsUrl]=useState(''),[xUrl,setXUrl]=useState(''),[adminDark,setAdminDark]=useState(()=>{try{const saved=localStorage.getItem('rfq_admin_dark');return saved===null?true:saved==='1'}catch{return true}}),[latestBuild,setLatestBuild]=useState(''),[latestVersion,setLatestVersion]=useState(''),[apkSha256,setApkSha256]=useState(''),[updateMode,setUpdateMode]=useState('optional'),[minSupportedBuild,setMinSupportedBuild]=useState('0'),[releaseCheck,setReleaseCheck]=useState(''),[schoolPreview,setSchoolPreview]=useState(null)
+  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[threadsUrl,setThreadsUrl]=useState(''),[xUrl,setXUrl]=useState(''),[adminDark,setAdminDark]=useState(readLook),[latestBuild,setLatestBuild]=useState(''),[latestVersion,setLatestVersion]=useState(''),[apkSha256,setApkSha256]=useState(''),[updateMode,setUpdateMode]=useState('optional'),[minSupportedBuild,setMinSupportedBuild]=useState('0'),[releaseCheck,setReleaseCheck]=useState(''),[schoolPreview,setSchoolPreview]=useState(null)
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsSources,setTariffsSources]=useState({})
   const [presenceRows,setPresenceRows]=useState(null)
@@ -887,7 +890,9 @@ function AdminSession({s}){
     setUser360(row=>row?.u.uid===targetUid?{...row,cp:result.profile||{...row.cp,...(action==='admin_ban'?{banned:patch.mode==='ban',mutedUntil:result.mutedUntil}:{isVerified:result.isVerified})}}:row)
     return success
   })
-  useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
+  useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);writeLook(adminDark)},[adminDark])
+  // One day/night switch for the whole dashboard: the rail's button and this one are the same setting.
+  useEffect(()=>watchLook(setAdminDark),[])
   // WebView 91 (Chrome 91) has no :has(), so the fallback rules in index.css name the shell by a class on <html>.
   useEffect(()=>{const root=document.documentElement;root.classList.add('rf-admin-root');return()=>root.classList.remove('rf-admin-root')},[])
   // The stored latestBuild only moves when someone saves this form, so it can sit behind the published release
@@ -960,7 +965,7 @@ function AdminSession({s}){
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{console.warn('admin sign-in failed:',e?.code||e);setMsg(at('مش عرفنا نكمّل الدخول، جرّب تاني'))})
   if(loading)return shell(<p className="py-24 text-center text-sm text-slate-400">{at('جاري التحميل…')}</p>)
   if(s.error)return shell(<RoleSourceError retry={s.retry} lang={lang}/>)
-  if(!user||!user.email)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><div className="rf-admin-gate-logo mx-auto"><img src="/icon.svg" alt="" className="h-20 w-20 rounded-[22px]"/></div><h1 className="mt-6 text-[22px] font-extrabold tracking-tight text-white">{at('لوحة تحكم رفيق')}</h1><p className="mt-2 text-[13px] leading-6 text-slate-300">{at('للفريق المصرّح له فقط')}</p>
+  if(!user||!user.email)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><div className="rf-admin-gate-logo mx-auto"><AppMarks/></div><h1 className="mt-6 text-[22px] font-extrabold tracking-tight text-white">iJimmy</h1><p className="mt-2 text-[13px] leading-6 text-slate-300">{at('كل تطبيقاتك من مكان واحد. للفريق المصرّح له فقط.')}</p>
     <button className="rf-admin-gate-btn mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white" onClick={login}>{at('الدخول بحساب Google')}</button><p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-3 w-3" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{at('جوجل بتراجع هويتك، ومفيش كلمة سر بتوصلنا أو بتتخزن عندنا.')}</p>{msg&&<p className="mt-3 text-sm text-rose-400">{msg}</p>}</div>)
   if(!role)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><p className="text-sm leading-7 text-slate-300">{at('هذا الحساب')} <span dir="ltr" className="font-semibold text-brand-light">{user.email}</span> {at('غير مصرّح له بالدخول.')}</p><button className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-2xl border border-night-line text-sm font-semibold text-slate-300 transition-colors hover:bg-night-line/40" onClick={()=>signOut(auth)}>{at('تسجيل الخروج')}</button></div>)
 
