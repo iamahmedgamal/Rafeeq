@@ -8,6 +8,7 @@ export const REASONS = {
 }
 
 export const ACTIONS = {
+  coins_grant: 'إدّى عملات', coins_take: 'خد عملات', boost_stop: 'وقّف ظهور مدفوع',
   report_dismiss: 'قفل بلاغ من غير إجراء',
   report_ban: 'قفل بلاغ بالحظر',
   report_remove: 'شال رد اتبلّغ عنه',
@@ -57,14 +58,15 @@ export const ACTIONS = {
 
 // The log stores short English keys; anything not listed is shown as it is.
 const DETAILS = {
+  refund: 'ورجّع العملات', giftItems: 'أسعار الهدايا', coinPacks: 'باقات العملات',
   ...REASONS, name: 'الاسم', prompt: 'السؤال', paused: 'الاستقبال', handle: 'اللينك', verified: 'العلامة', plus_until: 'Plus', notice: 'الإعلان', question: 'سؤال اليوم', blockWords: 'كلمات بتمنع', filterWords: 'كلمات للمتفلتر',
   'signups: on': 'فتح التسجيل', 'signups: off': 'قفل التسجيل', 'sending: on': 'فتح الإرسال', 'sending: off': 'قفل الإرسال', 'pictures: on': 'فتح رفع الصور', 'pictures: off': 'قفل رفع الصور',
   refused: 'حاول يبعت كلام ممنوع كذا مرة في يوم', reports: 'كذا حد بلّغ عنه', bio: 'النبذة', named_only: 'الأسئلة بالاسم بس', headline: 'الجملة الرئيسية', themes: 'ألوان الصفحات',
   updateText: 'رسالة التحديث', acts: 'التصرف باسم التطبيق', reservedNames: 'أسامي محجوزة', sexual: 'عُري', violent: 'عنف', hate: 'كراهية', ask: 'سأل', like: 'لايك', reply: 'رد', follow: 'متابعة', react: 'تفاعل', polls: 'استطلاع', note: 'ملاحظة', warning: 'تنبيه',
   1: 'بقى مقترح', 0: 'رجع عادي', '-1': 'اتخفى',
 }
-const SWITCHED = { explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم', voice: 'الرد بالصوت', streak: 'الستريك', streakAds: 'رجوع الستريك بإعلان', holdFlagged: 'مراجعة الشتيمة', badges: 'الأوسمة', polls: 'الاستطلاعات', support: 'رسايل الدعم', crashes: 'تقارير الأعطال', photoCheck: 'مراجعة الصور', gifts: 'الهدايا', boosts: 'الظهور المدفوع', visitors: 'عدد الزوار', invites: 'الدعوات', reactions: 'التفاعل بالإيموجي' }
-const NUMBERS = { minAndroid: 'أقل نسخة أندرويد', maxMessage: 'أطول رسالة', autoStrikes: 'حد الكلام الممنوع', autoReporters: 'حد المبلّغين', sendsPerDay: 'رسايل الجهاز في اليوم', voiceSeconds: 'ثواني الرد الصوتي', streakMaxDays: 'أيام رجوع الستريك', plusFreezes: 'أيام حماية Plus', inviteFreezes: 'أيام حماية الدعوة', invitePlusDays: 'أيام Plus للدعوة', handleMin: 'أقصر لينك', handleMax: 'أطول لينك' }
+const SWITCHED = { randomAsk: 'سؤال لحد عشوائي', storyTemplates: 'قوالب الستوري', birthdays: 'عيد الميلاد', explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم', voice: 'الرد بالصوت', streak: 'الستريك', streakAds: 'رجوع الستريك بإعلان', holdFlagged: 'مراجعة الشتيمة', badges: 'الأوسمة', polls: 'الاستطلاعات', support: 'رسايل الدعم', crashes: 'تقارير الأعطال', photoCheck: 'مراجعة الصور', gifts: 'الهدايا', boosts: 'الظهور المدفوع', visitors: 'عدد الزوار', invites: 'الدعوات', reactions: 'التفاعل بالإيموجي' }
+const NUMBERS = { boostHour: 'سعر ساعة الظهور', boostMaxHours: 'أطول ظهور بالساعات', minAndroid: 'أقل نسخة أندرويد', maxMessage: 'أطول رسالة', autoStrikes: 'حد الكلام الممنوع', autoReporters: 'حد المبلّغين', sendsPerDay: 'رسايل الجهاز في اليوم', voiceSeconds: 'ثواني الرد الصوتي', streakMaxDays: 'أيام رجوع الستريك', plusFreezes: 'أيام حماية Plus', inviteFreezes: 'أيام حماية الدعوة', invitePlusDays: 'أيام Plus للدعوة', handleMin: 'أقصر لينك', handleMax: 'أطول لينك' }
 const spoken = part => {
   const [, from, to] = part.match(/^(\d+) > (\d+)$/) || []
   if (to) return `من ${from} لـ${to}`
@@ -74,6 +76,16 @@ const spoken = part => {
   return NUMBERS[key] ? `${NUMBERS[key]} بقى ${value}` : part
 }
 export const detail = text => text.split(', ').map(spoken).join('، ')
+
+export const GIFTS = { rose: 'وردة', coffee: 'قهوة', star: 'نجمة', crown: 'تاج' }
+export const MOVES = { gift: 'بعت هدية', boost: 'روّج رد', grant: 'خد من الإدارة', take: 'الإدارة خصمت', refund: 'رجعتله بعد وقف الظهور', buy: 'اشترى باقة' }
+export const packLine = pack => `${pack.id} ${pack.coins}`
+// The packs as typed, or null when a line is not a name and a number.
+export function packs(text) {
+  const rows = lines(text).map(line => line.match(/^([a-z0-9][a-z0-9_.]{1,39})\s+(\d{1,6})$/))
+  const items = rows.every(Boolean) ? rows.map(([, id, coins]) => ({ id, coins: Number(coins) })) : null
+  return items && items.length <= 8 && items.every(pack => pack.coins > 0 && pack.coins <= 100000) && new Set(items.map(pack => pack.id)).size === items.length ? items.sort((a, b) => a.coins - b.coins) : null
+}
 
 // What a moderator can be given, in the server's names.
 export const PARTS = {

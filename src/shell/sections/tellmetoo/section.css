@@ -320,6 +320,12 @@ li .tmt-text{font-size:16px!important}
 .tmt-switch .tmt-confirm{margin-top:10px}
 .tmt .tmt-amount input{flex:none;width:104px;text-align:center}
 .tmt-amount .tmt-solid{margin-top:10px}
+.tmt-prices{padding-top:12px}
+.tmt-prices>div{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:8px 0}
+.tmt .tmt-prices input[type=number]{width:104px;text-align:center}
+.tmt-prices .tmt-solid{margin-top:10px}
+.tmt-delta{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tmt-delta[data-up]{color:#0b6b51}
 .tmt-swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .tmt-swatches label{display:grid;justify-items:center;gap:6px;width:76px;padding:14px 0 8px;background:var(--c);border-radius:6px;font-weight:600;cursor:pointer}
 .tmt-swatches input{width:20px;height:20px;margin:0;accent-color:var(--ink)}

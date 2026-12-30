@@ -1,3 +1,4 @@
+import { Wallet } from './Coins'
 import { useCallback, useContext, useState } from 'react'
 import { INK, Legend, Lines, Ring } from './charts'
 import { May, useAction, useFetched, usePaged } from './hooks'
@@ -377,7 +378,7 @@ function History({ user, desk }) {
   return <Paged list={list} empty="محدش من الإدارة عمل حاجة على الحساب ده."><LogRows desk={desk} rows={list.items} /></Paged>
 }
 
-const known = ['summary', 'answers', 'waiting', 'follows', 'devices', 'reports', 'manage']
+const known = ['summary', 'answers', 'waiting', 'follows', 'devices', 'reports', 'coins', 'manage']
 export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack, onChanged, onOpen, onNotify }) {
   const { data: user, failed, reload, set } = useFetched(useCallback(() => desk.user(id), [desk, id]))
   const { busy, error, run } = useAction()
@@ -413,7 +414,7 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
         <Problem>{error}</Problem>
       </header>
       <dl className="tmt-tiles tmt-short">{tiles.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
-      <Tabs label="أقسام الحساب" value={at} onChange={setTab} tabs={[['summary', 'ملخص'], ['answers', 'اللي ناشره', user.messages.published], ['waiting', 'مستني رد', user.messages.total - user.messages.replied], ['follows', 'المتابعة', user.followers], ['devices', 'الأجهزة', user.sessions], ...(may('safety') || may('owner') ? [['reports', 'البلاغات والسجل', user.reports.about + user.reports.made]] : []), ['manage', 'تعديل وتحكم']]} />
+      <Tabs label="أقسام الحساب" value={at} onChange={setTab} tabs={[['summary', 'ملخص'], ['answers', 'اللي ناشره', user.messages.published], ['waiting', 'مستني رد', user.messages.total - user.messages.replied], ['follows', 'المتابعة', user.followers], ['devices', 'الأجهزة', user.sessions], ...(may('safety') || may('owner') ? [['reports', 'البلاغات والسجل', user.reports.about + user.reports.made]] : []), ...(may('owner') ? [['coins', 'العملات']] : []), ['manage', 'تعديل وتحكم']]} />
       <div className="tmt-tabbed" key={at}>
         {at === 'summary' && <Summary {...shared} onChanged={reload} setTab={setTab} />}
         {at === 'answers' && <Published {...shared} onChanged={reload} />}
@@ -426,6 +427,7 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
             {may('owner') && <Panel title="اللي الإدارة عملته"><History user={user} desk={desk} /></Panel>}
           </div>
         )}
+        {at === 'coins' && may('owner') && <Wallet {...shared} />}
         {at === 'manage' && (
           <div className="tmt-board">
             <Panel title="البيانات"><Edit key={`${user.handle}|${user.name}|${user.prompt}|${user.bio}|${user.paused}|${user.namedOnly}`} {...shared} onSaved={saved} /></Panel>
