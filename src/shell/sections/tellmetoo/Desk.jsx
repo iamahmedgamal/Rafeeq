@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { BarChart3, Bell, ChevronDown, Coins as CoinsIcon, Eye, Flag, HelpCircle, Home as HomeIcon, LifeBuoy, ListChecks, Menu, MessageSquare, ShieldOff, SlidersHorizontal, TrendingUp, TriangleAlert, UserCog, Users } from 'lucide-react'
 import { createDesk, explain } from './api'
 import { May, Say } from './hooks'
@@ -20,6 +21,7 @@ import Support from './Support'
 import Crashes from './Crashes'
 import Coins from './Coins'
 import Team from './Team'
+import Find from './Find'
 
 // In the order they are needed: what is happening, who is here, what is wrong, and how the app is set.
 const GROUPS = [
@@ -51,7 +53,7 @@ function usePlace() {
   return [place, go]
 }
 
-export default function Desk({ origin, site, getToken, readOnly }) {
+export default function Desk({ slot, origin, site, getToken, readOnly }) {
   const desk = useMemo(() => createDesk({ origin, getToken, readOnly }), [origin, getToken, readOnly])
   const [place, go] = usePlace()
   const [summary, setSummary] = useState(null)
@@ -102,6 +104,7 @@ export default function Desk({ origin, site, getToken, readOnly }) {
   if (!summary) return failed ? <div className="tmt-page"><Problem retry={refresh}>{failed}</Problem></div> : <div className="tmt-page"><Loading /></div>
   return (
     <Say.Provider value={say}><May.Provider value={may}>
+      {slot && createPortal(<Find desk={desk} pages={PAGES} opens={opens} may={may} go={go} />, slot)}
       <div className="tmt-frame">
         <nav className="tmt-nav" ref={nav} data-open={menu || undefined} aria-label="أقسام TellMeToo">
           <button type="button" className="tmt-open" aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu aria-hidden="true" />{PAGES.find(([id]) => id === page)[1]}{all > 0 && <em aria-label={`${count(all)} مستنية قرار`}>{count(all)}</em>}<ChevronDown aria-hidden="true" /></button>

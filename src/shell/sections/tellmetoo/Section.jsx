@@ -3,11 +3,14 @@ import { apiOrigin, siteOrigin } from './api'
 import Desk from './Desk'
 import { Logo } from './parts'
 import { useLook } from '../../look'
+import { useState } from 'react'
 import './section.css'
 
 export default function TellMeTooSection({ getToken, readOnly }) {
   // The day/night switch in the rail turns every app's page, this one included.
   const [dark] = useLook()
+  // The search box lives in this header, but it needs the pages the sign-in opens, so the desk puts it here.
+  const [slot, setSlot] = useState(null)
   return (
     <article className="tmt" data-look={dark ? 'dark' : 'light'}>
       <header className="tmt-head">
@@ -16,11 +19,12 @@ export default function TellMeTooSection({ getToken, readOnly }) {
           TellMeToo
         </h1>
         <div>
+          <span className="tmt-find-slot" ref={setSlot} />
           <a href={siteOrigin} target="_blank" rel="noreferrer">افتح التطبيق</a>
         </div>
       </header>
 
-      <Desk origin={apiOrigin} site={siteOrigin} getToken={getToken} readOnly={readOnly} />
+      <Desk slot={slot} origin={apiOrigin} site={siteOrigin} getToken={getToken} readOnly={readOnly} />
     </article>
   )
 }

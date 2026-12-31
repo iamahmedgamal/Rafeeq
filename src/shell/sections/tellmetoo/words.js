@@ -229,3 +229,20 @@ export const within = (at, now = Date.now()) => { const minutes = Math.round((at
 export const urgentFirst = items => [...items.filter(r => r.reason === 'minor'), ...items.filter(r => r.reason !== 'minor')]
 
 export const merge = (items, extra = []) => [...items, ...extra.filter(item => !items.some(old => old.id === item.id))]
+
+// Arabic is written many ways for the same word, so the search folds both sides the same way the server does.
+export const fold = text => String(text ?? '').toLowerCase()
+  .replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+  .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x660)).replace(/\s+/g, ' ').trim()
+
+// Pages and settings are found here in the browser, with no call: every word typed has to appear somewhere in the row.
+export function findPlaces(typed, pages, settings, tabs) {
+  const words = fold(typed).split(' ').filter(Boolean)
+  if (!words.length) return []
+  const hit = text => { const t = fold(text); return words.every(word => t.includes(word)) }
+  const tabName = id => tabs.find(([key]) => key === id)?.[1] || ''
+  return [
+    ...pages.filter(([, label]) => hit(label)).map(([id, label]) => ({ kind: 'page', id, label, about: 'صفحة' })),
+    ...settings.filter(([key, label, about, tab]) => hit(`${label} ${about} ${tabName(tab)} ${key}`)).map(([key, label, about, tab]) => ({ kind: 'setting', id: `${tab}:${key || label}`, tab, label, about: `التحكم ← ${tabName(tab)}${about ? `. ${about}` : ''}` })),
+  ].slice(0, 8)
+}
