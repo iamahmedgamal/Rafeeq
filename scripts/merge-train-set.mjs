@@ -131,12 +131,16 @@ const restampFromDisk = (index, date) => {
   const prefix = `train-${stampOf(date)}-`
   const names = readdirSync(TRAIN_DIR).filter(name => name.startsWith(prefix) && name.endsWith('.json')).sort()
   if (!names.length) return null
-  const before = JSON.stringify({ copies: copies.map(set => ({ files: set.files, rows: set.rows })), header: index?.trains?.origins })
+  const snapshot = () => JSON.stringify({ copies: copies.map(set => ({ files: set.files, rows: set.rows, at: set.fetchedAtIso })), header: index?.trains?.origins })
+  const before = snapshot()
+  let readAt = ''
+  let readDay = ''
   const files = names.map(name => {
     const bytes = readFileSync(path.join(TRAIN_DIR, name))
     const rows = JSON.parse(bytes.toString('utf8'))
     if (!Array.isArray(rows)) throw new Error(`${name} is not a list of rows`)
     const first = rows.length ? rows[0] : {}
+    if (!readAt && first?.priceFetchedAtIso) { readAt = String(first.priceFetchedAtIso); readDay = String(first.priceFetchedAt || '') }
     return {
       name,
       originAr: String(first?.originAr || ''),
@@ -148,6 +152,19 @@ const restampFromDisk = (index, date) => {
   for (const set of copies) {
     set.files = files.map(file => ({ ...file }))
     set.rows = files.reduce((n, file) => n + file.rows, 0)
+    // The moment too (31 Dec 2026): a second read of the same size replaced the files, the index kept the first read's
+    // moment, and the site said the trains were read at 03:58 while every row said 08:16.
+    if (readAt && set.fetchedAtIso && set.fetchedAtIso !== readAt) {
+      set.fetchedAtIso = readAt
+      if (set.readFinishedAt) set.readFinishedAt = readAt
+      if (set.readStartedAt && Date.parse(set.readStartedAt) > Date.parse(readAt)) set.readStartedAt = readAt
+      if (readDay) Object.assign(set, { fetchedAt: readDay, fetchedFrom: readDay, fetchedTo: readDay })
+    }
+  }
+  const header = index?.meta?.sets?.trains
+  if (readAt && header?.travelDate === date && header.fetchedAtIso) {
+    header.fetchedAtIso = readAt
+    if (readDay) Object.assign(header, { fetchedAt: readDay, fetchedFrom: readDay, fetchedTo: readDay })
   }
   // The header set names the same chunks as its own `origins[]`, and on 29 December 2026 the header day was the 30th:
   // the same file carried the same stale digest in two places, so restating one of them left the gate just as red.
@@ -161,7 +178,7 @@ const restampFromDisk = (index, date) => {
     origin.sha256 = file.sha256
   }
   const rows = copies[0].rows
-  if (JSON.stringify({ copies: copies.map(set => ({ files: set.files, rows: set.rows })), header: index?.trains?.origins }) === before) return null
+  if (snapshot() === before) return null
   return headerTouched ? { files: files.length, rows, header: true } : { files: files.length, rows }
 }
 

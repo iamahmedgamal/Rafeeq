@@ -5,7 +5,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -47,4 +47,22 @@ test('the guards that refuse a set which does not describe itself still fail lou
   assert.equal(run(wrongRows, published('2026-12-24')).status, 1)
   const noFiles = { ...summary(), files: [] }
   assert.equal(run(noFiles, published('2026-12-24')).status, 1)
+})
+
+// 31 Dec 2026: the second read of 1 January had as many rows as the first, so its files stayed, and the index went on
+// saying the trains were read at 03:58 while every row in them said 08:16.
+test('files replaced by a later read of the same size move the day\'s read moment with them', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'merge-train-'))
+  mkdirSync(join(dir, 'transportPrices/train'), { recursive: true })
+  const row = { originAr: 'أ', priceFetchedAt: '2026-12-31', priceFetchedAtIso: '2026-12-31T08:16:24+00:00' }
+  writeFileSync(join(dir, 'transportPrices/train/train-0101-01.json'), JSON.stringify([row]))
+  const set = { travelDate: '2027-01-01', rows: 1, files: [{ name: 'train-0101-01.json', rows: 1 }], fetchedAt: '2026-12-30', fetchedAtIso: '2026-12-30T23:58:41+00:00', readStartedAt: '2026-12-30T23:53:28+00:00', readFinishedAt: '2026-12-30T23:58:41+00:00' }
+  writeFileSync(join(dir, 'set.json'), JSON.stringify(set))
+  writeFileSync(join(dir, 'index.json'), JSON.stringify({ meta: { sets: { trainsByDate: { '2027-01-01': set } } }, trains: { dates: ['2027-01-01'], total: 1 } }))
+  const out = spawnSync(process.execPath, ['scripts/merge-train-set.mjs', '--set-file', join(dir, 'set.json'), '--index', join(dir, 'index.json'), '--today', '2026-12-31'], { encoding: 'utf8' })
+  assert.equal(out.status, 0, out.stderr)
+  const after = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8')).meta.sets.trainsByDate['2027-01-01']
+  assert.equal(after.fetchedAtIso, row.priceFetchedAtIso)
+  assert.equal(after.readFinishedAt, row.priceFetchedAtIso)
+  assert.equal(after.fetchedAt, '2026-12-31')
 })
