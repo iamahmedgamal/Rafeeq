@@ -5848,8 +5848,12 @@
   "dataThrough": "2027-01-02",
   "todayCairo": "2026-12-31",
   "guard": {
-   "ok": true,
-   "checkedAt": "2026-12-31T08:14:21.954Z"
+   "ok": false,
+   "failedAt": "2026-12-31T23:44:45.717Z",
+   "gaps": [
+    "trains 2027-01-02: no set for this day",
+    "1 gap(s): the site is not serving 2027-01-02. Nothing was repaired here - run the read and say so."
+   ]
   },
   "unreadableDays": {
    "2026-12-27": {
