@@ -7,6 +7,8 @@ import kaffini from '../icons/kaffini.png'
 
 const ICONS = { rafeeq, tellmetoo, cvlineo, readvoxa, kaffini }
 
+export const iconUrl = id => ICONS[id]
+
 export default function AppIcon({ id, size = 40 }) {
   return <img className="rfq-icon" src={ICONS[id]} alt="" width={size} height={size} />
 }
