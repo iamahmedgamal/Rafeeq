@@ -7,6 +7,7 @@ import { useLook } from './look'
 import AppRail from './AppRail'
 import Hub from './Hub'
 import NoAccess from './ui/NoAccess'
+import { iconUrl } from './ui/AppIcon'
 import './shell.css'
 
 // One lazy entry per app. Each one lives in its own folder so the isolation check can hold it to its own app's data and
@@ -35,6 +36,15 @@ export default function Shell() {
   // Rafeeq's console names the tab itself while it is open.
   const title = app?.id === 'rafeeq' ? '' : app ? `${app.nameAr} — iJimmy` : 'iJimmy'
   useEffect(() => { if (title) document.title = title }, [title])
+  // The browser tab shows the open app's own icon, so TellMeToo is not wearing Rafeeq's R. The page of all the apps keeps
+  // the site's icon from index.html.
+  const tabIcon = (app && iconUrl(app.id)) || '/icon.svg'
+  useEffect(() => {
+    const link = document.querySelector('link[rel="icon"]')
+    if (!link) return
+    link.href = tabIcon
+    link.type = tabIcon.endsWith('.png') ? 'image/png' : 'image/svg+xml'
+  }, [tabIcon])
 
   const boot = message => <div className="rfq-shell" data-look={look} dir="rtl"><p className="rfq-shell-boot" role="status">{message}</p></div>
 

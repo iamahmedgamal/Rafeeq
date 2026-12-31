@@ -28,6 +28,7 @@ export const Marks = ({ user }) => (
     {user.status === 'suspended' && <i className="tmt-mark" data-kind="stopped">موقوف</i>}
     {user.explore === 1 && <i className="tmt-mark">مقترح</i>}
     {user.explore === -1 && <i className="tmt-mark">مخفي من Explore</i>}
+    {user.googleTest && <i className="tmt-mark" title="حساب بتستخدمه جوجل عشان تجرّب التطبيق. مش محسوب في أرقام الناس.">اختبار جوجل</i>}
   </>
 )
 export const Name = ({ user }) => <span className="tmt-name"><b>{user.name}</b><bdi dir="ltr">/{user.handle}</bdi></span>

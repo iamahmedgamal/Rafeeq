@@ -1,6 +1,6 @@
 import { useCallback, useContext, useState } from 'react'
 import { INK, Legend, Lines, Ring, Spark } from './charts'
-import { May, useFetched } from './hooks'
+import { May, useAction, useFetched } from './hooks'
 import { Answer, Empty, Face, Loading, Marks, Name, Panel, Problem, Tabs } from './parts'
 import { ACTIONS, ago, change, count, detail, fullness, openedIn, percent } from './words'
 
@@ -36,6 +36,57 @@ function needs(summary, go) {
   return list
 }
 
+// Google Play asks for this many testers who stay in the closed test for this many days before the app can go public.
+// This counts the ones who really opened the app on Android since the test started; Google's own accounts are left out.
+const DAY = 86400
+function Testing({ desk, readOnly, onOpen }) {
+  const { data, failed, reload, set } = useFetched(useCallback(() => desk.testing(), [desk]))
+  const { busy, error, run } = useAction()
+  const [back, setBack] = useState('')
+  if (!data) return failed ? <Panel title="الاختبار المقفول"><Problem retry={reload}>{failed}</Problem></Panel> : null
+  const begin = async at => { if (await run(() => desk.saveSettings({ testStart: at }), 'اتحفظ')) set(await desk.testing()) }
+  const backDays = Number(back), fine = back.trim() !== '' && Number.isInteger(backDays) && backDays >= 0 && backDays <= 60
+  const fromDay = () => begin(Math.floor(Date.now() / 1000) - backDays * DAY)
+  const picker = (
+    <form className="tmt-inline" onSubmit={event => { event.preventDefault(); fromDay() }}>
+      <label>بدأ من كام يوم<input type="number" inputMode="numeric" min={0} max={60} value={back} disabled={readOnly} onChange={event => setBack(event.target.value)} /></label>
+      <button className="tmt-plain" disabled={busy || readOnly || !fine}>احفظ</button>
+    </form>
+  )
+  if (!data.start) {
+    return (
+      <Panel title="الاختبار المقفول على Google Play">
+        <p className="tmt-soft">جوجل محتاجة {count(data.goal)} مختبر يفضلوا في الاختبار {count(data.days)} يوم قبل ما التطبيق ينزل للكل. قولّي الاختبار بدأ إمتى، وأنا أعدّلك اللي دخلوا والأيام.</p>
+        <div className="tmt-actions">
+          <button type="button" className="tmt-solid" disabled={busy || readOnly} onClick={() => begin(Math.floor(Date.now() / 1000))}>بدأ النهارده</button>
+          {picker}
+        </div>
+        <Problem>{error}</Problem>
+      </Panel>
+    )
+  }
+  const n = data.testers.length, passed = Math.floor((Date.now() / 1000 - data.start) / DAY), left = Math.max(0, data.days - passed)
+  const enough = n >= data.goal
+  return (
+    <Panel title="الاختبار المقفول على Google Play" more={<span className="tmt-soft">بدأ {ago(data.start)}</span>}>
+      <dl className="tmt-tiles tmt-testing">
+        <div><dt>مختبرين دخلوا التطبيق</dt><dd>{count(n)} من {count(data.goal)}</dd><dd><meter min={0} max={data.goal} value={Math.min(n, data.goal)} aria-label="المختبرين" /></dd></div>
+        <div><dt>{left ? 'فاضل' : 'الأيام'}</dt><dd>{left ? `${count(left)} يوم` : 'خلصت'}</dd><dd><meter min={0} max={data.days} value={Math.min(passed, data.days)} aria-label="الأيام" /></dd></div>
+      </dl>
+      <p className="tmt-soft">{enough && !left ? 'العدد والأيام كملوا. تقدر تطلب النشر للكل من Play Console.' : enough ? 'العدد كمل. فاضل بس الأيام.' : `محتاج ${count(data.goal - n)} كمان يفتحوا التطبيق.`} اللي بيتعدّوا هنا هم اللي فتحوا التطبيق على أندرويد بعد ما الاختبار بدأ، من غير حسابات جوجل.</p>
+      {n > 0 && (
+        <ol className="tmt-rank">
+          {data.testers.map(user => (
+            <li key={user.id}><button type="button" onClick={() => onOpen(user.id)}><Face user={user} /><Name user={user} /><span className="tmt-end">أول مرة {ago(user.first)}</span></button></li>
+          ))}
+        </ol>
+      )}
+      <details className="tmt-more"><summary>غيّر يوم البداية</summary>{picker}</details>
+      <Problem>{error}</Problem>
+    </Panel>
+  )
+}
+
 export default function Home({ desk, summary, go, readOnly }) {
   const may = useContext(May)
   const [span, setSpan] = useState(30)
@@ -60,6 +111,7 @@ export default function Home({ desk, summary, go, readOnly }) {
             : <Empty text="مفيش حاجة مستنياك. كل البلاغات متقفلة والتطبيق شغال." />}
         </Panel>
       )}
+      {may('numbers') && <Testing desk={desk} readOnly={readOnly} onOpen={open} />}
       {!data && !failed && <Loading />}
       {data && (
         <div className="tmt-fresh" data-stale={stale || undefined}>

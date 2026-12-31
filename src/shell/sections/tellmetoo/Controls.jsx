@@ -158,6 +158,74 @@ function Words({ title, about, words, readOnly, save }) {
   )
 }
 
+// The TellMeToo accounts that hear about new support messages and reports. Usernames, one a line.
+function Handles({ now, readOnly, save }) {
+  const [text, setText] = useState(now.join('\n'))
+  const { busy, error, run } = useAction()
+  const next = [...new Set(lines(text).map(line => line.replace(/^[@/]/, '').toLowerCase()))]
+  return (
+    <form className="tmt-form" onSubmit={event => { event.preventDefault(); run(() => save(next), 'اتحفظ') }}>
+      <label className="tmt-wide">اليوزرنيم بتاع كل واحد في سطر<textarea dir="ltr" rows={3} spellCheck="false" placeholder="jimmy" value={text} disabled={readOnly} onChange={event => setText(event.target.value)} /></label>
+      {next.length > 10 && <p className="tmt-wide tmt-red">10 أسامي بالكتير.</p>}
+      <button className="tmt-solid" disabled={busy || readOnly || next.join('\n') === now.join('\n') || next.length > 10}>احفظ</button>
+      <Problem>{error}</Problem>
+    </form>
+  )
+}
+
+// Which emoji people can react with under a published answer, and in what order. One to six, from the server's list.
+function Reactions({ catalog, now, readOnly, save }) {
+  const [picked, setPicked] = useState(now)
+  const { busy, error, run } = useAction()
+  const flip = id => setPicked(list => (list.includes(id) ? list.filter(x => x !== id) : list.length < 6 ? [...list, id] : list))
+  const same = picked.join() === now.join()
+  return (
+    <form className="tmt-form" onSubmit={event => { event.preventDefault(); run(() => save(picked), 'الإيموجي اتحفظت') }}>
+      <p className="tmt-soft tmt-wide">دوس على الإيموجي عشان تختارها أو تشيلها. بتظهر في التطبيق بالترتيب اللي اخترته بيه، ومن 1 لـ6.</p>
+      <div className="tmt-emoji tmt-wide" role="group" aria-label="الإيموجي">
+        {Object.entries(catalog).map(([id, emoji]) => {
+          const at = picked.indexOf(id)
+          return (
+            <button key={id} type="button" aria-pressed={at >= 0} aria-label={`${emoji}${at >= 0 ? `، رقم ${at + 1}` : ''}`} disabled={readOnly || (at < 0 && picked.length >= 6)} onClick={() => flip(id)}>
+              <span aria-hidden="true">{emoji}</span>{at >= 0 && <small>{at + 1}</small>}
+            </button>
+          )
+        })}
+      </div>
+      <p className="tmt-wide" aria-live="polite">{picked.length ? <>هيظهروا كده: <span className="tmt-emoji-row">{picked.map(id => catalog[id]).join(' ')}</span></> : <span className="tmt-red">اختار واحدة على الأقل.</span>}</p>
+      <div className="tmt-actions tmt-wide">
+        <button className="tmt-solid" disabled={busy || readOnly || same || !picked.length}>احفظ الإيموجي</button>
+        {!same && <button type="button" className="tmt-line" disabled={busy} onClick={() => setPicked(now)}>رجّع زي ما كانت</button>}
+      </div>
+      <Problem>{error}</Problem>
+    </form>
+  )
+}
+
+// The app's own word lists. A word tapped here stops counting, and comes back with a second tap.
+const BUILT = { sexual: ['كلام جنسي', 'الرسالة اللي فيها كلمة منهم مش بتتبعت.'], insults: ['شتيمة', 'الرسالة بتستنى المراجعة، أو بتروح للمتفلتر لو المراجعة مقفولة.'] }
+function BuiltWords({ builtin, allowed, readOnly, save }) {
+  const { busy, error, run } = useAction()
+  const flip = word => run(() => save(allowed.includes(word) ? allowed.filter(w => w !== word) : [...allowed, word]), allowed.includes(word) ? 'الكلمة رجعت للفلتر' : 'الكلمة بقت مسموحة')
+  return (
+    <>
+      {Object.entries(BUILT).filter(([kind]) => builtin[kind]).map(([kind, [title, about]]) => {
+        const list = builtin[kind], off = list.filter(w => allowed.includes(w)).length
+        return (
+          <details key={kind} className="tmt-words">
+            <summary><b>{title}</b> <span className="tmt-soft">{count(list.length - off)} كلمة شغالة{off ? `، ومسموح منها ${count(off)}` : ''}</span></summary>
+            <p className="tmt-soft">{about} دوس على أي كلمة عشان تسمح بيها، ودوس تاني عشان ترجّعها.</p>
+            <div className="tmt-chips">
+              {list.map(word => <button key={word} type="button" aria-pressed={!allowed.includes(word)} disabled={busy || readOnly} onClick={() => flip(word)}>{word}</button>)}
+            </div>
+          </details>
+        )
+      })}
+      <Problem>{error}</Problem>
+    </>
+  )
+}
+
 // How the line looks on the yellow first screen, so its length is judged before anyone sees it.
 const Poster = ({ text }) => <p className="tmt-poster tmt-wide" aria-hidden="true">{text || 'خلّي الناس تقولك اللي مش هتقوله في وشك'}</p>
 
@@ -201,6 +269,10 @@ const PHONE = [
   ['appLock', 'قفل التطبيق بالبصمة', 'اختياري لكل واحد من الإعدادات. لو قفلته، التطبيق بيفتح للكل من غير بصمة.'],
   ['ratePrompt', 'طلب التقييم', 'بيظهر مرة واحدة بعد أسبوع استخدام.'],
 ]
+const LINKS = [
+  ['filterLinks', 'اللينكات', 'الرسالة اللي فيها لينك بتروح للمتفلتر.'],
+  ['filterNumbers', 'أرقام التليفونات', 'الرسالة اللي فيها رقم طويل بتروح للمتفلتر.'],
+]
 const GUARDS = [
   ['holdFlagged', 'مراجعة الشتيمة', 'الرسايل اللي فيها شتيمة بتستنى قرارك يوم. لو قفلته بتروح للمتفلتر على طول.'],
   ['photoCheck', 'مراجعة الصور', 'برنامج ببلاش بيبص على الصور المنشورة، واللي يشك فيها بتستخبى لحد قرارك.'],
@@ -209,6 +281,10 @@ const REPORTING = [['crashes', 'تقارير الأعطال', 'التطبيق ي
 const ADS = [
   ['ads', 'الإعلانات', 'بانر صغير في Explore، وإعلان بمكافأة. مشتركين Plus مش بيشوفوا إعلانات.'],
   ['streakAds', 'رجوع الستريك بإعلان', 'اللي يتفرج على إعلان يرجّع يوم فاته. محتاج الإعلانات تكون مفتوحة.'],
+]
+const ALERTS = [
+  ['alertSupport', 'رسالة دعم جديدة', 'إشعار على الموبايل أول ما حد يكتب للدعم.'],
+  ['alertReports', 'بلاغ جديد', 'إشعار على الموبايل أول ما حد يبلّغ عن رسالة أو صفحة.'],
 ]
 const SENDERS = [
   ['replyPush', 'قولّي لما يرد', 'اللي بيبعت من الموقع يقدر يطلب إشعار في المتصفح لما صاحب الصفحة يرد.'],
@@ -285,6 +361,11 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
             {settings.undo && amount('undoSeconds', 'مدة إلغاء الرسالة', 'بالثواني. الإشعار بيوصل لصاحب الصفحة بعدها.', 3, 15)}
           </Panel>
           <Panel title="الاكتشاف والتفاعل">{switches(SOCIAL)}</Panel>
+          {settings.reactions && settings.reactionCatalog && settings.reactionSet && (
+            <Panel title="إيموجي التفاعل">
+              <Reactions key={settings.reactionSet.join()} catalog={settings.reactionCatalog} now={settings.reactionSet} {...shared('reactionSet')} />
+            </Panel>
+          )}
           <Panel title="صفحة اليوزر والمشاركة">{switches(PAGE)}</Panel>
           <Panel title="الأسئلة والستريك">
             {switches(HABITS)}
@@ -317,11 +398,32 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
       {at === 'guard' && (
         <div className="tmt-board tmt-controls">
           <Panel title="المراجعة قبل ما الناس تشوف">{switches(GUARDS)}</Panel>
+          {'alertTo' in settings && (
+            <Panel title="إشعار للفريق على الموبايل">
+              <p className="tmt-soft">الإشعار بيوصل لحسابات TellMeToo دي في التطبيق. بيقول نوع الحاجة بس، والكلام نفسه بيفضل هنا. واحد من كل نوع كل ربع ساعة بالكتير.</p>
+              {switches(ALERTS)}
+              <Handles key={settings.alertTo.join('|')} now={settings.alertTo} {...shared('alertTo')} />
+            </Panel>
+          )}
           <Panel title="وقف الأجهزة لوحده">
             {amount('sendsPerDay', 'رسايل الجهاز في اليوم', 'بعدها الجهاز بيستنى لبكرة.', 5, 500)}
             {amount('autoStrikes', 'محاولات كلام ممنوع', 'لو جهاز وصل للعدد ده في يوم، بيقف يوم كامل.', 2, 50)}
             {amount('autoReporters', 'ناس بلّغت عن نفس الجهاز', 'لو وصلوا للعدد ده في شهر، بيقف أسبوع.', 2, 50)}
           </Panel>
+          {settings.builtinWords ? (
+            <>
+              <Panel title="فلتر الكلام" wide>
+                <p className="tmt-soft">كل رسالة بتتفحص قبل ما توصل. ده اللي بيحصل لكل نوع، وتقدر تغيّر أي حاجة من هنا.</p>
+                <dl className="tmt-filter">
+                  <div data-kind="block"><dt>ممنوع، مش بيتبعت</dt><dd>كلام جنسي، وكلماتك الممنوعة. استغلال الأطفال والتهديد ممنوعين على طول، ومش بيتقفلوا.</dd></div>
+                  <div data-kind="hold"><dt>{settings.holdFlagged ? 'بيستنى مراجعتك' : 'بيروح للمتفلتر'}</dt><dd>الشتيمة، وكلماتك اللي محتاجة مراجعة.{settings.filterLinks || settings.filterNumbers ? ` ${[settings.filterLinks && 'اللينكات', settings.filterNumbers && 'أرقام التليفونات'].filter(Boolean).join(' و')} بتروح للمتفلتر على طول.` : ''}</dd></div>
+                  <div data-kind="allow"><dt>مسموح</dt><dd>{settings.allowWords?.length ? `${count(settings.allowWords.length)} كلمة من الكلمات الجاهزة قفلتها: ${settings.allowWords.join('، ')}` : 'كل الكلمات الجاهزة شغالة.'}</dd></div>
+                </dl>
+                <BuiltWords key={(settings.allowWords || []).join('|')} builtin={settings.builtinWords} allowed={settings.allowWords || []} {...shared('allowWords')} />
+              </Panel>
+              <Panel title="اللينكات والأرقام">{switches(LINKS)}</Panel>
+            </>
+          ) : null}
           {words('blockWords', 'كلمات بتمنع الرسالة', 'الرسالة اللي فيها كلمة من دول مش بتتبعت أصلًا. دي زيادة على القايمة الموجودة في السيرفر.')}
           {words('filterWords', 'كلمات محتاجة مراجعة', 'الرسالة بتقف في المراجعة لحد ما تقرر. لو المراجعة مقفولة، بتروح للمتفلتر.')}
         </div>
