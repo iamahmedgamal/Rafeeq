@@ -110,13 +110,13 @@ function withBaseline(buses) {
 }
 
 test("a today that is nearly whole is not read again, and is not late", () => {
-  const got = run({ index: withBaseline({ "2026-12-29": shortSet(18), "2026-12-30": shortSet(20) }), today: "2026-12-29" });
+  const got = run({ index: withBaseline({ "2026-12-29": shortSet(16), "2026-12-30": shortSet(20) }), today: "2026-12-29" });
   assert.equal(got.day, "2026-12-31", "the day nobody has comes before topping up a day that is nearly whole");
   assert.equal(got.late, "false");
 });
 
 test("a today that is really short is still owed", () => {
-  const got = run({ index: withBaseline({ "2026-12-29": shortSet(17), "2026-12-30": shortSet(20) }), today: "2026-12-29" });
+  const got = run({ index: withBaseline({ "2026-12-29": shortSet(15), "2026-12-30": shortSet(20) }), today: "2026-12-29" });
   assert.equal(got.day, "2026-12-29");
   assert.equal(got.late, "true");
 });
@@ -128,4 +128,29 @@ test("a later day that is nearly whole is topped up once every day is on the sit
   });
   assert.equal(got.day, "2026-12-30");
   assert.equal(got.late, "false");
+});
+
+// 31 Dec 2026: 2 January went out with its buses and without trains (ENR answers for tomorrow alone), and the clock
+// started two more hours of buses for it.
+const noTrains = (index, ...days) => { for (const day of days) delete index.meta.sets.trainsByDate[day]; return index; };
+
+test("a later day with its buses in waits for its trains and the next missing day is read", () => {
+  const index = noTrains(withBaseline({ "2026-12-29": shortSet(20), "2026-12-30": shortSet(20), "2026-12-31": busSet(1400) }), "2026-12-31");
+  const got = run({ index, today: "2026-12-29" });
+  assert.equal(got.day, "2027-01-01");
+  assert.equal(got.read, "core");
+});
+
+test("tomorrow with its buses in and no trains asks for the trains only", () => {
+  const index = noTrains(withBaseline({ "2026-12-29": shortSet(20), "2026-12-30": busSet(1400) }), "2026-12-30");
+  const got = run({ index, today: "2026-12-29" });
+  assert.equal(got.day, "2026-12-30");
+  assert.equal(got.read, "trains");
+});
+
+test("a today without trains raises the alarm but is not read again", () => {
+  const index = noTrains(withBaseline({ "2026-12-29": shortSet(20), "2026-12-30": shortSet(20) }), "2026-12-29");
+  const got = run({ index, today: "2026-12-29" });
+  assert.equal(got.day, "2026-12-31");
+  assert.equal(got.late, "true");
 });
