@@ -89,6 +89,25 @@ function Standing({ user, desk, readOnly, onSaved }) {
   )
 }
 
+// Whether this is one of Google's own test accounts. Only strong signs mark one by itself; the rest is staff's call.
+function TestAccount({ user, desk, readOnly, onSaved }) {
+  const { busy, error, run } = useAction()
+  const set = async (test, done) => { const saved = await run(() => desk.markTest(user.id, test), done); if (saved) onSaved(saved) }
+  const now = user.googleTest ? 'حساب اختبار من جوجل، ومش محسوب في أرقام الناس.' : user.maybeTest ? 'الإيميل شكله زي حسابات جوجل اللي بتجرّب بيها التطبيق، بس محسوب في الأرقام لحد ما تقرر.' : 'حساب عادي، ومحسوب في الأرقام.'
+  return (
+    <>
+      <p>{now}</p>
+      <p className="tmt-soft">{user.testSet === null ? 'ده حكم السيرفر لوحده.' : 'ده اتحدد من الداشبورد.'} السيرفر بيعلّم الحساب لوحده بس لو إيميله على دومين Test Lab بتاع جوجل، أو لو التطبيق قال إنه شغال على أجهزة الاختبار بتاعتهم.</p>
+      <div className="tmt-actions">
+        {user.testSet !== 1 && <button type="button" className="tmt-line" disabled={busy || readOnly} onClick={() => set(true, 'اتعلّم إنه اختبار جوجل')}>ده اختبار جوجل</button>}
+        {user.testSet !== 0 && <button type="button" className="tmt-line" disabled={busy || readOnly} onClick={() => set(false, 'اتعلّم إنه حساب حقيقي')}>ده حساب حقيقي</button>}
+        {user.testSet !== null && <button type="button" className="tmt-plain" disabled={busy || readOnly} onClick={() => set(null, 'رجع لحكم السيرفر')}>سيبه للسيرفر</button>}
+      </div>
+      <Problem>{error}</Problem>
+    </>
+  )
+}
+
 function Badges({ user, desk, readOnly, onSaved }) {
   const [days, setDays] = useState(30)
   const { busy, error, run } = useAction()
@@ -441,6 +460,7 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
             {user.streak && <Panel title="الستريك"><Streak key={`${user.streak.days}|${user.streak.gap?.days}`} {...shared} onSaved={saved} /></Panel>}
             </div>
             <Panel wide title="Explore"><Explore {...shared} onSaved={saved} /></Panel>
+            {'testSet' in user && <Panel title="حساب اختبار جوجل؟"><TestAccount {...shared} onSaved={saved} /></Panel>}
             {((user.avatar && !('mark' in user)) || may('owner')) && <Panel title="حذف">
               <div className="tmt-actions">
                 {user.avatar && !('mark' in user) && <Confirm label="شيل صورته" warn="الصورة هتتمسح، ويقدر يحط غيرها." disabled={busy || readOnly} onYes={() => change({ avatar: null }, 'الصورة اتشالت')} />}

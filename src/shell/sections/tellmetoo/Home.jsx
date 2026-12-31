@@ -148,6 +148,7 @@ export default function Home({ desk, summary, go, readOnly }) {
                 <div><dt>سجّلوا من أسبوع ورجعوا</dt><dd>{percent(data.returning.stayed, data.returning.joined)}</dd></div>
                 <div><dt>رسايل اترد عليها</dt><dd>{percent(data.answered.public + data.answered.private, data.answered.total)}</dd></div>
               </dl>
+              {data.tests && (data.tests.out > 0 || data.tests.maybe > 0) && <p className="tmt-soft">مش محسوب في الأرقام: {count(data.tests.out)} حساب اختبار جوجل.{data.tests.maybe > 0 ? ` و${count(data.tests.maybe)} إيميلهم شكله زيهم بس محسوبين لحد ما تقرر، تلاقيهم في الناس تحت "ممكن اختبار".` : ''}</p>}
             </Panel>
             {may('owner') && <Panel title="آخر اللي اتعمل من هنا" more={<button type="button" className="tmt-plain" onClick={() => go('log')}>السجل</button>}>
               <Problem retry={recent.reload}>{recent.failed}</Problem>

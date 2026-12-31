@@ -4,7 +4,7 @@ import { Face, Marks, Name, Paged, Tabs } from './parts'
 import Person from './Person'
 import { ago, count } from './words'
 
-const STATES = [['', 'الكل'], ['active', 'شغالين'], ['suspended', 'موقوفين'], ['reported', 'اتبلّغ عنهم'], ['verified', 'موثّقين'], ['team', 'الفريق'], ['plus', 'معاهم Plus'], ['featured', 'مقترحين'], ['hidden', 'مخفيين'], ['googleTest', 'اختبار جوجل']]
+const STATES = [['', 'الكل'], ['active', 'شغالين'], ['suspended', 'موقوفين'], ['reported', 'اتبلّغ عنهم'], ['verified', 'موثّقين'], ['team', 'الفريق'], ['plus', 'معاهم Plus'], ['featured', 'مقترحين'], ['hidden', 'مخفيين'], ['googleTest', 'اختبار جوجل'], ['maybeTest', 'ممكن اختبار']]
 const SORTS = [['new', 'الأحدث تسجيل'], ['seen', 'آخر ظهور'], ['messages', 'الأكتر رسايل'], ['followers', 'الأكتر متابعين'], ['reports', 'الأكتر بلاغات']]
 
 export default function People({ desk, origin, readOnly, start = '', open, tab, setOpen, setTab, onNotify, onChanged }) {

@@ -488,6 +488,7 @@ li .tmt-text{font-size:16px!important}
 .tmt .tmt-inline code{font-size:13px;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;word-break:break-all}
 .tmt .tmt-likers{list-style:none;padding:0;margin:8px 0 0;width:100%;display:grid;gap:6px}
 .tmt .tmt-likers li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tmt .tmt-maybe{opacity:.75;border-style:dashed}
 .tmt .tmt-names{list-style:none;padding:0;margin:8px 0 0}
 .tmt .tmt-names li{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--ink);background:var(--card)}
 .tmt .tmt-chips button[aria-pressed=true]{color:var(--ink);text-decoration:none;border-color:var(--soft)}

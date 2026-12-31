@@ -29,6 +29,7 @@ export const Marks = ({ user }) => (
     {user.explore === 1 && <i className="tmt-mark">مقترح</i>}
     {user.explore === -1 && <i className="tmt-mark">مخفي من Explore</i>}
     {user.googleTest && <i className="tmt-mark" title="حساب بتستخدمه جوجل عشان تجرّب التطبيق. مش محسوب في أرقام الناس.">اختبار جوجل</i>}
+    {user.maybeTest && <i className="tmt-mark tmt-maybe" title="الإيميل شكله زي حسابات جوجل اللي بتجرّب بيها التطبيق، بس محسوب في الأرقام لحد ما تقرر من صفحته.">ممكن اختبار جوجل؟</i>}
   </>
 )
 export const Name = ({ user }) => <span className="tmt-name"><b>{user.name}</b><bdi dir="ltr">/{user.handle}</bdi></span>
