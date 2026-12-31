@@ -482,6 +482,10 @@ li .tmt-text{font-size:16px!important}
 .tmt .tmt-chips button{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:13.5px;background:var(--card);color:var(--soft);text-decoration:line-through;cursor:pointer}
 .tmt .tmt-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:10px 0}
 .tmt .tmt-caption{font-size:14px;font-weight:600;margin:4px 0 6px;color:var(--ink)}
+.tmt .tmt-steps{margin:8px 0;padding-inline-start:20px;line-height:1.9}
+.tmt .tmt-steps a{color:inherit;text-decoration:underline}
+.tmt .tmt-check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px}
+.tmt .tmt-inline code{font-size:13px;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;word-break:break-all}
 .tmt .tmt-names{list-style:none;padding:0;margin:8px 0 0}
 .tmt .tmt-names li{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--ink);background:var(--card)}
 .tmt .tmt-chips button[aria-pressed=true]{color:var(--ink);text-decoration:none;border-color:var(--soft)}

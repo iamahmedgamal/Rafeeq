@@ -6,6 +6,8 @@ import { ago, when } from './words'
 function Talk({ id, desk, readOnly, onOpen, onChanged }) {
   const { data, failed, reload, set } = useFetched(useCallback(() => desk.talk(id), [desk, id]))
   const [text, setText] = useState('')
+  const [mail, setMail] = useState(false)
+  const [missed, setMissed] = useState(false)
   const { busy, error, run } = useAction()
   const end = useRef(null)
   const last = data?.items.at(-1)?.id
@@ -14,7 +16,8 @@ function Talk({ id, desk, readOnly, onOpen, onChanged }) {
   if (!data) return failed ? <Problem retry={reload}>{failed}</Problem> : <Loading />
   const send = async event => {
     event.preventDefault()
-    const fresh = await run(() => desk.answerTalk(id, { text: text.trim() }), 'الرد اتبعت')
+    const fresh = await run(() => desk.answerTalk(id, { text: text.trim(), ...(mail && data.canMail ? { email: true } : {}) }), mail && data.canMail ? 'الرد اتبعت في التطبيق وعلى الإيميل' : 'الرد اتبعت')
+    setMissed(fresh?.mailed === false)
     if (fresh) { set(fresh); setText(''); onChanged() }
   }
   const close = async () => { const fresh = await run(() => desk.answerTalk(id, { close: true }), 'الكلام اتقفل'); if (fresh) { set(fresh); onChanged() } }
@@ -35,7 +38,9 @@ function Talk({ id, desk, readOnly, onOpen, onChanged }) {
           <button className="tmt-solid" disabled={busy || readOnly || !text.trim()}>ابعت الرد</button>
           {data.open && <Confirm label="اقفل الكلام" warn="هيتنقل للمقفول. لو كتب تاني هيرجع لوحده." disabled={busy || readOnly} onYes={close} />}
         </div>
+        {data.canMail && <label className="tmt-check"><input type="checkbox" checked={mail} onChange={event => setMail(event.target.checked)} />ابعت الرد على إيميله كمان</label>}
         <p className="tmt-soft">هيوصله إشعار إنك رديت، والكلام نفسه بيقراه جوه التطبيق.</p>
+        {missed && <p className="tmt-red">الرد وصل في التطبيق، بس الإيميل ماتبعتش. شوف صفحة الإيميل في التحكم.</p>}
         <Problem>{error}</Problem>
       </form>
     </>

@@ -1,6 +1,7 @@
 import { useCallback, useContext, useState } from 'react'
 import { May, useAction, useFetched } from './hooks'
 import { Confirm, Loading, Panel, Problem, Tabs } from './parts'
+import Mail from './Mail'
 import { NoticePlace, placeOf } from './Notices'
 import { THEMES, cairoClock, cairoTime, count, lines, noticeLink, versionName } from './words'
 
@@ -309,7 +310,7 @@ function AppLink({ now, readOnly, save }) {
 }
 
 const SALE = [['plusSale', 'بيع Plus', 'زرار الاشتراك في تطبيق أندرويد. الدفع بيحصل من Google Play.']]
-const PAGES = [['features', 'المميزات'], ['look', 'الشكل والكلام'], ['guard', 'الحماية'], ['app', 'الحدود والتحديث'], ['money', 'الإعلانات وPlus']]
+const PAGES = [['features', 'المميزات'], ['look', 'الشكل والكلام'], ['guard', 'الحماية'], ['app', 'الحدود والتحديث'], ['money', 'الإعلانات وPlus'], ['mail', 'الإيميل']]
 
 // Google gives everyone the same practice codes under this number. They show a sample ad and earn nothing.
 const PRACTICE = 'ca-app-pub-3940256099942544/'
@@ -348,7 +349,7 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
   const amount = (key, title, about, low, high) => key in settings && <Amount key={`${key}${settings[key]}`} title={title} about={about} value={settings[key]} low={low} high={high} {...shared(key)} />
   const words = (key, title, about) => settings[key] && <Words key={`${key}${settings[key].join('|')}`} title={title} about={about} words={settings[key]} {...shared(key)} />
   // Where the money comes from is the owner's alone; the server refuses anyone else.
-  const pages = PAGES.filter(([id]) => id !== 'money' || (may('owner') && 'ads' in settings))
+  const pages = PAGES.filter(([id]) => (id !== 'money' || (may('owner') && 'ads' in settings)) && (id !== 'mail' || (may('owner') && 'mailPerDay' in settings)))
   const at = pages.some(([id]) => id === tab) ? tab : 'features'
   return (
     <>
@@ -444,6 +445,7 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
           <AdCodes key={`${settings.adBanner}${settings.adRewarded}`} settings={settings} readOnly={readOnly} save={async changes => set(await desk.saveSettings(changes))} />
         </div>
       )}
+      {at === 'mail' && <Mail desk={desk} readOnly={readOnly} limit={amount('mailPerDay', 'أقصى إيميلات في اليوم', 'جوجل بتسمح بحوالي 500 في اليوم للحساب المجاني. خليه أقل من كده بشوية.', 1, 450)} />}
       {at === 'app' && (
         <div className="tmt-board tmt-controls">
           <Panel title="الحدود">
