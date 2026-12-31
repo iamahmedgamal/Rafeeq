@@ -1,89 +1,5 @@
 [
  {
-  "id": "superjet-own-269-5-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "العامريه",
-  "destination": "عبدالمنعم رياض",
-  "originAr": "العامريه",
-  "destinationAr": "عبدالمنعم رياض",
-  "stopsAr": [
-   "العامريه",
-   "عبدالمنعم رياض"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "08:00",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=5&date=2026-12-31",
-  "startFrom": 215,
-  "departureCount": 1,
-  "seatsAvailable": 44
- },
- {
-  "id": "superjet-own-269-6-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "العامريه",
-  "destination": "الجيزة",
-  "originAr": "العامريه",
-  "destinationAr": "الجيزة",
-  "stopsAr": [
-   "العامريه",
-   "الجيزة"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "08:00",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=6&date=2026-12-31",
-  "startFrom": 215,
-  "departureCount": 1,
-  "seatsAvailable": 44
- },
- {
-  "id": "superjet-own-269-144-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "العامريه",
-  "destination": "نادي السكة",
-  "originAr": "العامريه",
-  "destinationAr": "نادي السكة",
-  "stopsAr": [
-   "العامريه",
-   "نادي السكة"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "08:00",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=144&date=2026-12-31",
-  "startFrom": 215,
-  "departureCount": 1,
-  "seatsAvailable": 44
- },
- {
-  "id": "superjet-own-269-188-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "العامريه",
-  "destination": "عدلي منصور",
-  "originAr": "العامريه",
-  "destinationAr": "عدلي منصور",
-  "stopsAr": [
-   "العامريه",
-   "عدلي منصور"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "08:00",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=188&date=2026-12-31",
-  "startFrom": 215,
-  "departureCount": 1,
-  "seatsAvailable": 44
- },
- {
   "id": "superjet-own-269-18-5stars-2026-12-31",
   "operator": "Super Jet (Arab Union for Land Transport)",
   "origin": "العامريه",
@@ -95,56 +11,14 @@
    "الغردقة"
   ],
   "serviceClass": "5stars",
-  "earliestDeparture": "09:30",
+  "earliestDeparture": "23:30",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=18&date=2026-12-31",
   "startFrom": 640,
-  "departureCount": 2,
-  "seatsAvailable": 40
- },
- {
-  "id": "superjet-own-269-19-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "العامريه",
-  "destination": "شرم - الرويسات",
-  "originAr": "العامريه",
-  "destinationAr": "شرم - الرويسات",
-  "stopsAr": [
-   "العامريه",
-   "شرم - الرويسات"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "00:29",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=19&date=2026-12-31",
-  "startFrom": 690,
   "departureCount": 1,
-  "seatsAvailable": 34
- },
- {
-  "id": "superjet-own-269-273-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "العامريه",
-  "destination": "العين السخنه",
-  "originAr": "العامريه",
-  "destinationAr": "العين السخنه",
-  "stopsAr": [
-   "العامريه",
-   "العين السخنه"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "09:30",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=273&date=2026-12-31",
-  "startFrom": 310,
-  "departureCount": 1,
-  "seatsAvailable": 40
+  "seatsAvailable": 25
  },
  {
   "id": "superjet-own-269-111-5stars-2026-12-31",
@@ -160,12 +34,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "21:00",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=111&date=2026-12-31",
   "startFrom": 520,
   "departureCount": 1,
-  "seatsAvailable": 46
+  "seatsAvailable": 41
  },
  {
   "id": "superjet-own-269-265-5stars-2026-12-31",
@@ -181,12 +55,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "21:00",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=265&date=2026-12-31",
   "startFrom": 530,
   "departureCount": 1,
-  "seatsAvailable": 46
+  "seatsAvailable": 41
  },
  {
   "id": "superjet-own-269-174-5stars-2026-12-31",
@@ -200,34 +74,13 @@
    "سفاجا"
   ],
   "serviceClass": "5stars",
-  "earliestDeparture": "09:30",
+  "earliestDeparture": "23:30",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=174&date=2026-12-31",
   "startFrom": 680,
-  "departureCount": 2,
-  "seatsAvailable": 40
- },
- {
-  "id": "superjet-own-269-216-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "العامريه",
-  "destination": "الطور",
-  "originAr": "العامريه",
-  "destinationAr": "الطور",
-  "stopsAr": [
-   "العامريه",
-   "الطور"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "00:29",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=269&station_to_id=216&date=2026-12-31",
-  "startFrom": 540,
   "departureCount": 1,
-  "seatsAvailable": 34
+  "seatsAvailable": 25
  }
 ]

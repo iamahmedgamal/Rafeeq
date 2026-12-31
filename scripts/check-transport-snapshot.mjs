@@ -21,7 +21,7 @@ import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { compareDayCopies } from './dayRecords.mjs'
+import { compareDayCopies, readDayOf } from './dayRecords.mjs'
 import { busCompletenessProblems } from './busCompleteness.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -105,7 +105,7 @@ else {
       if (String(set?.readStartedAt || '') !== marks[0]) fail(`the bus set for ${date} says it was read from ${set?.readStartedAt || '(nothing)'} but its oldest source answered at ${marks[0]}`)
       const newest = marks[marks.length - 1]
       if (!(Date.parse(String(set?.readFinishedAt || '')) >= Date.parse(newest))) fail(`the bus set for ${date} says it finished reading at ${set?.readFinishedAt || '(nothing)'}, before its newest source answered at ${newest}`)
-      const readDay = marks[0].slice(0, 10)
+      const readDay = readDayOf(marks[0])
       if (String(set?.fetchedAt || '') !== readDay) fail(`the bus set for ${date} dates its read ${set?.fetchedAt || '(nothing)'} but its oldest source answered on ${readDay}: the read date is the age of the oldest row, not the day the file was assembled`)
     }
     let setRows = 0

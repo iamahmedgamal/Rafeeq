@@ -438,7 +438,9 @@ export function prunePastDays(index, today = todayCairo(), { publishedDays = nul
 // When this run started reading. A set carries both ends of its read, because "when did we see this" is a moment and
 // a date cannot answer it: the 21 December rows shipped with the travel date as their fetch time, which was a day
 // that had not happened yet (Ahmed, 20 Dec 2026).
-const READ_STARTED_AT = new Date().toISOString();
+// The same instant as READ_AT, not a second look at the clock: every source mark carries READ_AT, and on 31 Dec 2026 the
+// two were one millisecond apart, so the gate refused 1,389 good rows for «starting» after their own oldest source.
+const READ_STARTED_AT = READ_AT;
 const wantTrains = args.trains === true || String(args.operators || "").split(",").includes("enr");
 const wanted = String(args.operators || "superjet,gobus,highjet,bluebus")
   .split(",")
@@ -2083,9 +2085,12 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     // `done` is what a resumed run is allowed to trust: the operator returned normally. A checkpoint taken while it
     // was still reading has rows but no mark, so the next run reads that operator again instead of keeping half of it
     // and calling the day complete.
+    // Rows kept from an earlier read keep that read's age on the source: a repair of twenty stations does not make the
+    // other thirty as new as itself.
+    const earlier = index.meta.sources[date][mark.key]?.at;
     index.meta.sources[date][mark.key] = {
       rows: Number(mark.rows) || 0,
-      at: readAt,
+      at: kept.length && Date.parse(earlier) < Date.parse(readAt) ? earlier : readAt,
       done: mark.done === true,
       // The operator's own answer said it runs nothing that day: recorded with its evidence, and the day is judged
       // without it. Any other zero-row answer is a failure and leaves the day incomplete.

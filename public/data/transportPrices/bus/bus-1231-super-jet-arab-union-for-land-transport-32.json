@@ -11,13 +11,13 @@
    "رمسيس"
   ],
   "serviceClass": "5stars",
-  "earliestDeparture": "02:00",
+  "earliestDeparture": "12:15",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=3&date=2026-12-31",
   "startFrom": 250,
-  "departureCount": 9,
+  "departureCount": 5,
   "seatsAvailable": 49
  },
  {
@@ -32,13 +32,13 @@
    "الجيزة"
   ],
   "serviceClass": "5stars",
-  "earliestDeparture": "02:00",
+  "earliestDeparture": "12:15",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=6&date=2026-12-31",
   "startFrom": 250,
-  "departureCount": 9,
+  "departureCount": 5,
   "seatsAvailable": 49
  },
  {
@@ -53,13 +53,13 @@
    "نادي السكة"
   ],
   "serviceClass": "5stars",
-  "earliestDeparture": "02:00",
+  "earliestDeparture": "12:15",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=144&date=2026-12-31",
   "startFrom": 250,
-  "departureCount": 9,
+  "departureCount": 5,
   "seatsAvailable": 49
  },
  {
@@ -74,13 +74,13 @@
    "عدلي منصور"
   ],
   "serviceClass": "5stars",
-  "earliestDeparture": "02:00",
+  "earliestDeparture": "12:15",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=188&date=2026-12-31",
   "startFrom": 250,
-  "departureCount": 9,
+  "departureCount": 5,
   "seatsAvailable": 49
  },
  {
@@ -97,8 +97,8 @@
   "serviceClass": "5stars",
   "earliestDeparture": "22:00",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=18&date=2026-12-31",
   "startFrom": 365,
   "departureCount": 1,
@@ -118,8 +118,8 @@
   "serviceClass": "5stars",
   "earliestDeparture": "22:00",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=174&date=2026-12-31",
   "startFrom": 275,
   "departureCount": 1,
