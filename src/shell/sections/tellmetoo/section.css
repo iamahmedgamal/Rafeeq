@@ -480,5 +480,9 @@ li .tmt-text{font-size:16px!important}
 .tmt .tmt-words summary{cursor:pointer;padding:4px 0}
 .tmt .tmt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tmt .tmt-chips button{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:13.5px;background:var(--card);color:var(--soft);text-decoration:line-through;cursor:pointer}
+.tmt .tmt-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:10px 0}
+.tmt .tmt-caption{font-size:14px;font-weight:600;margin:4px 0 6px;color:var(--ink)}
+.tmt .tmt-names{list-style:none;padding:0;margin:8px 0 0}
+.tmt .tmt-names li{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--ink);background:var(--card)}
 .tmt .tmt-chips button[aria-pressed=true]{color:var(--ink);text-decoration:none;border-color:var(--soft)}
 @media (max-width:820px){.tmt .tmt-filter{grid-template-columns:1fr}}
