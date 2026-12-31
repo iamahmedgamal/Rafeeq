@@ -52,6 +52,20 @@ export const Empty = ({ text }) => <p className="tmt-empty">{text}</p>
 export const Panel = ({ title, more, wide, children }) => <section className="tmt-panel" data-wide={wide || undefined}>{title && <header><h3>{title}</h3>{more}</header>}{children}</section>
 
 // A published answer, wherever it is listed. Private messages never reach the dashboard unless reported.
+// Who liked one answer, fetched only when staff open it.
+function Likers({ id, desk, onOpen }) {
+  const [list, setList] = useState(null)
+  const { busy, error, run } = useAction()
+  const open = async () => { const got = await run(() => desk.likers(id)); if (got) setList(got.items) }
+  if (!list) return <><button type="button" className="tmt-plain" disabled={busy} onClick={open}>مين عمل لايك</button><Problem>{error}</Problem></>
+  if (!list.length) return <span>اللايكات دي من قبل ما الأسامي تتسجل.</span>
+  return (
+    <ul className="tmt-likers">
+      {list.map(user => <li key={user.id}><button type="button" className="tmt-by-line" onClick={() => onOpen?.(user.id)}><Face user={user} /><Name user={user} /></button><small>{ago(user.at)}</small></li>)}
+    </ul>
+  )
+}
+
 export function Answer({ item, desk, readOnly, onOpen, onGone }) {
   const { busy, error, run } = useAction()
   const take = async () => { if (await run(() => desk.unpublish(item.id), 'الرد اتشال من الصفحة')) onGone() }
@@ -66,6 +80,7 @@ export function Answer({ item, desk, readOnly, onOpen, onGone }) {
       <Picture className="tmt-shot" src={bare ? null : item.pic} alt="الصورة اللي رد بيها" />
       {item.voice && <audio className="tmt-voice" controls preload="none" src={item.voice} aria-label={`رد صوتي، ${count(item.secs)} ثانية`} />}
       <footer><span>لايكات: {count(item.likes)}</span><span>{ago(item.at)}</span>
+        {desk && item.likes > 0 && <Likers id={item.id} desk={desk} onOpen={onOpen} />}
         {onGone && item.pic && !bare && <Confirm plain label="امسح الصورة" warn="الصورة هتتمسح نهائي، والكلام هيفضل مكانه." disabled={busy || readOnly} onYes={strip} />}
         {onGone && <Confirm plain label="شيله من الصفحة" warn="هيختفي من صفحته قدام الناس، وهيفضل موجود عنده في رسايله." disabled={busy || readOnly} onYes={take} />}
       </footer>

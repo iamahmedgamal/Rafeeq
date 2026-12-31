@@ -124,6 +124,7 @@ export function createDesk({ origin, getToken, readOnly = false, fetcher = (...a
     overview: days => call('GET', `/overview?days=${days}`),
     answers: (sort, pics, cursor) => call('GET', `/answers?${query({ sort, pics: pics ? 1 : 0, cursor })}`),
     unpublish: id => call('POST', `/messages/${id}/unpublish`, {}),
+    likers: id => call('GET', `/answers/${id}/likes`),
     notices: cursor => call('GET', `/notices?${query({ cursor })}`),
     notify: notice => call('POST', '/notices', notice),
     unplan: id => call('DELETE', `/planned/${id}`),
