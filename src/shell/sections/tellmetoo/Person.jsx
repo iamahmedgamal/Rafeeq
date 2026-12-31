@@ -393,7 +393,7 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
   const at = known.includes(tab) ? tab : 'summary'
   const shared = { user, desk, readOnly }
   const badge = { ...user, official: user.mark === 'official', staff: user.mark === 'staff', plus: user.plusUntil * 1000 > Date.now() }
-  const tiles = [['رسايل وصلته', count(user.messages.total)], ['رد على', percent(user.messages.replied, user.messages.total)], ['ناشر', count(user.messages.published)], ['لايكات', count(user.messages.likes)], ['بيتابعوه', count(user.followers)], ['زيارات في 30 يوم', count(user.visits)], ['اتبلّغ عن صفحته', count(user.reports.about)]]
+  const tiles = [['رسايل وصلته', count(user.messages.total)], ['رد على', percent(user.messages.replied, user.messages.total)], ['ناشر', count(user.messages.published)], ['لايكات', count(user.messages.likes)], ['بيتابعوه', count(user.followers)], ['بيتابع', count(user.following)], ['زيارات في 30 يوم', count(user.visits)], ['اتبلّغ عن صفحته', count(user.reports.about)]]
   return (
     <div className="tmt-person">
       {back}
