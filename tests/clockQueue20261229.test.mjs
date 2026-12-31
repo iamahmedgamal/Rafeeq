@@ -97,3 +97,35 @@ test("the job checks the tree out before it runs a script from it", () => {
   assert.ok(checkout > -1, "the job must check the repository out");
   assert.ok(checkout < firstScript, "the checkout has to come before anything that runs a script from the tree");
 });
+
+// 31 Dec 2026: today was published two origins short, and the clock spent two hours re-reading it. The morning buses had
+// left, the read came back smaller, and the gate refused it.
+const names = Array.from({ length: 20 }, (_, i) => `origin ${i}`);
+const shortSet = (have) => busSet(have * 10, { complete: false, origins: names.slice(0, have).map((origin) => ({ origin })) });
+function withBaseline(buses) {
+  const trains = Object.fromEntries(Object.keys(buses).map((day) => [day, trainSet(19000)]));
+  const index = published({ buses, trains });
+  index.meta.busesBaseline = { origins: names };
+  return index;
+}
+
+test("a today that is nearly whole is not read again, and is not late", () => {
+  const got = run({ index: withBaseline({ "2026-12-29": shortSet(18), "2026-12-30": shortSet(20) }), today: "2026-12-29" });
+  assert.equal(got.day, "2026-12-31", "the day nobody has comes before topping up a day that is nearly whole");
+  assert.equal(got.late, "false");
+});
+
+test("a today that is really short is still owed", () => {
+  const got = run({ index: withBaseline({ "2026-12-29": shortSet(17), "2026-12-30": shortSet(20) }), today: "2026-12-29" });
+  assert.equal(got.day, "2026-12-29");
+  assert.equal(got.late, "true");
+});
+
+test("a later day that is nearly whole is topped up once every day is on the site", () => {
+  const got = run({
+    index: withBaseline({ "2026-12-29": shortSet(19), "2026-12-30": shortSet(19), "2026-12-31": shortSet(20), "2027-01-01": shortSet(20) }),
+    today: "2026-12-29",
+  });
+  assert.equal(got.day, "2026-12-30");
+  assert.equal(got.late, "false");
+});

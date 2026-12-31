@@ -154,6 +154,14 @@ jobs:
             // whole reads without a row.
             const owed = [];
             const acceptedShort = [];
+            const topUps = [];
+            const settledDays = [];
+            // Nearly whole: at least nine in ten of the origins the baseline names are there.
+            const baseline = [...new Set(idx?.meta?.busesBaseline?.origins || [])];
+            const nearlyWhole = (set) => {
+              const have = new Set((Array.isArray(set.origins) ? set.origins : []).map((o) => String(o?.origin ?? o)));
+              return baseline.length > 0 && baseline.filter((o) => have.has(o)).length >= baseline.length * 0.9;
+            };
             // From today, not from tomorrow. Until 29 Dec 2026 the queue started at D+1, so the moment Cairo passed
             // midnight the day that had never been published - 2026-12-29 - fell out of it: no read was owed for it
             // and `late` went false while the app was still serving the 27th and 28th. A day people are looking at
@@ -174,6 +182,15 @@ jobs:
                 continue;
               }
               if (bus.complete !== true) {
+                // 31 Dec 2026: today was on the site with 1,224 rows, two origins from "complete", and the clock read
+                // it again for two hours. By then the morning buses had left, the read came back with 918, and the
+                // publish gate refused it, as it must. A re-read of today can only shrink it, so a today that is
+                // nearly whole is left alone. A later day that is nearly whole is topped up after the days that are
+                // not on the site at all.
+                if (nearlyWhole(bus)) {
+                  if (i === 0) { settledDays.push({ day, why: "today is published and nearly whole; reading it again only loses the buses that have left" }); continue; }
+                  if (attemptsForDay(day) < MAX_ATTEMPTS && !reserved) { topUps.push({ day, why: `nearly whole, topped up (attempt ${attemptsForDay(day) + 1} of ${MAX_ATTEMPTS})` }); continue; }
+                }
                 const tried = attemptsForDay(day);
                 if (tried >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: `short after ${tried} attempts` }); continue; }
                 if (reserved) { keepLast(`bus side is short (attempt ${tried + 1} of ${MAX_ATTEMPTS})`); continue; }
@@ -195,6 +212,7 @@ jobs:
               }
             }
             for (const item of acceptedShort) reasons.push(`${item.day} is accepted short: ${item.why}`);
+            for (const item of settledDays) reasons.push(`${item.day} is left as it is: ${item.why}`);
             for (const item of blockedDays) reasons.push(`${item.day} is blocked today, not written off: ${item.why}`);
             for (const item of reservedDays) reasons.push(`${item.day} keeps its last attempt: ${item.why}`);
             // A day that never published at all is not "accepted short", it is missing, and the app has nothing to
@@ -207,6 +225,7 @@ jobs:
             // The earliest owed day is the one to read. Nothing is read before 02:30Z: the source has not
             // accumulated a day before that, and the four reads in the transport-daily header are the measurement
             // (00:35Z gave 532 rows over 67 origins; the read that started 02:30Z gave 670 over 89).
+            if (!owed.length && topUps.length) owed.push(topUps[0]);
             const first = owed[0] || null;
             if (first && hourZ >= 2.5) { pick = first.day; reasons.push(`${first.day} is owed: ${first.why}`); }
             if (first && hourZ < 2.5) reasons.push(`${first.day} is owed but it is before 02:30Z`);
@@ -219,7 +238,7 @@ jobs:
               if (item.day <= today) { late = true; reasons.push(`${item.day} has started and is still not published`); }
             }
             const tomorrow = addDays(today, 1);
-            if (hourZ >= 7 && owed.some((x) => x.day === tomorrow)) {
+            if (hourZ >= 7 && owed.some((x) => x.day === tomorrow && !topUps.includes(x))) {
               late = true;
               reasons.push(`${tomorrow} was still not published at ${new Date().toISOString()}`);
             }
