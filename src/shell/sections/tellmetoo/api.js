@@ -107,6 +107,7 @@ export function createDesk({ origin, getToken, readOnly = false, fetcher = (...a
     reports: (status, cursor) => call('GET', `/reports?${query({ status, cursor })}`),
     decide: (id, decision, network) => call('POST', `/reports/${id}`, network ? { decision, network } : { decision }),
     reportsOf: (uid, status, cursor) => call('GET', `/reports?${query({ status, uid, cursor })}`),
+    search: (q, smart) => call('GET', `/search?${query({ q, smart: smart ? '' : '0' })}`),
     users: (q, status, sort, cursor) => call('GET', `/users?${query({ q, status, sort, cursor })}`),
     user: id => call('GET', `/users/${encodeURIComponent(id)}`),
     editUser: (id, changes) => call('PATCH', `/users/${encodeURIComponent(id)}`, changes),
