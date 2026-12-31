@@ -11,14 +11,14 @@
    "محرم بك"
   ],
   "serviceClass": "5stars",
-  "earliestDeparture": "07:00",
+  "earliestDeparture": "10:00",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=4&station_to_id=7&date=2026-12-31",
   "startFrom": 215,
-  "departureCount": 10,
-  "seatsAvailable": 48
+  "departureCount": 8,
+  "seatsAvailable": 46
  },
  {
   "id": "superjet-own-4-7-RoyalStars-2026-12-31",
@@ -32,56 +32,14 @@
    "محرم بك"
   ],
   "serviceClass": "royalstars",
-  "earliestDeparture": "09:00",
+  "earliestDeparture": "14:00",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=4&station_to_id=7&date=2026-12-31",
   "startFrom": 260,
-  "departureCount": 2,
-  "seatsAvailable": 35
- },
- {
-  "id": "superjet-own-4-20-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "الترجمان",
-  "destination": "ميامى",
-  "originAr": "الترجمان",
-  "destinationAr": "ميامى",
-  "stopsAr": [
-   "الترجمان",
-   "ميامى"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "08:00",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=4&station_to_id=20&date=2026-12-31",
-  "startFrom": 250,
   "departureCount": 1,
-  "seatsAvailable": 38
- },
- {
-  "id": "superjet-own-4-16-5stars-2026-12-31",
-  "operator": "Super Jet (Arab Union for Land Transport)",
-  "origin": "الترجمان",
-  "destination": "مرسي مطروح",
-  "originAr": "الترجمان",
-  "destinationAr": "مرسي مطروح",
-  "stopsAr": [
-   "الترجمان",
-   "مرسي مطروح"
-  ],
-  "serviceClass": "5stars",
-  "earliestDeparture": "00:55",
-  "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
-  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=4&station_to_id=16&date=2026-12-31",
-  "startFrom": 380,
-  "departureCount": 1,
-  "seatsAvailable": 29
+  "seatsAvailable": 34
  },
  {
   "id": "superjet-own-4-17-5stars-2026-12-31",
@@ -95,14 +53,14 @@
    "بورسعيد"
   ],
   "serviceClass": "5stars",
-  "earliestDeparture": "06:15",
+  "earliestDeparture": "10:00",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=4&station_to_id=17&date=2026-12-31",
   "startFrom": 160,
-  "departureCount": 10,
-  "seatsAvailable": 48
+  "departureCount": 13,
+  "seatsAvailable": 47
  },
  {
   "id": "superjet-own-4-17-RoyalStars-2026-12-31",
@@ -116,13 +74,13 @@
    "بورسعيد"
   ],
   "serviceClass": "royalstars",
-  "earliestDeparture": "07:15",
+  "earliestDeparture": "11:00",
   "priceTravelDate": "2026-12-31",
-  "priceFetchedAt": "2026-12-30",
-  "priceFetchedAtIso": "2026-12-30T14:08:20.907Z",
+  "priceFetchedAt": "2026-12-31",
+  "priceFetchedAtIso": "2026-12-30T23:46:12.080Z",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=4&station_to_id=17&date=2026-12-31",
   "startFrom": 200,
-  "departureCount": 8,
-  "seatsAvailable": 31
+  "departureCount": 6,
+  "seatsAvailable": 23
  }
 ]

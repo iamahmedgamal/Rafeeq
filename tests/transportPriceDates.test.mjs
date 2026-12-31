@@ -96,8 +96,12 @@ test('the read range matches the read dates actually in each set\'s own chunks',
       continue
     }
     assert.equal(rr.from, read[0], mode + ' first read date')
-    assert.equal(rr.to, read[read.length - 1], mode + ' last read date')
-    assert.equal(rr.single, read.length === 1, mode + ' single vs range')
+    // A row carries the day its company's read STARTED; the set also knows when the whole read finished. A read that
+    // starts at 22:30 in Cairo finishes after midnight, so the range may end on the finish's own day, and on no other.
+    const last = read[read.length - 1]
+    const finished = dates.readFinishedAt ? new Date(dates.readFinishedAt).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) : last
+    assert.equal(rr.to, finished > last ? finished : last, mode + ' last read date')
+    assert.equal(rr.single, rr.from === rr.to, mode + ' single vs range')
   }
 })
 

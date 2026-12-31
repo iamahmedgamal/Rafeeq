@@ -485,6 +485,13 @@ jobs:
           git push origin "$commit:refs/heads/transport-data"
           echo "::notice::Kept the train set on transport-data."
 
+      - name: Say when each bus day was really read
+        # The window of a day is measured from the companies' own answers, after everything that can add rows has run. A
+        # day resumed or repaired on the next date kept the first run's start and the last run's date, and the gate
+        # refused the whole snapshot for it: 31 Dec 2026, twice, with 1 January read whole behind it.
+        if: always()
+        run: node scripts/apply-read-window.mjs --write
+
       - name: Add the Horus buses, a few lines at a time
         # Horus is one more company, never a reason for a day to be late: about ten requests, twenty seconds apart, to a
         # marketplace that closes after forty an hour. It is written only when the day still passes the gate with it; if

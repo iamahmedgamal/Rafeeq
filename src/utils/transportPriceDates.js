@@ -266,14 +266,21 @@ export function priceDatesFor (index, kind, travelDate) {
 
 // The read date(s) a section may print. from/to fall back to fetchedAt when a set does not carry a
 // range, so an older index still renders one date rather than nothing.
+// The day of an instant is Cairo's, like the date on every row: a read that starts at 01:46 in Cairo carries 23:46 of the
+// day before in its UTC text, and printing that text's day said «yesterday» about rows read today (31 Dec 2026).
+const cairoDay = instant => {
+  const at = new Date(instant)
+  return Number.isNaN(at.getTime()) ? instant.slice(0, 10) : at.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+}
+
 export function readRange (dates) {
   // A set that carries the clock of its own read says so with it: the finish is what the reader prints, and the start
   // is what makes a range. A set that has only a finish says the start was not recorded instead of inventing one.
   const finished = str(dates && dates.readFinishedAt)
   const started = str(dates && dates.readStartedAt)
   if (finished) {
-    const finishDay = finished.slice(0, 10)
-    const startDay = started ? started.slice(0, 10) : ''
+    const finishDay = cairoDay(finished)
+    const startDay = started ? cairoDay(started) : ''
     if (startDay && startDay !== finishDay) return { from: startDay, to: finishDay, single: false, startUnknown: false, clock: { start: started, finish: finished } }
     return { from: finishDay, to: finishDay, single: true, startUnknown: !startDay, clock: { start: started, finish: finished } }
   }

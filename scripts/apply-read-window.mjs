@@ -59,5 +59,5 @@ console.log(`day ${day}`)
 for (const key of Object.keys(after)) console.log(`  ${key}: ${JSON.stringify(before[key])} -> ${JSON.stringify(after[key])}`)
 const win = windows[day] || dayReadWindow(index, day)
 console.log(`  window: ${win ? `${win.oldest} .. ${win.newest}` : 'no measured read instant'}`)
-if (args.write) { writeFileSync(file, JSON.stringify(index, null, 2) + '\n'); console.log(`written: ${file}`) }
+if (args.write) { writeFileSync(file, JSON.stringify(index, null, 1) + '\n'); console.log(`written: ${file}`) }
 else console.log('report only: pass --write to save')

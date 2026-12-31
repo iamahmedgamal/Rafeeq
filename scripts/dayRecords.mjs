@@ -196,6 +196,10 @@ export function dayReadWindow(index, day) {
   return { oldest: marks[0], newest: marks[marks.length - 1], marks }
 }
 
+// The day an instant belongs to is Cairo's, because the rows are dated that way: a read that starts at 01:46 in Cairo is
+// 23:46 of the day before in UTC, and cutting the UTC text dated the set a day older than every row inside it.
+export const readDayOf = instant => new Date(instant).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+
 // The window a day record should carry, written from the sources. `fetchedAt` is the day of the OLDEST read, because a
 // reader asking "how old is this price" is asking about the oldest row on the screen, not about the newest.
 export function applyDayReadWindow(index, day, { assembledAt = '' } = {}) {
@@ -209,9 +213,9 @@ export function applyDayReadWindow(index, day, { assembledAt = '' } = {}) {
   const newest = previousFinish && previousFinish > win.newest ? previousFinish : win.newest
   set.readStartedAt = win.oldest
   set.readFinishedAt = newest
-  set.fetchedAt = win.oldest.slice(0, 10)
-  set.fetchedFrom = win.oldest.slice(0, 10)
-  set.fetchedTo = newest.slice(0, 10)
+  set.fetchedAt = readDayOf(win.oldest)
+  set.fetchedFrom = readDayOf(win.oldest)
+  set.fetchedTo = readDayOf(newest)
   if (assembledAt) set.assembledAt = assembledAt
   return { ...win, newest }
 }
@@ -228,7 +232,10 @@ export function refreshIndexReadWindows(index, options = {}) {
   const newest = Object.values(windows).map(w => w.newest).sort()
   if (oldest.length) {
     meta.readStartedAt = oldest[0]
-    meta.readFinishedAt = newest[newest.length - 1]
+    // The index's own finish is the newest read in the file, trains included: on 31 Dec 2026 the bus read outlived the
+    // train read, but a trains-only morning ends the other way round.
+    const trains = Object.values(meta.sets?.trainsByDate || {}).map(set => Date.parse(str(set?.readFinishedAt))).filter(Number.isFinite)
+    meta.readFinishedAt = new Date(Math.max(Date.parse(newest[newest.length - 1]), ...trains)).toISOString()
   }
   syncDayCopies(index)
   syncBusOpeningHeader(index)
