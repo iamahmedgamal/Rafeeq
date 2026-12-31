@@ -406,6 +406,7 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
             </Panel>
           )}
           <Panel title="وقف الأجهزة لوحده">
+            {amount('sendsPerHour', 'أسئلة الجهاز في الساعة', 'أقصى عدد أسئلة مجهولة يبعتها جهاز واحد في ساعة، لكل الصفحات مع بعض. بعدها بيستنى الساعة اللي بعدها.', 1, 200)}
             {amount('sendsPerDay', 'رسايل الجهاز في اليوم', 'بعدها الجهاز بيستنى لبكرة.', 5, 500)}
             {amount('autoStrikes', 'محاولات كلام ممنوع', 'لو جهاز وصل للعدد ده في يوم، بيقف يوم كامل.', 2, 50)}
             {amount('autoReporters', 'ناس بلّغت عن نفس الجهاز', 'لو وصلوا للعدد ده في شهر، بيقف أسبوع.', 2, 50)}
@@ -454,7 +455,16 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
             {switches(REPORTING)}
           </Panel>
           {'updateText' in settings && <Update key={`u${settings.minAndroid}${JSON.stringify(settings.updateText)}`} desk={desk} settings={settings} readOnly={readOnly} save={async changes => set(await desk.saveSettings(changes))} />}
-          {words('reservedNames', 'أسامي محدش ياخدها', 'زي اسم شركة أو حد مشهور. أسامي زي official وsupport وtellmetoo واللي شبههم محجوزة لوحدها، وإنت تقدر تدّيها لحد من صفحته.')}
+          {words('reservedNames', 'أسامي محدش ياخدها', 'زي اسم شركة أو حد مشهور. أي اسم تكتبه هنا ودوس حفظ، محدش يقدر يسجّل بيه. أسامي زي official وsupport وtellmetoo والقايمة الجاهزة تحت محجوزة لوحدها، وإنت تقدر تدّي أي اسم منهم لصاحبه من صفحته.')}
+          {settings.builtinNames && (
+            <Panel title="الأسامي المحجوزة الجاهزة">
+              <p className="tmt-soft">{count(settings.builtinNames.length)} اسم مهم محجوز من غير ما تعمل حاجة: تطبيقات، بنوك ومحافظ، شركات موبايل، أندية، ماركات، ومشاهير مصريين وعرب وأجانب. والأسامي الشبيهة ليهم محجوزة برضه، حتى لو فيها شَرطة أو رقم مكان حرف. اللي كان واخد اسم منهم قبل كده بيفضل معاه.</p>
+              <details className="tmt-words">
+                <summary><b>شوف القايمة</b></summary>
+                <ul className="tmt-chips tmt-names">{settings.builtinNames.map(name => <li key={name} dir="ltr">{name}</li>)}</ul>
+              </details>
+            </Panel>
+          )}
         </div>
       )}
     </>
