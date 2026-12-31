@@ -93,6 +93,8 @@ export default function Desk({ origin, site, getToken, readOnly }) {
     return () => { window.removeEventListener('keydown', away); window.removeEventListener('pointerdown', away) }
   }, [menu])
   const all = Object.entries(waiting).reduce((sum, [id, n]) => sum + (opens(id) && n > 0 ? n : 0), 0)
+  // The browser tab says how many things are waiting, so it can be seen from another tab without opening this one.
+  useEffect(() => { document.title = all ? `(${all}) TellMeToo — iJimmy` : 'TellMeToo — iJimmy' }, [all])
   const shared = { desk, readOnly }
   const person = more => (may('people') ? go('people', more) : say('صفحات الناس مش من صلاحياتك'))
   const findUser = handle => person({ find: handle })

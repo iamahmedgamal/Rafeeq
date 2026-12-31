@@ -456,3 +456,9 @@ li .tmt-text{font-size:16px!important}
 }
 .tmt .tmt-board :not(.tmt-wall)>.tmt-answer:last-child{border:0;padding-bottom:0}
 .tmt-board .tmt-shot{max-height:130px}
+
+/* The closed test: two tiles with a bar under each number. */
+.tmt .tmt-testing{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tmt .tmt-testing meter{width:100%;height:8px;margin-top:6px}
+.tmt .tmt-inline{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.tmt .tmt-inline label{display:grid;gap:4px;font-size:13.5px}

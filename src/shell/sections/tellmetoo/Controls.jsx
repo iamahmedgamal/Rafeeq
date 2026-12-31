@@ -158,6 +158,21 @@ function Words({ title, about, words, readOnly, save }) {
   )
 }
 
+// The TellMeToo accounts that hear about new support messages and reports. Usernames, one a line.
+function Handles({ now, readOnly, save }) {
+  const [text, setText] = useState(now.join('\n'))
+  const { busy, error, run } = useAction()
+  const next = [...new Set(lines(text).map(line => line.replace(/^[@/]/, '').toLowerCase()))]
+  return (
+    <form className="tmt-form" onSubmit={event => { event.preventDefault(); run(() => save(next), 'اتحفظ') }}>
+      <label className="tmt-wide">اليوزرنيم بتاع كل واحد في سطر<textarea dir="ltr" rows={3} spellCheck="false" placeholder="jimmy" value={text} disabled={readOnly} onChange={event => setText(event.target.value)} /></label>
+      {next.length > 10 && <p className="tmt-wide tmt-red">10 أسامي بالكتير.</p>}
+      <button className="tmt-solid" disabled={busy || readOnly || next.join('\n') === now.join('\n') || next.length > 10}>احفظ</button>
+      <Problem>{error}</Problem>
+    </form>
+  )
+}
+
 // How the line looks on the yellow first screen, so its length is judged before anyone sees it.
 const Poster = ({ text }) => <p className="tmt-poster tmt-wide" aria-hidden="true">{text || 'خلّي الناس تقولك اللي مش هتقوله في وشك'}</p>
 
@@ -209,6 +224,10 @@ const REPORTING = [['crashes', 'تقارير الأعطال', 'التطبيق ي
 const ADS = [
   ['ads', 'الإعلانات', 'بانر صغير في Explore، وإعلان بمكافأة. مشتركين Plus مش بيشوفوا إعلانات.'],
   ['streakAds', 'رجوع الستريك بإعلان', 'اللي يتفرج على إعلان يرجّع يوم فاته. محتاج الإعلانات تكون مفتوحة.'],
+]
+const ALERTS = [
+  ['alertSupport', 'رسالة دعم جديدة', 'إشعار على الموبايل أول ما حد يكتب للدعم.'],
+  ['alertReports', 'بلاغ جديد', 'إشعار على الموبايل أول ما حد يبلّغ عن رسالة أو صفحة.'],
 ]
 const SENDERS = [
   ['replyPush', 'قولّي لما يرد', 'اللي بيبعت من الموقع يقدر يطلب إشعار في المتصفح لما صاحب الصفحة يرد.'],
@@ -317,6 +336,13 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
       {at === 'guard' && (
         <div className="tmt-board tmt-controls">
           <Panel title="المراجعة قبل ما الناس تشوف">{switches(GUARDS)}</Panel>
+          {'alertTo' in settings && (
+            <Panel title="إشعار للفريق على الموبايل">
+              <p className="tmt-soft">الإشعار بيوصل لحسابات TellMeToo دي في التطبيق. بيقول نوع الحاجة بس، والكلام نفسه بيفضل هنا. واحد من كل نوع كل ربع ساعة بالكتير.</p>
+              {switches(ALERTS)}
+              <Handles key={settings.alertTo.join('|')} now={settings.alertTo} {...shared('alertTo')} />
+            </Panel>
+          )}
           <Panel title="وقف الأجهزة لوحده">
             {amount('sendsPerDay', 'رسايل الجهاز في اليوم', 'بعدها الجهاز بيستنى لبكرة.', 5, 500)}
             {amount('autoStrikes', 'محاولات كلام ممنوع', 'لو جهاز وصل للعدد ده في يوم، بيقف يوم كامل.', 2, 50)}

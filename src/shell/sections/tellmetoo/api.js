@@ -13,6 +13,7 @@ export const siteOrigin = LOCAL || 'https://tellmetoo.pages.dev'
 const WORDS = {
   sign_in: 'الجلسة خلصت. اعمل تحديث للصفحة وادخل تاني.',
   not_staff: 'حسابك مش متضاف لمشرفين TellMeToo.',
+  no_such_user: 'مفيش حساب بالاسم ده في TellMeToo.',
   slow_down: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب.',
   read_only: 'دي نسخة معاينة، والقرارات بتتاخد من اللوحة الأصلية بس.',
   handle_taken: 'اللينك ده مع حد تاني.',
@@ -143,6 +144,7 @@ export function createDesk({ origin, getToken, readOnly = false, fetcher = (...a
     giveCoins: (id, delta) => call('POST', `/users/${encodeURIComponent(id)}/coins`, { delta }),
     stopBoost: (id, refund) => call('POST', `/boosts/${id}/stop`, { refund }),
     usage: () => call('GET', '/usage'),
+    testing: () => call('GET', '/testing'),
     questions: (q, kind, live, cursor) => call('GET', `/questions?${query({ q, kind, live, cursor })}`),
     addQuestions: items => call('POST', '/questions', { items }),
     editQuestion: (id, changes) => call('PATCH', `/questions/${id}`, changes),
