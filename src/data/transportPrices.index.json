@@ -1,6 +1,6 @@
 {
  "meta": {
-  "dateScope": "This file holds one bus set per travel date (2026-12-31, 2027-01-01) and one train set per travel date (2026-12-31, 2027-01-01). A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. The picker selects the day and the default is today when the index holds today.",
+  "dateScope": "This file holds one bus set per travel date (2026-12-31, 2027-01-01, 2027-01-02) and one train set per travel date (2026-12-31, 2027-01-01). A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. The picker selects the day and the default is today when the index holds today.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
   "trainsNote": "قطارات: 2026-12-31, 2027-01-01. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيشير لليوم اللي القسم بيفتح عليه (2026-12-31): النهاردة لو محمول، وإلا أحدث يوم محمول.",
   "superjetNote": "Super Jet: صف واحد لكل زوج محطات × درجة، من محرّك الحجز بتاع المشغّل نفسه (superjet-eg.com/api/booking/search-trips، من غير مفتاح). الانطلاقات محفوظة في departureCount، والدرجات زي ما المصدر بيسميها، وVIP مش مستبعد لأن المصدر بينشر سعره. مفيش أسماء محطات إنجليزي عند المصدر، فالصفوف فيها originAr/destinationAr/stopsAr بس ومفيش اسم مخترع. الأعداد في المجموعة نفسها، مش في السطر ده.",
@@ -33,133 +33,6 @@
     "fetchedAtIso": "2026-12-31T03:58:41+00:00"
    },
    "busesByDate": {
-    "2026-12-30": {
-     "travelDate": "2026-12-30",
-     "fetchedAt": "2026-12-30",
-     "fetchedAtIso": "2026-12-30T17:35:20.778Z",
-     "fetchedFrom": "2026-12-30",
-     "fetchedTo": "2026-12-30",
-     "readStartedAt": "2026-12-30T16:00:10.696Z",
-     "readFinishedAt": "2026-12-30T17:35:20.778Z",
-     "assembledAt": "",
-     "complete": false,
-     "rows": 96,
-     "total": 96,
-     "origins": [
-      {
-       "origin": "عبد المنعم رياض",
-       "file": "bus-1230-go-bus-01.json",
-       "rows": 26,
-       "operator": "Go Bus",
-       "sha256": "48a815acd39a0f959fba6427c8f1bd2d461edeb9cb045217ddd09910754db69b"
-      },
-      {
-       "origin": "الجيزة",
-       "file": "bus-1230-go-bus-02.json",
-       "rows": 10,
-       "operator": "Go Bus",
-       "sha256": "c9965c57cb274ebc11f6be348921c8880e529ebabf43dc19656ac2cc113df116"
-      },
-      {
-       "origin": "التجمع الخامس",
-       "file": "bus-1230-go-bus-03.json",
-       "rows": 4,
-       "operator": "Go Bus",
-       "sha256": "a5d5c7041e72b9f46e65d13443e5f07e365a8d7ef82be10aff74e3305670f548"
-      },
-      {
-       "origin": "محطة مدينه نصر",
-       "file": "bus-1230-go-bus-04.json",
-       "rows": 20,
-       "operator": "Go Bus",
-       "sha256": "587885de48bb9b508259c7588d9b7f7fca079283bb27b4d50babc6650e475e0a"
-      },
-      {
-       "origin": "ستودا",
-       "file": "bus-1230-go-bus-05.json",
-       "rows": 2,
-       "operator": "Go Bus",
-       "sha256": "c676f6a0f15a3f9c8afa5ba2335d5d570975ff512dedfdcc786e47ad7c6bbf12"
-      },
-      {
-       "origin": "رمسيس",
-       "file": "bus-1230-go-bus-06.json",
-       "rows": 2,
-       "operator": "Go Bus",
-       "sha256": "37e635d8eda7e89ad88aabe9d2bf1b2c57675628781fba6539466af9145e2b3e"
-      },
-      {
-       "origin": "جسر السويس",
-       "file": "bus-1230-go-bus-07.json",
-       "rows": 3,
-       "operator": "Go Bus",
-       "sha256": "97e6a532aca2e519b8cdfb763c56c69dbff405ce9c2cf8c02c131aa7b779e5dc"
-      },
-      {
-       "origin": "مكتب نادي السكة",
-       "file": "bus-1230-go-bus-08.json",
-       "rows": 4,
-       "operator": "Go Bus",
-       "sha256": "b033ac53b14c4e52a7a2aadd80130258b3e49169f04cfcf513cf19e4f644ee3a"
-      },
-      {
-       "origin": "مدينة الرحاب",
-       "file": "bus-1230-go-bus-09.json",
-       "rows": 5,
-       "operator": "Go Bus",
-       "sha256": "229b515463cb6f260b3a76518f4a52c26a9f94864cf076346ee9cfbaadebf997"
-      },
-      {
-       "origin": "مدينتي",
-       "file": "bus-1230-go-bus-10.json",
-       "rows": 5,
-       "operator": "Go Bus",
-       "sha256": "cac82959264c2aa84f5d616cd936a69e4e65b642cf8cb362312405c539462b5c"
-      },
-      {
-       "origin": "القللى",
-       "file": "bus-1230-go-bus-11.json",
-       "rows": 3,
-       "operator": "Go Bus",
-       "sha256": "1ef5f027e94ec77687075bd99e5c5e9cc30d0334b39e2e1894ad59f50fc2b32c"
-      },
-      {
-       "origin": "qulalli",
-       "file": "bus-1230-high-jet-01.json",
-       "rows": 3,
-       "operator": "High Jet",
-       "sha256": "214505acd42e2755de65d3f275f1140e989103d57d521b28027e8c86953bd503"
-      },
-      {
-       "origin": "ahmed helmi",
-       "file": "bus-1230-high-jet-02.json",
-       "rows": 3,
-       "operator": "High Jet",
-       "sha256": "b597966be4a83d1e96a9183a2ea3515316d055c77f271b49f1a875d2c0002624"
-      },
-      {
-       "origin": "nasr city",
-       "file": "bus-1230-high-jet-03.json",
-       "rows": 3,
-       "operator": "High Jet",
-       "sha256": "2aadfa3af110a1f09130474addd187ace3c8f07f27adaad9086b707adbf8c50e"
-      },
-      {
-       "origin": "ghareb",
-       "file": "bus-1230-high-jet-04.json",
-       "rows": 2,
-       "operator": "High Jet",
-       "sha256": "5cd13cbe593022e067b89ca3064aa665a19668234f77ad80c3b45a94bd765402"
-      },
-      {
-       "origin": "الإسكندرية",
-       "file": "bus-1230-blue-bus-01.json",
-       "rows": 1,
-       "operator": "Blue Bus",
-       "sha256": "6141b47ddbfce9c7e70ae4a1e9cde92be17a6d997245bcd84e25ebccbf67d2c6"
-      }
-     ]
-    },
     "2026-12-31": {
      "travelDate": "2026-12-31",
      "fetchedAt": "2026-12-31",
@@ -1568,6 +1441,791 @@
        "sha256": "32727bcdb943557d2290820d8fe6c8b33c829713ccee733213dfc28fb1cbce2a"
       }
      ]
+    },
+    "2027-01-02": {
+     "travelDate": "2027-01-02",
+     "fetchedAt": "2026-12-31",
+     "fetchedAtIso": "2026-12-31T12:37:40.215Z",
+     "fetchedFrom": "2026-12-31",
+     "fetchedTo": "2026-12-31",
+     "readStartedAt": "2026-12-31T10:52:21.162Z",
+     "readFinishedAt": "2026-12-31T12:37:40.215Z",
+     "assembledAt": "",
+     "complete": true,
+     "rows": 1409,
+     "total": 1409,
+     "origins": [
+      {
+       "origin": "المطار",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-01.json",
+       "rows": 1,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "3c5048772666b4c520d57b5aee0c98cb1074a0980dbc18c579678248c5a87225"
+      },
+      {
+       "origin": "الترجمان",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-02.json",
+       "rows": 6,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "77bde1583327daf3c6834c07dcec002b4e5139535a1022fb45a811cb20a4f661"
+      },
+      {
+       "origin": "عبدالمنعم رياض",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-03.json",
+       "rows": 33,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "bc1aadb72ebb9a7d4676d29535a27c69f72f595e949b72391caed914a752a9ef"
+      },
+      {
+       "origin": "الجيزة",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-04.json",
+       "rows": 33,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "aac56b03441be6ddf8d042e2d827dc1b7354a2870ad205ac3ea92c827db198e4"
+      },
+      {
+       "origin": "نادي السكة",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-05.json",
+       "rows": 33,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "0f95b4d4601b4d8d81c9492073e0b5f62b6291ed4b11a52b03a48a74fee13021"
+      },
+      {
+       "origin": "عدلي منصور",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-06.json",
+       "rows": 34,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "77635dc014df02d679e49b65826db7990987d0240d26a1c70a86b1abdd698bc4"
+      },
+      {
+       "origin": "دائري الجديد",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-07.json",
+       "rows": 7,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "d470db1b69c8c63d94a93062977aaf01351aeeea349e7448eae1fc024398fc30"
+      },
+      {
+       "origin": "رمسيس",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-08.json",
+       "rows": 18,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "8bf7e207a7697b1d43fee6a3b69619f747337f9a86935cbf704d740b4d466bc2"
+      },
+      {
+       "origin": "رمسيس محطة مصر",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-09.json",
+       "rows": 7,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "190f0f7d936f9db221908b3fc6999d0c2d9161f928009c4bbbc85221ca9c4c79"
+      },
+      {
+       "origin": "صقر قريش",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-10.json",
+       "rows": 14,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "114da7e69966ca01a79953c5fef9871d79f6f2f6c30be226acf4b9f7d2c03467"
+      },
+      {
+       "origin": "محرم بك",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-11.json",
+       "rows": 21,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "3ad7ed1529c868b28e139b7215f00c937f427613a8f89010a8732fb65c41fd43"
+      },
+      {
+       "origin": "ميامى",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-12.json",
+       "rows": 8,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "29b3d4161d2e1eb42ab8edc2c1413bed47b31977588da8e99152ac537473f0fe"
+      },
+      {
+       "origin": "العامريه",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-13.json",
+       "rows": 10,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "e30b78dade7efc5a1b2ed000bce0fe6bae82b0ea41769c09c4fb1b20ed094ed6"
+      },
+      {
+       "origin": "مرسي مطروح",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-14.json",
+       "rows": 3,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "0011a32a4010b1aecf58eb30935e29f4a486d6f7599034493d9191b76e455d6c"
+      },
+      {
+       "origin": "بورسعيد",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-15.json",
+       "rows": 7,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "d3b5db1058808adc934dd451c145556ae9cfbfca5417fef1afb3dfb4f7e03c37"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-16.json",
+       "rows": 9,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "61483d76f0f5a2226dc0fbfd80736c701f2534cc3b3971c6e5b86e40d513f8a5"
+      },
+      {
+       "origin": "شرم - الرويسات",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-17.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "c350ffc7fb02789e1e59626943e475868ad49a03c6466dc910542c8c218bc204"
+      },
+      {
+       "origin": "الاقــصر",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-18.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "c69473ae6a56144de73b3adcb76af2b1211003391988ebe3352d15aa408036b5"
+      },
+      {
+       "origin": "سوهاج",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-19.json",
+       "rows": 15,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "4ee0b47187c1adff8b920cf1a59f1b0c2adb6bfe20a5a157e3fc684d7a206d4e"
+      },
+      {
+       "origin": "جرجا",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-20.json",
+       "rows": 8,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "22f1bc184b76a17a2f3fb6ce381ff333375b4a838065704ba1df26a76854a922"
+      },
+      {
+       "origin": "اخميم",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-21.json",
+       "rows": 15,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "a0a6c38aeb23bd3aecc93a427af333a8094e5b3aeedd404866f9fbe0da48e3e3"
+      },
+      {
+       "origin": "البلينا",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-22.json",
+       "rows": 8,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "e89cb8787517350e5cdc217bfc771ee26074fffb4e8100a3eff62808468cf8de"
+      },
+      {
+       "origin": "برديس",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-23.json",
+       "rows": 8,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "7bc6fe39f8dac27de401099697f4d35bd881298939dd045c0ab9a3196deca171"
+      },
+      {
+       "origin": "المنشاه",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-24.json",
+       "rows": 3,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "0d160dcd611ce4e92f706151fc212d9d53bca2bd8616a2057b61c7622693707e"
+      },
+      {
+       "origin": "الخلوه",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-25.json",
+       "rows": 15,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "cfc033435549c4e58069dd19e5ca1647db09bca1551e9bff1545ae857ebe2e5c"
+      },
+      {
+       "origin": "ساقلته",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-26.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "c7c66684a539158acbacf9734b6eb54d092449a7fff26e6900aa64eb1cacb9c5"
+      },
+      {
+       "origin": "طما",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-27.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "936bcce4e35f42553baccb030c4d593e8effb58347fffe1c23072df78b958603"
+      },
+      {
+       "origin": "طهطا",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-28.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "aff0b38283385fe1014aded93c526667cd7485d8a8d3488d0da647fe1424b688"
+      },
+      {
+       "origin": "جيهنه",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-29.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "cc6141d363a138eb0528b5656d0b6d03760f4b7d6a3eea29a5a7361cdbc8c1bf"
+      },
+      {
+       "origin": "المنيا",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-30.json",
+       "rows": 6,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "0955db5c35354eee97820aa5c47c415400bb32121cdd869e3c32069c50f48bb7"
+      },
+      {
+       "origin": "سمالوط",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-31.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "a54173d01feef31c4f40770736dceefc673d4d3aab59b93bcd4bdd29b0814e38"
+      },
+      {
+       "origin": "ملوي",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-32.json",
+       "rows": 6,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "4286fb8643ae2c21f81c6744420a2c4fa8d115ff9f8468dc6598c8d9e70e12a7"
+      },
+      {
+       "origin": "ابو قرقاص",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-33.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "45e928a10b9492b5fbe63d30cdb361becefa8120786a7bab7d5a22a384111471"
+      },
+      {
+       "origin": "قنا",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-34.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "ffb5c0c05f0a88eb85b46e4d2e259ff97ac632299e34e5a5280533e184b83e0a"
+      },
+      {
+       "origin": "قفط",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-35.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "6c9309163cacd7fbd10fe48093d65fbf3c3c78801e97d71806243ff8515298f0"
+      },
+      {
+       "origin": "اسيوط",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-36.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "c41f2b5a4f4686fa66776de1ed1599af0ab99f026aebe967d00d5c7c523088e2"
+      },
+      {
+       "origin": "سفاجا",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-37.json",
+       "rows": 3,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "29b7a961f74d446736c19f2a64e642cefe27cd4a0dc5d8cb4a69097be5f94bf1"
+      },
+      {
+       "origin": "الطور",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-38.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "33cffc15c096aae99ff6f1973276ed0ad22ee6e7c5afd88d0202f0ba3a6a5402"
+      },
+      {
+       "origin": "ارمنت",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-39.json",
+       "rows": 3,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "1b183efadd74813afb6227504d6abacd92888791dfaf23d3f147b3b3f9dc6c6a"
+      },
+      {
+       "origin": "اسنا",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-40.json",
+       "rows": 3,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "b5e39aa886e8252939c6950925d1c427cd06f71454a9d2c39b9cc720d9c64d69"
+      },
+      {
+       "origin": "اسوان",
+       "file": "bus-0102-super-jet-arab-union-for-land-transport-41.json",
+       "rows": 4,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "4e4f9822088e79f16f5507238cb74ef32fac574f9759cc0f25c2424296bd0533"
+      },
+      {
+       "origin": "عبد المنعم رياض",
+       "file": "bus-0102-go-bus-01.json",
+       "rows": 103,
+       "operator": "Go Bus",
+       "sha256": "5afd98ebaad6238c23ff8c55241419bcbbff39e8c5615bf83689e8d40f6cb42d"
+      },
+      {
+       "origin": "الجيزة",
+       "file": "bus-0102-go-bus-02.json",
+       "rows": 35,
+       "operator": "Go Bus",
+       "sha256": "31334e45f621f0cb65a9553e536ebf5d47e2d7492fb269feed357b7ce0eb3011"
+      },
+      {
+       "origin": "التجمع الخامس",
+       "file": "bus-0102-go-bus-03.json",
+       "rows": 61,
+       "operator": "Go Bus",
+       "sha256": "de7343c8ee4577369e7afac18856fd5ac729fb9e70fa676d1d748121c645faf7"
+      },
+      {
+       "origin": "محطة مدينه نصر",
+       "file": "bus-0102-go-bus-04.json",
+       "rows": 81,
+       "operator": "Go Bus",
+       "sha256": "e25a00ecb5dcbe3ba7c97a4fcae7851fe50b79a849a61786a331bf74db614c6a"
+      },
+      {
+       "origin": "ستودا",
+       "file": "bus-0102-go-bus-05.json",
+       "rows": 20,
+       "operator": "Go Bus",
+       "sha256": "554273efeaadb1dccd29e694eb0bd3816a92873b06e31c5aa64e522347222d4e"
+      },
+      {
+       "origin": "جسر السويس",
+       "file": "bus-0102-go-bus-06.json",
+       "rows": 13,
+       "operator": "Go Bus",
+       "sha256": "0026f39feba04e347435e92908d047cd4e036cdd93c4cad82d9f5ec0ef2202d6"
+      },
+      {
+       "origin": "مكتب نادي السكة",
+       "file": "bus-0102-go-bus-07.json",
+       "rows": 35,
+       "operator": "Go Bus",
+       "sha256": "72bd6839211aebba89327b29237ebfe333c70f7deae753455a407709a5731662"
+      },
+      {
+       "origin": "مدينة الرحاب",
+       "file": "bus-0102-go-bus-08.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "6451acb94648566afc08e90a68b9ab9b35bdcb38b071d359b49c17339c5b2140"
+      },
+      {
+       "origin": "مدينتي",
+       "file": "bus-0102-go-bus-09.json",
+       "rows": 26,
+       "operator": "Go Bus",
+       "sha256": "7f04c86ca4974d9eac83a825c0f4c684b7f8d01b528a65b5b8d5e1f2d6437ea7"
+      },
+      {
+       "origin": "القللى",
+       "file": "bus-0102-go-bus-10.json",
+       "rows": 14,
+       "operator": "Go Bus",
+       "sha256": "9df683bc036c5c643dd709d427077e3719a05ce20cc2b31581e3c2a32fe6068b"
+      },
+      {
+       "origin": "السادس من اكتوبر",
+       "file": "bus-0102-go-bus-11.json",
+       "rows": 26,
+       "operator": "Go Bus",
+       "sha256": "8cf9d5c48f55e27aa582420bb563f33bac3e681dbbd05f7f9e6e5fd8ef1220b7"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-0102-go-bus-12.json",
+       "rows": 39,
+       "operator": "Go Bus",
+       "sha256": "bd003c131f5b95472f77c7ef6d5c413b83dcca193106047f9c48b375b9c2cf1b"
+      },
+      {
+       "origin": "مكتب الأحياء",
+       "file": "bus-0102-go-bus-13.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "667cb2e17daa235b6dc2fb4ac7a96f2abccd829d1dcae100674562d9dc07ab06"
+      },
+      {
+       "origin": "الرويسات",
+       "file": "bus-0102-go-bus-14.json",
+       "rows": 30,
+       "operator": "Go Bus",
+       "sha256": "362d8fdc448e68843715bea3be571c97253af00eb743c2c00ea47faf8d657eb6"
+      },
+      {
+       "origin": "محطة جوباص شرم",
+       "file": "bus-0102-go-bus-15.json",
+       "rows": 37,
+       "operator": "Go Bus",
+       "sha256": "a9a05b024d6621d40525bcae38f10fe12a5af9f84def81a7878597ae53dcfc36"
+      },
+      {
+       "origin": "عرب سات - نبق",
+       "file": "bus-0102-go-bus-16.json",
+       "rows": 23,
+       "operator": "Go Bus",
+       "sha256": "dc08df566acf06122b9dc4f763bc7f85fea0e41e94f7f7152f13ac87116238eb"
+      },
+      {
+       "origin": "سيدي جابر _ سموحة",
+       "file": "bus-0102-go-bus-17.json",
+       "rows": 28,
+       "operator": "Go Bus",
+       "sha256": "1300c68d7934eaa63dbcd067a3994a72cf0f28d60589413732e267c1e29acf56"
+      },
+      {
+       "origin": "محرم بك",
+       "file": "bus-0102-go-bus-18.json",
+       "rows": 26,
+       "operator": "Go Bus",
+       "sha256": "45669eddc2e5f1fc1f441233ce8ef60272ed4b3e3ec965918bfab64c5fc67611"
+      },
+      {
+       "origin": "الكيلو 21",
+       "file": "bus-0102-go-bus-19.json",
+       "rows": 16,
+       "operator": "Go Bus",
+       "sha256": "de1faa2155eca53ac40d1d503b2fd7c874ac058d73f6dbe72e1a632619673799"
+      },
+      {
+       "origin": "ميامى",
+       "file": "bus-0102-go-bus-20.json",
+       "rows": 15,
+       "operator": "Go Bus",
+       "sha256": "b75e92e51a4b1c8a404131e59cfef1ae9f737184ccbc0d5b3e1d12aa834ccb03"
+      },
+      {
+       "origin": "مرسى مطروح",
+       "file": "bus-0102-go-bus-21.json",
+       "rows": 12,
+       "operator": "Go Bus",
+       "sha256": "422759614c992efdc1d4a7eb439f4cc5992716c0fde0e6c3605b980e3fa2e888"
+      },
+      {
+       "origin": "سفاجا",
+       "file": "bus-0102-go-bus-22.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "beda066296542b67895339dd493fbeb22cf2b49de7fc73224c27b68fb30d5a29"
+      },
+      {
+       "origin": "مرسى علم",
+       "file": "bus-0102-go-bus-23.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "05c97c0cb6d40330d0fe52b4652bea67675bae29eca8c08553591e379e775d78"
+      },
+      {
+       "origin": "بورتو السخنة",
+       "file": "bus-0102-go-bus-24.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "8633bf7ef1c73d03b062e2e2259af1895ef8af50f5c57e6bf462f2b191002b92"
+      },
+      {
+       "origin": "كانكون",
+       "file": "bus-0102-go-bus-25.json",
+       "rows": 8,
+       "operator": "Go Bus",
+       "sha256": "8639d33c01cc7ac92499470560becf4cac786d6f18af4ec4bc0b1f4ab9d9b03c"
+      },
+      {
+       "origin": "ماونتن فيو 1 (دايره كامب)",
+       "file": "bus-0102-go-bus-26.json",
+       "rows": 8,
+       "operator": "Go Bus",
+       "sha256": "9af9e77c5e907dd983b0303dd3ce2c860cfec4f427bdb7e6f2b10fbb17cd06e2"
+      },
+      {
+       "origin": "جراند اوشن",
+       "file": "bus-0102-go-bus-27.json",
+       "rows": 8,
+       "operator": "Go Bus",
+       "sha256": "3319e09e0acaeaacb0f825b84bedd728fe238712d4a78fe351c9ca0804bc4059"
+      },
+      {
+       "origin": "قنا",
+       "file": "bus-0102-go-bus-28.json",
+       "rows": 17,
+       "operator": "Go Bus",
+       "sha256": "20bf511ea16758c22d84eb966b46bdda7e4a521812538369e044d010f80369df"
+      },
+      {
+       "origin": "الاقصر",
+       "file": "bus-0102-go-bus-29.json",
+       "rows": 19,
+       "operator": "Go Bus",
+       "sha256": "5364e6ef909badb9546b9225766a1c060287c272caa912001345eec515b857d2"
+      },
+      {
+       "origin": "اسيوط المعلمين",
+       "file": "bus-0102-go-bus-30.json",
+       "rows": 15,
+       "operator": "Go Bus",
+       "sha256": "a1e4b72a7790e86d4801cf0648d5a07b17ceedd9cbc4f3d4c499251100a016e4"
+      },
+      {
+       "origin": "اسيوط الهلالي",
+       "file": "bus-0102-go-bus-31.json",
+       "rows": 14,
+       "operator": "Go Bus",
+       "sha256": "0f9637480c908b5d393ecc27b154d3aec5ec6abe3e3957e0f5e33155e3633bcd"
+      },
+      {
+       "origin": "دمياط",
+       "file": "bus-0102-go-bus-32.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "414bb78b60fa80778e8fc50b020bfdda78c4869aa6edc0e66f9c3a278007f0bb"
+      },
+      {
+       "origin": "مكادى",
+       "file": "bus-0102-go-bus-33.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "4fbf7570d6183f425e8c9cdeed3f6442d7f0e195f884a081dd573a21c6679d3e"
+      },
+      {
+       "origin": "مطارما باي_ راس سدر",
+       "file": "bus-0102-go-bus-34.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "25bf238270a159d76e98713d3662f31334fa02c8b969e9edd0eb80e76758982a"
+      },
+      {
+       "origin": "تافيرا_ راس سدر",
+       "file": "bus-0102-go-bus-35.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "263e76086a248744e823e016b98a5190712374eb1fc7c1abb61fee5e294d84d3"
+      },
+      {
+       "origin": "لاهاسيندا_ راس سدر",
+       "file": "bus-0102-go-bus-36.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "449d34b569cd6bc515501ad9335a7b8f7fc1500b8d2c5685c2762db317a4c5ff"
+      },
+      {
+       "origin": "راس سدر",
+       "file": "bus-0102-go-bus-37.json",
+       "rows": 14,
+       "operator": "Go Bus",
+       "sha256": "89f789e40a5327421894eea91affe5958431d80b25805f217d33d59acf93fcf4"
+      },
+      {
+       "origin": "نزهة بيتش _ راس سدر",
+       "file": "bus-0102-go-bus-38.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "9ec581251abc623e5376b720c5be50a085acfb723599a8366fbb1d7c00d19c9a"
+      },
+      {
+       "origin": "دهب",
+       "file": "bus-0102-go-bus-39.json",
+       "rows": 33,
+       "operator": "Go Bus",
+       "sha256": "0313b505ccdcfdf553e65a159addce8d927ee73a7cc5bec89c7b94ae8769c6cf"
+      },
+      {
+       "origin": "نويبع",
+       "file": "bus-0102-go-bus-40.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "d2ed1ef0a26f4bcae977753ba2d43698573dbfd18db89f9877d2c6598528434b"
+      },
+      {
+       "origin": "المنيا",
+       "file": "bus-0102-go-bus-41.json",
+       "rows": 9,
+       "operator": "Go Bus",
+       "sha256": "5f331d3900d692c01b46b5fe953cb03fdfc808612a0d690fefb40e7a451b5104"
+      },
+      {
+       "origin": "طابا هايتس",
+       "file": "bus-0102-go-bus-42.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "256de8ca5bc6598395779b8349a775ee1d0d6dcd0727a2d0c56bdd4b223b7ce6"
+      },
+      {
+       "origin": "سهل حشيش",
+       "file": "bus-0102-go-bus-43.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "307bcba513a2a5306e8a432bfd1d232549cee7ea885ce5761848d971373a98eb"
+      },
+      {
+       "origin": "ملوي",
+       "file": "bus-0102-go-bus-44.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "e75d47f220e1ff1f1e8ca0f0a15b6ad0e8fb73a41cf63431cfd8254c48c6265d"
+      },
+      {
+       "origin": "القصير",
+       "file": "bus-0102-go-bus-45.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "aaf355ab1b9ebf9100988400eeb21ca55e8fc2a76bbc25ba34c4739536198249"
+      },
+      {
+       "origin": "سوما باي",
+       "file": "bus-0102-go-bus-46.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "539b5810d10d7ff0def5d51e26ded98f30681e94aabe1c77b11b6af881446b4a"
+      },
+      {
+       "origin": "المنصورة",
+       "file": "bus-0102-go-bus-47.json",
+       "rows": 14,
+       "operator": "Go Bus",
+       "sha256": "00161eecf276ff51fbcc46af52476aa191ddbf344a304e5d1f48a33e7e425363"
+      },
+      {
+       "origin": "بورسعيد وسط البلد",
+       "file": "bus-0102-go-bus-48.json",
+       "rows": 22,
+       "operator": "Go Bus",
+       "sha256": "80206f07050e1399fc0a039e617194a6a062cdd6f513bf08c231c8cd1c75651d"
+      },
+      {
+       "origin": "بورسعيد",
+       "file": "bus-0102-go-bus-49.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "3d5ec103f62ff862238b5da6cfc42b305f820896fabd97d9e4a204be38c4bb89"
+      },
+      {
+       "origin": "قرية الجونة",
+       "file": "bus-0102-go-bus-50.json",
+       "rows": 35,
+       "operator": "Go Bus",
+       "sha256": "9ead4270d865b531a1b95d758bcd22993a17033e79214089aa6a0a5abce1dd44"
+      },
+      {
+       "origin": "qulalli",
+       "file": "bus-0102-high-jet-01.json",
+       "rows": 3,
+       "operator": "High Jet",
+       "sha256": "ebeb25bef6cff3b712a3cd7c91bd57874ba321b60a94ffcebd2584d76fb21e80"
+      },
+      {
+       "origin": "ahmed helmi",
+       "file": "bus-0102-high-jet-02.json",
+       "rows": 3,
+       "operator": "High Jet",
+       "sha256": "834cc7785e22b2304452083fd03c40e19b9e8f35bd7a1145714d27b222738c10"
+      },
+      {
+       "origin": "nasr city",
+       "file": "bus-0102-high-jet-03.json",
+       "rows": 3,
+       "operator": "High Jet",
+       "sha256": "f04e7efbaab1837f04f0b50835bc6b422569f45f74610fd9baf32e4010c95d3d"
+      },
+      {
+       "origin": "ghareb",
+       "file": "bus-0102-high-jet-04.json",
+       "rows": 2,
+       "operator": "High Jet",
+       "sha256": "7a547a1ef33480521168ea63d3f2915bbde0fa53b25695948fb6f20c715d9911"
+      },
+      {
+       "origin": "القاهرة",
+       "file": "bus-0102-blue-bus-01.json",
+       "rows": 4,
+       "operator": "Blue Bus",
+       "sha256": "7f604a41cf5c3b71becff1b5e0038f5de4155f0ddfedecce9554011b210a4d95"
+      },
+      {
+       "origin": "الإسكندرية",
+       "file": "bus-0102-blue-bus-02.json",
+       "rows": 5,
+       "operator": "Blue Bus",
+       "sha256": "d5419abb0c19a5d2845d1af522459fb73ecdb28e2e23028ad3aacbb95a1b194f"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-0102-blue-bus-03.json",
+       "rows": 4,
+       "operator": "Blue Bus",
+       "sha256": "aa1158733af242ea065f4685dfdedb67776ed67926beae37ce227df8aeb4af65"
+      },
+      {
+       "origin": "احمد حلمي",
+       "file": "bus-0102-horus-01.json",
+       "rows": 2,
+       "operator": "Horus",
+       "sha256": "05d57409ca05c0d2815521f7672976a98a32d725dfbf34ed4b9e6ebd8883cb86"
+      },
+      {
+       "origin": "الجيزة",
+       "file": "bus-0102-horus-02.json",
+       "rows": 3,
+       "operator": "Horus",
+       "sha256": "244636622d48a8a84bccafdf2013e4f0d3cc556a92180635af162091ba588780"
+      },
+      {
+       "origin": "رمسيس",
+       "file": "bus-0102-horus-03.json",
+       "rows": 3,
+       "operator": "Horus",
+       "sha256": "2f469ccdf403270ba6bb669cda5c16986812f964f7f033fbdd1cfdd9af317c31"
+      },
+      {
+       "origin": "نادي السكه",
+       "file": "bus-0102-horus-04.json",
+       "rows": 3,
+       "operator": "Horus",
+       "sha256": "0f88defde8eac4b8b54663244875ef8f504464d2dd479dc2f861fc8986aff2a9"
+      },
+      {
+       "origin": "الاحياء",
+       "file": "bus-0102-horus-05.json",
+       "rows": 1,
+       "operator": "Horus",
+       "sha256": "3a0206b56e44920e103a0cfb9b439446478857472728bd986162021dcd03aa12"
+      },
+      {
+       "origin": "الغردقة ش النصر",
+       "file": "bus-0102-horus-06.json",
+       "rows": 1,
+       "operator": "Horus",
+       "sha256": "71c004772eaedea8cdcfcfbdaab937273e20a27c7ffbba69c1a11069f51f585c"
+      },
+      {
+       "origin": "الغردقه زهران( Hurghada )",
+       "file": "bus-0102-horus-07.json",
+       "rows": 1,
+       "operator": "Horus",
+       "sha256": "e572f38a05d210ded71dea78dd5a3eb5630641a07888c99395a6bfdad80a3d5b"
+      },
+      {
+       "origin": "اسيوط ( الهلالى )",
+       "file": "bus-0102-horus-08.json",
+       "rows": 1,
+       "operator": "Horus",
+       "sha256": "b5b0c55be9c78181f38ca45280482a3f92a9fdf8de51b6bacdfa35c80b99659b"
+      },
+      {
+       "origin": "صقر قريش",
+       "file": "bus-0102-horus-09.json",
+       "rows": 1,
+       "operator": "Horus",
+       "sha256": "e5e2e95d7e80773405a633269ad16249ae9fcb7a4c1f7f66152e4cf4b477eaa6"
+      },
+      {
+       "origin": "سوهاج   (الشهيد )",
+       "file": "bus-0102-horus-10.json",
+       "rows": 1,
+       "operator": "Horus",
+       "sha256": "c72d284f47d7f16b829562e7e325db04a41f162f7017fb6c69730b59d7d0aa91"
+      },
+      {
+       "origin": "سوهاج اخميم ( الخلوة )",
+       "file": "bus-0102-horus-11.json",
+       "rows": 1,
+       "operator": "Horus",
+       "sha256": "4505282d7dba339c1e28fa624368db8025973f36bdc6c842f192ee9fff6339fe"
+      },
+      {
+       "origin": "سوهاج اخميم ( الري )",
+       "file": "bus-0102-horus-12.json",
+       "rows": 1,
+       "operator": "Horus",
+       "sha256": "7df205c4812b6fe9469688708305c02d5d47441fb88d1aaf72ebb4724fb215e5"
+      }
+     ]
     }
    },
    "trainsByDate": {
@@ -1589,286 +2247,286 @@
        "originAr": "ابوتشت",
        "origin": "ABU TISHT",
        "rows": 432,
-       "sha256": "0e1312fcfda654f322c7f00bd095cc8d7138cecb0c2bb8d0f0d0a9b1f9fbfc0a"
+       "sha256": "67cb960714a6f7412547d152bc26ccc61a2203cb2f80c57ad40a50fb15b64ec9"
       },
       {
        "name": "train-0101-02.json",
        "originAr": "ادفو",
        "origin": "IDFU",
        "rows": 593,
-       "sha256": "48cb1035006a62a304da784564bb7338edaea493e998eb204a9816e1deed456c"
+       "sha256": "d0afe80998512f60e908540458c8569f0d7283d61ea144fbc06cd96c906b260c"
       },
       {
        "name": "train-0101-03.json",
        "originAr": "اسنا",
        "origin": "ISNA",
        "rows": 525,
-       "sha256": "59f2efb3c438bf46eb61a4e8f043481622dc9e5aeb9baa32f7801c86482ffcf6"
+       "sha256": "0e75b14af80bc624d836512ea3f99f7df8ccf770f8d083f20b57e0c7f2dd7719"
       },
       {
        "name": "train-0101-04.json",
        "originAr": "اسوان",
        "origin": "ASWAN",
        "rows": 607,
-       "sha256": "8949d649760c390ef2ce99f808fd1d9847a2b91842ed7cab36cc7405ea890cc1"
+       "sha256": "a2bda6f2e9899985d204ef7942337c2bebda17a40a03f24333b9de8525b52b53"
       },
       {
        "name": "train-0101-05.json",
        "originAr": "اسيوط",
        "origin": "ASYUT",
        "rows": 892,
-       "sha256": "eee556b55fc02157738216626bc09946391afd8a9391ccaf4c7a940a6cb598b2"
+       "sha256": "1c881664f3de95f7552710d64a515221942d5a61acee26c96c1103775752de80"
       },
       {
        "name": "train-0101-06.json",
        "originAr": "الاسكندريه",
        "origin": "ALEXANDRIA",
        "rows": 536,
-       "sha256": "ef57fc9e03f97fc01b522a831b1e157eea154aa17784db5ed22120f9291bd0bb"
+       "sha256": "daeae3998ba50f542973e5074680e836f4472b51f29a22ff6dbcf5afd4460fde"
       },
       {
        "name": "train-0101-07.json",
        "originAr": "الاقصر",
        "origin": "LUXOR",
        "rows": 746,
-       "sha256": "7349437f4ddb78701a07de25507fd38c219f250e50ee750009cca8bf1aa03d4b"
+       "sha256": "13e97a517853c6e6413ea667635acfaa7c89f96d365c55a91da7e797841d5ecc"
       },
       {
        "name": "train-0101-08.json",
        "originAr": "البلينا",
        "origin": "EL-BALYANA",
        "rows": 430,
-       "sha256": "d25f572520609ba9b5c77f305ff3f8a0f60d7b3f81954df1cbce84308de18f70"
+       "sha256": "1793e363c21d5aa5d8fae4a472235c3c298725d27db3a8256b79e258799f53fc"
       },
       {
        "name": "train-0101-09.json",
        "originAr": "الجيزه",
        "origin": "EL-GIZA",
        "rows": 903,
-       "sha256": "c9d52c464f1d6b763ee822a9608a5b8b4a7a6943fef4f9d3d9d285ec5c9707ae"
+       "sha256": "5ed700e3ae18327ccc853e7a2c4b1d31bd1399df9e52f045996607f6a4ff9032"
       },
       {
        "name": "train-0101-10.json",
        "originAr": "الزقازيق",
        "origin": "EL-ZQAZYQ",
        "rows": 71,
-       "sha256": "8ab59584279e73bb215da5d03687f8d32fed8e2531fdc964c0f7e8d25ab227f8"
+       "sha256": "0d9862d3bcc7e74e17a55b8eec56e978d00d4b4f61ea1487b86872efa9010009"
       },
       {
        "name": "train-0101-11.json",
        "originAr": "القاهره",
        "origin": "CAIRO",
        "rows": 1182,
-       "sha256": "a5c611bcd4bcde554fd15822a9eb00bbb539c0847eb2b657bb1481ef3fcbbca1"
+       "sha256": "6e0aa763a2b536d21b5dca26432a25437611ea32ebe6f8a20ac0fa042c4f8891"
       },
       {
        "name": "train-0101-12.json",
        "originAr": "المراغه",
        "origin": "EL-MARAGHA",
        "rows": 398,
-       "sha256": "ed2ae7b6230dce6f9f1829297f8fe3df8c9e1b2aea35d69b477f502ef783530e"
+       "sha256": "f75004006c331ad05c0ae8fc5212a508661b2ee456ee684cf6c4de236a5157aa"
       },
       {
        "name": "train-0101-13.json",
        "originAr": "المنصوره",
        "origin": "EL-MNSOURA",
        "rows": 54,
-       "sha256": "02848f76a5b21ee4f8ead78d6b8c621dcac1259686ba8ee7d9e0867b20f5a2cd"
+       "sha256": "7891afb53f8c61a528136a5a4425b358d67b7ff7475bc5c28668c56833125abe"
       },
       {
        "name": "train-0101-14.json",
        "originAr": "المنيا",
        "origin": "EL-MINIA",
        "rows": 847,
-       "sha256": "136aff411ff76da9bd115fac2b89b0570a1e24cc8f8350c2e4fe63e739f74f54"
+       "sha256": "9ec4b84d7269e50de7ff585873a98b846fbcb280d3c0496b7467fbc904ec7029"
       },
       {
        "name": "train-0101-15.json",
        "originAr": "ايتاي البارود",
        "origin": "ITAI EL-BARUD",
        "rows": 218,
-       "sha256": "a7fff3a5c34c5492f943ffdc7f2e1927ba867b0121c8e018119c988b376f33f1"
+       "sha256": "5845ad4889e26e04e2eae4809da0631827e31d1fb23ce315a934878962233afc"
       },
       {
        "name": "train-0101-16.json",
        "originAr": "بركه السبع",
        "origin": "BIRKAT EL-SABA",
        "rows": 229,
-       "sha256": "49cde27249708fc61e02e18008c05b1d3b74887c85022008ca0b50c5fb81c0f4"
+       "sha256": "157ead0325cde2703174d47597cff5d644d095b35f6bc5ca4d5f31c8117d3025"
       },
       {
        "name": "train-0101-17.json",
        "originAr": "بنها",
        "origin": "BANHA",
        "rows": 393,
-       "sha256": "350272dbf2f0fb81248e66021567397b3906f42dd30c92342a7102fb6006d600"
+       "sha256": "e8c40516dd2285e84e0ccde43784eb5d79814ec76c5e48c75c402947d91c258f"
       },
       {
        "name": "train-0101-18.json",
        "originAr": "بني سويف",
        "origin": "BENI SUEF",
        "rows": 746,
-       "sha256": "023dd40db7850791434242ab346e6451bb57691b606af8842d72f12f3c04597d"
+       "sha256": "12a4c948b511e4d09c4990beb9d0974338795e16110b889c72bd7000a362b35c"
       },
       {
        "name": "train-0101-19.json",
        "originAr": "بني مزار",
        "origin": "BANI MAZAR",
        "rows": 268,
-       "sha256": "ffc299714fa2318fae9beef6992904679f4075376375fc2ed3c1ec11dc49fbfb"
+       "sha256": "4c0a60ecefbbc0d6f79d8aa8c74e60673cbeebe0a16d93cc810be7af8962e0cc"
       },
       {
        "name": "train-0101-20.json",
        "originAr": "بورسعيد",
        "origin": "PORT SAID",
        "rows": 54,
-       "sha256": "526af2532dd60348753b4d382a3186a5c595ff401f74f670a254733c5bacc9df"
+       "sha256": "badcb42238404482836998d7cac42feb949d45422e7943895e9f809f2fd58c29"
       },
       {
        "name": "train-0101-21.json",
        "originAr": "جرجا",
        "origin": "GIRGA",
        "rows": 605,
-       "sha256": "f24dce55a5a19d0239e9678a1b144b5e776af9bddecd05ef466b5e4191ff6b39"
+       "sha256": "c23e4e4bce10e253d7b5012ab216aa108bb9bb3db9757355a78b3c5bb4c6a51f"
       },
       {
        "name": "train-0101-22.json",
        "originAr": "دراو",
        "origin": "DARAW",
        "rows": 391,
-       "sha256": "f7df85feaf8fca093b66a858396ebea78129397621a2a2584d513aa5da09c55b"
+       "sha256": "531dfb9bc1f6e52c8b9783ac1e49072dd70cc64054a15a34442d9844b02f4f0c"
       },
       {
        "name": "train-0101-23.json",
        "originAr": "دمنهور",
        "origin": "DAMNHOUR",
        "rows": 374,
-       "sha256": "7321af8fcef92e789d51340cfdd7f5d01d4d50ebaca5909d0a7b71fb187ec7e3"
+       "sha256": "4de69b50ca94b97793d318342c1af6890a4ecb2ad365de9472ef796ee4ffbbc1"
       },
       {
        "name": "train-0101-24.json",
        "originAr": "دمياط",
        "origin": "DAMIETTA",
        "rows": 35,
-       "sha256": "269532cb750e2c3c227a086980896850668c150d550f0669497603bcbb7c49eb"
+       "sha256": "d02e8dde7126734e0a042e8fe9045e5e221fac1e659c6350192e41cb0a4e565f"
       },
       {
        "name": "train-0101-25.json",
        "originAr": "سوهاج",
        "origin": "SOHAG",
        "rows": 841,
-       "sha256": "aaa4cb63a54c09009d3ec35f19eedfb20d4672aa17ab6a4178b00fef8a070c96"
+       "sha256": "fcf15f4161b284adb97debae3bb88062141b0d0c2aaed1ac1982daaa5962b1c4"
       },
       {
        "name": "train-0101-26.json",
        "originAr": "سيدي جابر",
        "origin": "SIDI GABER",
        "rows": 534,
-       "sha256": "7343a617114de9023beeb0a2fa0579fc977bf21fb78cc5313a79226f876138b1"
+       "sha256": "3778bceee1fa3bb03fdb6a9cf2cc3284e89794399e62e362b8cacb1cd152d1b0"
       },
       {
        "name": "train-0101-27.json",
        "originAr": "صعيد مصر",
        "origin": "UPPER EGYPT",
        "rows": 876,
-       "sha256": "5d8e1714e3168a59878f10f708fa3efef607f66f2e0c300d7f603aa88eac2b13"
+       "sha256": "f6733ce1509a241f52e6709541475e8fd05e17f6e33048719c136ef78930409d"
       },
       {
        "name": "train-0101-28.json",
        "originAr": "طما",
        "origin": "TEMA",
        "rows": 598,
-       "sha256": "3791d036259cb37dad5287058b5aed8228e7f08c570acf494f8a1e6031f552ec"
+       "sha256": "cf941dc6d907998ff945dc7eb56a6d423937dcaf3804f5c14e5b17b83b2b0f63"
       },
       {
        "name": "train-0101-29.json",
        "originAr": "طنطا",
        "origin": "TANTA",
        "rows": 556,
-       "sha256": "f80539f618eb688f6591df03de3f3896897aec0d75342b049acc78cd192ade15"
+       "sha256": "18916b919bc1c66377dc63afee65c504d29b550146dce4a07ae120e7d0fc2506"
       },
       {
        "name": "train-0101-30.json",
        "originAr": "طهطا",
        "origin": "TAHTA",
        "rows": 608,
-       "sha256": "df103be496743931187275e576f4aaa0a1533851e0f0fb5bba79f47d5f762f1e"
+       "sha256": "962ff3d67a72f75ebb062831f27b85271272a5600d1886ef2111501ca9c02ca9"
       },
       {
        "name": "train-0101-31.json",
        "originAr": "قنا",
        "origin": "QENA",
        "rows": 746,
-       "sha256": "efb2a2aab5795a92934ff57d4005feb5860c0c8a96c54e70bc7f4016a9e4e2cf"
+       "sha256": "22fed3914452c956be295aef0836d34792e74b4bc53304ec0ea8049f1f87acca"
       },
       {
        "name": "train-0101-32.json",
        "originAr": "قوص",
        "origin": "QUS",
        "rows": 457,
-       "sha256": "7a65fc699fc98ef6e1acc176979bedd5cb591e5820b04210f6dd3999588c31a0"
+       "sha256": "3c95c9d6a8cae2b289686e6b530d68dfce9ce8c4f20243d85802a20ecf09a30d"
       },
       {
        "name": "train-0101-33.json",
        "originAr": "قويسنا",
        "origin": "QUESNA",
        "rows": 219,
-       "sha256": "9e976cc4e92304b5c0eb44b0d186ab3bb1ef89b52c0319e794f6c899178ca12c"
+       "sha256": "8980779ecbaf2354d83484edfe169f2e0e708c0b8ee04e4d89d0f98a998476c6"
       },
       {
        "name": "train-0101-34.json",
        "originAr": "كفر الزيات",
        "origin": "KAFR EL-ZAIAT",
        "rows": 214,
-       "sha256": "ccd8d403c05e404524c0b730bd8a7acdc90dc0bb1ac10e4221da80f37aced81d"
+       "sha256": "6e1919d53ddc78c4476151347ef327de72031cea3137bb9a85e1c3a3e01147d8"
       },
       {
        "name": "train-0101-35.json",
        "originAr": "كلابشه",
        "origin": "KLABSHA",
        "rows": 456,
-       "sha256": "ca23be1c1c75c0eaf2be3c833755f307ef28a7ed200ebf43b5771444e12d6c8d"
+       "sha256": "a2a3c79dadd79d5355239c8db480000af6a1846acb04e36e879833a153088c4e"
       },
       {
        "name": "train-0101-36.json",
        "originAr": "كوم امبو",
        "origin": "KOM OMBO",
        "rows": 593,
-       "sha256": "0c931644ef9b1bafc34e7ec3adc4d3509a826396c440c7950789f1d64abb9583"
+       "sha256": "46981e93d19e175634ca0dd033837aad31e711f292977623f4e82077c72eb724"
       },
       {
        "name": "train-0101-37.json",
        "originAr": "ملوي",
        "origin": "MALLAWI",
        "rows": 481,
-       "sha256": "bce44d010df45b1ab3df332535a189499f40959616045f1d1721a6235b75f6b1"
+       "sha256": "fa23a3208eb8d1f0d81af0d6586b9e46f6338206b03f4edd7e496f71d3363d7f"
       },
       {
        "name": "train-0101-38.json",
        "originAr": "منيه القمح",
        "origin": "MNYH ALQMH",
        "rows": 59,
-       "sha256": "383921a7ae7bfe2a51bb31ddbe29c9642a971ed9687cc353a3b008ca3437b458"
+       "sha256": "bb177e05de6e4d3313b42276308ae102891640f6d86e2295827f6d5e75660320"
       },
       {
        "name": "train-0101-39.json",
        "originAr": "نجع حمادي",
        "origin": "NAG HAMMADI",
        "rows": 758,
-       "sha256": "7f7391f8ee49a80b3cc6f013ce8f45b786b535720bab1cf17c9cb702f482d3b6"
+       "sha256": "61706d2632b5343fe74e471f1df9dcebd51a8336f06ea9d08dace4fb52e15d11"
       }
      ]
     }
    }
   },
-  "dateNote": "مجموعة أتوبيسات لكل يوم سفر (2026-12-31, 2027-01-01) ومجموعة قطارات لكل يوم سفر (2026-12-31, 2027-01-01). أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.",
+  "dateNote": "مجموعة أتوبيسات لكل يوم سفر (2026-12-31, 2027-01-01, 2027-01-02) ومجموعة قطارات لكل يوم سفر (2026-12-31, 2027-01-01). أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.",
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
   "travelDateBuses": "2026-12-31",
   "fetchedAtBuses": "2026-12-31",
   "travelDateTrains": "2026-12-31",
   "fetchedAtTrains": "2026-12-30",
   "primumNote": "PRIMUM VIP: class 1087711519230591973, operator string «PRI VIP» (localization ar PRI VIP / en PRIMUM), created 2025-08-19, 461 rows on trains 2011, 996, 2010, 997, 1091, 1092, 905, 916, fares 150-700 EGP. The label is the operator's own and is not translated. HYPOTHESIS (unproven): the 454 rows dropped from the 2026-12-02 export as an unnamed ENR class are these same rows, which would make this a filter we got wrong rather than a class we never saw. Evidence: 454 dropped then against 461 now, same 8 trains, and the class carries a name in today's payload. What would settle it: the raw 2026-12-02 API payloads. Source panel line: «فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19».",
-  "busSetsNote": "الأتوبيسات: مجموعة لكل يوم سفر (2026-12-31, 2027-01-01). كل مجموعة بنقاط قيامها وملفاتها وصفوفها، وtotal في الفهرس مجموع الأيام. بنقرا يوم بكرة مش النهاردة بس: قراية تاريخ اليوم نفسه الصبح بتمسك الجدول قبل ما المشغّل يكمّل نشره.",
+  "busSetsNote": "الأتوبيسات: مجموعة لكل يوم سفر (2026-12-31, 2027-01-01, 2027-01-02). كل مجموعة بنقاط قيامها وملفاتها وصفوفها، وtotal في الفهرس مجموع الأيام. بنقرا يوم بكرة مش النهاردة بس: قراية تاريخ اليوم نفسه الصبح بتمسك الجدول قبل ما المشغّل يكمّل نشره.",
   "intercityImportNote": "قراءة 2026-12-06 لملف أسعار الأتوبيسات المجمّع (4,388 صفًّا لعشرة مشغلين على ثلاثة أيام سفر). 3,435 صفًّا من سبعة مشغلين لقيت لها اسم محطة عربي على صفحة المشغل نفسه، وبقت 1,542 صفًّا بعد التجميع. 953 صفًّا ما دخلتش: سوبر جيت (400) موجود أصلًا بصفوف Distribusion، وBlue Bus (295) وOtobeesy (258) ما ظهرش عندهم اسم محطة عربي على صفحاتهم، فالصفوف دي اتسابت برة وما اتقدّرش لها اسم. 70 مجموعة كان فيها أكتر من سعر، وstartFrom هو أقل سعر فيها وdepartureCount عدد الانطلاقاات. 117 صفًّا المشغل ما نشرش لهم درجة، فالدرجة مش موجودة في الصف خالص ومش مكتوب مكانها أي حاجة. seats_left مش منقول في أي صف.",
   "intercityStationsNote": "أسماء المحطات العربية مأخوذة من واجهة المشغل نفسه بجوار معرّف المحطة عنده: go-bus.com/api/getTrips وeg-bus.com وwhitebusegypt.com/ar وhighbus-eg.com/ar/get-stations وhorustrans.com/BookingSearch وontime-bus.com وexpresselwadi.com. أربعة من السبعة ما بيظهروش القائمة غير بعد ما الجافاسكريبت يشتغل، فلو كانت القراءة بـcurl بس كان 757 صفًّا حقيقيًّا ضاع. الاسم العربي متساب زي ما المشغل كتبه، فممكن يظهر نفس المدينة بصيغتين (الغردقه والغردقة) لأن ده اسم المشغل مش اسم رفيق؛ توحيد ده شغل جدول المدن اللي بعده.",
   "destinationsNote": "قوائم الوجهات مش في الفهرس: بتتقرا من صفوف الملف نفسه بعد ما يتحمل، فمفيش نسختين ممكن يختلفوا. الفهرس فيه المشغل ونقاط القيام وملفاتها بس.",
@@ -1916,12 +2574,42 @@
      "at": "2026-12-31T03:58:45.206Z",
      "done": true
     }
+   },
+   "2027-01-02": {
+    "superjet": {
+     "rows": 393,
+     "at": "2026-12-31T10:52:21.162Z",
+     "done": true
+    },
+    "gobus": {
+     "rows": 973,
+     "at": "2026-12-31T10:52:21.162Z",
+     "done": true
+    },
+    "highjet": {
+     "rows": 11,
+     "at": "2026-12-31T10:52:21.162Z",
+     "done": true
+    },
+    "bluebus": {
+     "rows": 13,
+     "at": "2026-12-31T10:52:21.162Z",
+     "done": true
+    },
+    "otobeas": {
+     "rows": 19,
+     "at": "2026-12-31T12:37:40.215Z",
+     "done": true,
+     "operator": "Horus",
+     "pairs": 8,
+     "source": "https://connect.otobeas.com/api/v1/ticket/customer/search (Otobeas resale marketplace, not the operator)"
+    }
    }
   },
-  "readFinishedAt": "2026-12-31T05:41:13.649Z",
+  "readFinishedAt": "2026-12-31T12:37:40.215Z",
   "busesBaseline": {
-   "rows": 996,
-   "assets": 103,
+   "rows": 1409,
+   "assets": 110,
    "origins": [
     "المطار",
     "الترجمان",
@@ -1964,19 +2652,11 @@
     "ارمنت",
     "اسنا",
     "اسوان",
-    "qulalli",
-    "ahmed helmi",
-    "nasr city",
-    "ghareb",
-    "القاهرة",
-    "الإسكندرية",
-    "الغردقة",
     "عبد المنعم رياض",
     "الجيزة",
     "التجمع الخامس",
     "محطة مدينه نصر",
     "ستودا",
-    "رمسيس",
     "جسر السويس",
     "مكتب نادي السكة",
     "مدينة الرحاب",
@@ -2022,19 +2702,34 @@
     "بورسعيد وسط البلد",
     "بورسعيد",
     "قرية الجونة",
+    "qulalli",
+    "ahmed helmi",
+    "nasr city",
+    "ghareb",
+    "القاهرة",
+    "الإسكندرية",
+    "الغردقة",
     "احمد حلمي",
     "الجيزة",
     "رمسيس",
-    "نادي السكه"
+    "نادي السكه",
+    "الاحياء",
+    "الغردقة ش النصر",
+    "الغردقه زهران( Hurghada )",
+    "اسيوط ( الهلالى )",
+    "صقر قريش",
+    "سوهاج   (الشهيد )",
+    "سوهاج اخميم ( الخلوة )",
+    "سوهاج اخميم ( الري )"
    ],
    "operators": {
     "Super Jet (Arab Union for Land Transport)": 41,
+    "Go Bus": 50,
     "High Jet": 4,
     "Blue Bus": 3,
-    "Go Bus": 51,
-    "Horus": 4
+    "Horus": 12
    },
-   "day": "2026-12-28",
+   "day": "2027-01-02",
    "provisional": false,
    "seededFrom": "2026-12-31"
   },
@@ -2046,7 +2741,7 @@
     "Blue Bus": 3
    },
    "total": 123,
-   "readAt": "2026-12-31T03:58:45.206Z",
+   "readAt": "2026-12-31T10:52:21.162Z",
    "names": {
     "Super Jet (Arab Union for Land Transport)": [
      "1",
@@ -2269,18 +2964,28 @@
      "state": "merged",
      "at": "2026-12-31T05:56:23.826Z"
     }
+   },
+   "2027-01-02": {
+    "attempts": 1,
+    "lastAt": "2026-12-31T12:37:40.995Z",
+    "baselineSize": 110,
+    "missing": [],
+    "missingCount": 0,
+    "presentInBaseline": 110,
+    "presentCount": 97,
+    "complete": false,
+    "rows": 1409,
+    "trains": {
+     "state": "missing",
+     "at": "2026-12-31T12:37:40.996Z"
+    }
    }
   },
-  "dataThrough": "2027-01-01",
+  "dataThrough": "2027-01-02",
   "todayCairo": "2026-12-31",
   "guard": {
-   "ok": false,
-   "failedAt": "2026-12-30T23:48:47.260Z",
-   "gaps": [
-    "buses 2027-01-01: no set for this day",
-    "trains 2027-01-01: no set for this day",
-    "2 gap(s): the site is not serving 2027-01-01. Nothing was repaired here - run the read and say so."
-   ]
+   "ok": true,
+   "checkedAt": "2026-12-31T08:14:21.954Z"
   },
   "unreadableDays": {
    "2026-12-27": {
@@ -2297,235 +3002,235 @@
     "origin": "ابوتشت",
     "file": "train-0101-01.json",
     "rows": 432,
-    "sha256": "0e1312fcfda654f322c7f00bd095cc8d7138cecb0c2bb8d0f0d0a9b1f9fbfc0a"
+    "sha256": "67cb960714a6f7412547d152bc26ccc61a2203cb2f80c57ad40a50fb15b64ec9"
    },
    {
     "origin": "ادفو",
     "file": "train-0101-02.json",
     "rows": 593,
-    "sha256": "48cb1035006a62a304da784564bb7338edaea493e998eb204a9816e1deed456c"
+    "sha256": "d0afe80998512f60e908540458c8569f0d7283d61ea144fbc06cd96c906b260c"
    },
    {
     "origin": "اسنا",
     "file": "train-0101-03.json",
     "rows": 525,
-    "sha256": "59f2efb3c438bf46eb61a4e8f043481622dc9e5aeb9baa32f7801c86482ffcf6"
+    "sha256": "0e75b14af80bc624d836512ea3f99f7df8ccf770f8d083f20b57e0c7f2dd7719"
    },
    {
     "origin": "اسوان",
     "file": "train-0101-04.json",
     "rows": 607,
-    "sha256": "8949d649760c390ef2ce99f808fd1d9847a2b91842ed7cab36cc7405ea890cc1"
+    "sha256": "a2bda6f2e9899985d204ef7942337c2bebda17a40a03f24333b9de8525b52b53"
    },
    {
     "origin": "اسيوط",
     "file": "train-0101-05.json",
     "rows": 892,
-    "sha256": "eee556b55fc02157738216626bc09946391afd8a9391ccaf4c7a940a6cb598b2"
+    "sha256": "1c881664f3de95f7552710d64a515221942d5a61acee26c96c1103775752de80"
    },
    {
     "origin": "الاسكندريه",
     "file": "train-0101-06.json",
     "rows": 536,
-    "sha256": "ef57fc9e03f97fc01b522a831b1e157eea154aa17784db5ed22120f9291bd0bb"
+    "sha256": "daeae3998ba50f542973e5074680e836f4472b51f29a22ff6dbcf5afd4460fde"
    },
    {
     "origin": "الاقصر",
     "file": "train-0101-07.json",
     "rows": 746,
-    "sha256": "7349437f4ddb78701a07de25507fd38c219f250e50ee750009cca8bf1aa03d4b"
+    "sha256": "13e97a517853c6e6413ea667635acfaa7c89f96d365c55a91da7e797841d5ecc"
    },
    {
     "origin": "البلينا",
     "file": "train-0101-08.json",
     "rows": 430,
-    "sha256": "d25f572520609ba9b5c77f305ff3f8a0f60d7b3f81954df1cbce84308de18f70"
+    "sha256": "1793e363c21d5aa5d8fae4a472235c3c298725d27db3a8256b79e258799f53fc"
    },
    {
     "origin": "الجيزه",
     "file": "train-0101-09.json",
     "rows": 903,
-    "sha256": "c9d52c464f1d6b763ee822a9608a5b8b4a7a6943fef4f9d3d9d285ec5c9707ae"
+    "sha256": "5ed700e3ae18327ccc853e7a2c4b1d31bd1399df9e52f045996607f6a4ff9032"
    },
    {
     "origin": "الزقازيق",
     "file": "train-0101-10.json",
     "rows": 71,
-    "sha256": "8ab59584279e73bb215da5d03687f8d32fed8e2531fdc964c0f7e8d25ab227f8"
+    "sha256": "0d9862d3bcc7e74e17a55b8eec56e978d00d4b4f61ea1487b86872efa9010009"
    },
    {
     "origin": "القاهره",
     "file": "train-0101-11.json",
     "rows": 1182,
-    "sha256": "a5c611bcd4bcde554fd15822a9eb00bbb539c0847eb2b657bb1481ef3fcbbca1"
+    "sha256": "6e0aa763a2b536d21b5dca26432a25437611ea32ebe6f8a20ac0fa042c4f8891"
    },
    {
     "origin": "المراغه",
     "file": "train-0101-12.json",
     "rows": 398,
-    "sha256": "ed2ae7b6230dce6f9f1829297f8fe3df8c9e1b2aea35d69b477f502ef783530e"
+    "sha256": "f75004006c331ad05c0ae8fc5212a508661b2ee456ee684cf6c4de236a5157aa"
    },
    {
     "origin": "المنصوره",
     "file": "train-0101-13.json",
     "rows": 54,
-    "sha256": "02848f76a5b21ee4f8ead78d6b8c621dcac1259686ba8ee7d9e0867b20f5a2cd"
+    "sha256": "7891afb53f8c61a528136a5a4425b358d67b7ff7475bc5c28668c56833125abe"
    },
    {
     "origin": "المنيا",
     "file": "train-0101-14.json",
     "rows": 847,
-    "sha256": "136aff411ff76da9bd115fac2b89b0570a1e24cc8f8350c2e4fe63e739f74f54"
+    "sha256": "9ec4b84d7269e50de7ff585873a98b846fbcb280d3c0496b7467fbc904ec7029"
    },
    {
     "origin": "ايتاي البارود",
     "file": "train-0101-15.json",
     "rows": 218,
-    "sha256": "a7fff3a5c34c5492f943ffdc7f2e1927ba867b0121c8e018119c988b376f33f1"
+    "sha256": "5845ad4889e26e04e2eae4809da0631827e31d1fb23ce315a934878962233afc"
    },
    {
     "origin": "بركه السبع",
     "file": "train-0101-16.json",
     "rows": 229,
-    "sha256": "49cde27249708fc61e02e18008c05b1d3b74887c85022008ca0b50c5fb81c0f4"
+    "sha256": "157ead0325cde2703174d47597cff5d644d095b35f6bc5ca4d5f31c8117d3025"
    },
    {
     "origin": "بنها",
     "file": "train-0101-17.json",
     "rows": 393,
-    "sha256": "350272dbf2f0fb81248e66021567397b3906f42dd30c92342a7102fb6006d600"
+    "sha256": "e8c40516dd2285e84e0ccde43784eb5d79814ec76c5e48c75c402947d91c258f"
    },
    {
     "origin": "بني سويف",
     "file": "train-0101-18.json",
     "rows": 746,
-    "sha256": "023dd40db7850791434242ab346e6451bb57691b606af8842d72f12f3c04597d"
+    "sha256": "12a4c948b511e4d09c4990beb9d0974338795e16110b889c72bd7000a362b35c"
    },
    {
     "origin": "بني مزار",
     "file": "train-0101-19.json",
     "rows": 268,
-    "sha256": "ffc299714fa2318fae9beef6992904679f4075376375fc2ed3c1ec11dc49fbfb"
+    "sha256": "4c0a60ecefbbc0d6f79d8aa8c74e60673cbeebe0a16d93cc810be7af8962e0cc"
    },
    {
     "origin": "بورسعيد",
     "file": "train-0101-20.json",
     "rows": 54,
-    "sha256": "526af2532dd60348753b4d382a3186a5c595ff401f74f670a254733c5bacc9df"
+    "sha256": "badcb42238404482836998d7cac42feb949d45422e7943895e9f809f2fd58c29"
    },
    {
     "origin": "جرجا",
     "file": "train-0101-21.json",
     "rows": 605,
-    "sha256": "f24dce55a5a19d0239e9678a1b144b5e776af9bddecd05ef466b5e4191ff6b39"
+    "sha256": "c23e4e4bce10e253d7b5012ab216aa108bb9bb3db9757355a78b3c5bb4c6a51f"
    },
    {
     "origin": "دراو",
     "file": "train-0101-22.json",
     "rows": 391,
-    "sha256": "f7df85feaf8fca093b66a858396ebea78129397621a2a2584d513aa5da09c55b"
+    "sha256": "531dfb9bc1f6e52c8b9783ac1e49072dd70cc64054a15a34442d9844b02f4f0c"
    },
    {
     "origin": "دمنهور",
     "file": "train-0101-23.json",
     "rows": 374,
-    "sha256": "7321af8fcef92e789d51340cfdd7f5d01d4d50ebaca5909d0a7b71fb187ec7e3"
+    "sha256": "4de69b50ca94b97793d318342c1af6890a4ecb2ad365de9472ef796ee4ffbbc1"
    },
    {
     "origin": "دمياط",
     "file": "train-0101-24.json",
     "rows": 35,
-    "sha256": "269532cb750e2c3c227a086980896850668c150d550f0669497603bcbb7c49eb"
+    "sha256": "d02e8dde7126734e0a042e8fe9045e5e221fac1e659c6350192e41cb0a4e565f"
    },
    {
     "origin": "سوهاج",
     "file": "train-0101-25.json",
     "rows": 841,
-    "sha256": "aaa4cb63a54c09009d3ec35f19eedfb20d4672aa17ab6a4178b00fef8a070c96"
+    "sha256": "fcf15f4161b284adb97debae3bb88062141b0d0c2aaed1ac1982daaa5962b1c4"
    },
    {
     "origin": "سيدي جابر",
     "file": "train-0101-26.json",
     "rows": 534,
-    "sha256": "7343a617114de9023beeb0a2fa0579fc977bf21fb78cc5313a79226f876138b1"
+    "sha256": "3778bceee1fa3bb03fdb6a9cf2cc3284e89794399e62e362b8cacb1cd152d1b0"
    },
    {
     "origin": "صعيد مصر",
     "file": "train-0101-27.json",
     "rows": 876,
-    "sha256": "5d8e1714e3168a59878f10f708fa3efef607f66f2e0c300d7f603aa88eac2b13"
+    "sha256": "f6733ce1509a241f52e6709541475e8fd05e17f6e33048719c136ef78930409d"
    },
    {
     "origin": "طما",
     "file": "train-0101-28.json",
     "rows": 598,
-    "sha256": "3791d036259cb37dad5287058b5aed8228e7f08c570acf494f8a1e6031f552ec"
+    "sha256": "cf941dc6d907998ff945dc7eb56a6d423937dcaf3804f5c14e5b17b83b2b0f63"
    },
    {
     "origin": "طنطا",
     "file": "train-0101-29.json",
     "rows": 556,
-    "sha256": "f80539f618eb688f6591df03de3f3896897aec0d75342b049acc78cd192ade15"
+    "sha256": "18916b919bc1c66377dc63afee65c504d29b550146dce4a07ae120e7d0fc2506"
    },
    {
     "origin": "طهطا",
     "file": "train-0101-30.json",
     "rows": 608,
-    "sha256": "df103be496743931187275e576f4aaa0a1533851e0f0fb5bba79f47d5f762f1e"
+    "sha256": "962ff3d67a72f75ebb062831f27b85271272a5600d1886ef2111501ca9c02ca9"
    },
    {
     "origin": "قنا",
     "file": "train-0101-31.json",
     "rows": 746,
-    "sha256": "efb2a2aab5795a92934ff57d4005feb5860c0c8a96c54e70bc7f4016a9e4e2cf"
+    "sha256": "22fed3914452c956be295aef0836d34792e74b4bc53304ec0ea8049f1f87acca"
    },
    {
     "origin": "قوص",
     "file": "train-0101-32.json",
     "rows": 457,
-    "sha256": "7a65fc699fc98ef6e1acc176979bedd5cb591e5820b04210f6dd3999588c31a0"
+    "sha256": "3c95c9d6a8cae2b289686e6b530d68dfce9ce8c4f20243d85802a20ecf09a30d"
    },
    {
     "origin": "قويسنا",
     "file": "train-0101-33.json",
     "rows": 219,
-    "sha256": "9e976cc4e92304b5c0eb44b0d186ab3bb1ef89b52c0319e794f6c899178ca12c"
+    "sha256": "8980779ecbaf2354d83484edfe169f2e0e708c0b8ee04e4d89d0f98a998476c6"
    },
    {
     "origin": "كفر الزيات",
     "file": "train-0101-34.json",
     "rows": 214,
-    "sha256": "ccd8d403c05e404524c0b730bd8a7acdc90dc0bb1ac10e4221da80f37aced81d"
+    "sha256": "6e1919d53ddc78c4476151347ef327de72031cea3137bb9a85e1c3a3e01147d8"
    },
    {
     "origin": "كلابشه",
     "file": "train-0101-35.json",
     "rows": 456,
-    "sha256": "ca23be1c1c75c0eaf2be3c833755f307ef28a7ed200ebf43b5771444e12d6c8d"
+    "sha256": "a2a3c79dadd79d5355239c8db480000af6a1846acb04e36e879833a153088c4e"
    },
    {
     "origin": "كوم امبو",
     "file": "train-0101-36.json",
     "rows": 593,
-    "sha256": "0c931644ef9b1bafc34e7ec3adc4d3509a826396c440c7950789f1d64abb9583"
+    "sha256": "46981e93d19e175634ca0dd033837aad31e711f292977623f4e82077c72eb724"
    },
    {
     "origin": "ملوي",
     "file": "train-0101-37.json",
     "rows": 481,
-    "sha256": "bce44d010df45b1ab3df332535a189499f40959616045f1d1721a6235b75f6b1"
+    "sha256": "fa23a3208eb8d1f0d81af0d6586b9e46f6338206b03f4edd7e496f71d3363d7f"
    },
    {
     "origin": "منيه القمح",
     "file": "train-0101-38.json",
     "rows": 59,
-    "sha256": "383921a7ae7bfe2a51bb31ddbe29c9642a971ed9687cc353a3b008ca3437b458"
+    "sha256": "bb177e05de6e4d3313b42276308ae102891640f6d86e2295827f6d5e75660320"
    },
    {
     "origin": "نجع حمادي",
     "file": "train-0101-39.json",
     "rows": 758,
-    "sha256": "7f7391f8ee49a80b3cc6f013ce8f45b786b535720bab1cf17c9cb702f482d3b6"
+    "sha256": "61706d2632b5343fe74e471f1df9dcebd51a8336f06ea9d08dace4fb52e15d11"
    }
   ],
   "note": "قطارات 2027-01-01: 19525 صفًّا على 39 نقطة قيام، قراءة 2026-12-31 من obs.enr.gov.eg.",
@@ -2551,273 +3256,273 @@
       "originAr": "ابوتشت",
       "origin": "ABU TISHT",
       "rows": 432,
-      "sha256": "0e1312fcfda654f322c7f00bd095cc8d7138cecb0c2bb8d0f0d0a9b1f9fbfc0a"
+      "sha256": "67cb960714a6f7412547d152bc26ccc61a2203cb2f80c57ad40a50fb15b64ec9"
      },
      {
       "name": "train-0101-02.json",
       "originAr": "ادفو",
       "origin": "IDFU",
       "rows": 593,
-      "sha256": "48cb1035006a62a304da784564bb7338edaea493e998eb204a9816e1deed456c"
+      "sha256": "d0afe80998512f60e908540458c8569f0d7283d61ea144fbc06cd96c906b260c"
      },
      {
       "name": "train-0101-03.json",
       "originAr": "اسنا",
       "origin": "ISNA",
       "rows": 525,
-      "sha256": "59f2efb3c438bf46eb61a4e8f043481622dc9e5aeb9baa32f7801c86482ffcf6"
+      "sha256": "0e75b14af80bc624d836512ea3f99f7df8ccf770f8d083f20b57e0c7f2dd7719"
      },
      {
       "name": "train-0101-04.json",
       "originAr": "اسوان",
       "origin": "ASWAN",
       "rows": 607,
-      "sha256": "8949d649760c390ef2ce99f808fd1d9847a2b91842ed7cab36cc7405ea890cc1"
+      "sha256": "a2bda6f2e9899985d204ef7942337c2bebda17a40a03f24333b9de8525b52b53"
      },
      {
       "name": "train-0101-05.json",
       "originAr": "اسيوط",
       "origin": "ASYUT",
       "rows": 892,
-      "sha256": "eee556b55fc02157738216626bc09946391afd8a9391ccaf4c7a940a6cb598b2"
+      "sha256": "1c881664f3de95f7552710d64a515221942d5a61acee26c96c1103775752de80"
      },
      {
       "name": "train-0101-06.json",
       "originAr": "الاسكندريه",
       "origin": "ALEXANDRIA",
       "rows": 536,
-      "sha256": "ef57fc9e03f97fc01b522a831b1e157eea154aa17784db5ed22120f9291bd0bb"
+      "sha256": "daeae3998ba50f542973e5074680e836f4472b51f29a22ff6dbcf5afd4460fde"
      },
      {
       "name": "train-0101-07.json",
       "originAr": "الاقصر",
       "origin": "LUXOR",
       "rows": 746,
-      "sha256": "7349437f4ddb78701a07de25507fd38c219f250e50ee750009cca8bf1aa03d4b"
+      "sha256": "13e97a517853c6e6413ea667635acfaa7c89f96d365c55a91da7e797841d5ecc"
      },
      {
       "name": "train-0101-08.json",
       "originAr": "البلينا",
       "origin": "EL-BALYANA",
       "rows": 430,
-      "sha256": "d25f572520609ba9b5c77f305ff3f8a0f60d7b3f81954df1cbce84308de18f70"
+      "sha256": "1793e363c21d5aa5d8fae4a472235c3c298725d27db3a8256b79e258799f53fc"
      },
      {
       "name": "train-0101-09.json",
       "originAr": "الجيزه",
       "origin": "EL-GIZA",
       "rows": 903,
-      "sha256": "c9d52c464f1d6b763ee822a9608a5b8b4a7a6943fef4f9d3d9d285ec5c9707ae"
+      "sha256": "5ed700e3ae18327ccc853e7a2c4b1d31bd1399df9e52f045996607f6a4ff9032"
      },
      {
       "name": "train-0101-10.json",
       "originAr": "الزقازيق",
       "origin": "EL-ZQAZYQ",
       "rows": 71,
-      "sha256": "8ab59584279e73bb215da5d03687f8d32fed8e2531fdc964c0f7e8d25ab227f8"
+      "sha256": "0d9862d3bcc7e74e17a55b8eec56e978d00d4b4f61ea1487b86872efa9010009"
      },
      {
       "name": "train-0101-11.json",
       "originAr": "القاهره",
       "origin": "CAIRO",
       "rows": 1182,
-      "sha256": "a5c611bcd4bcde554fd15822a9eb00bbb539c0847eb2b657bb1481ef3fcbbca1"
+      "sha256": "6e0aa763a2b536d21b5dca26432a25437611ea32ebe6f8a20ac0fa042c4f8891"
      },
      {
       "name": "train-0101-12.json",
       "originAr": "المراغه",
       "origin": "EL-MARAGHA",
       "rows": 398,
-      "sha256": "ed2ae7b6230dce6f9f1829297f8fe3df8c9e1b2aea35d69b477f502ef783530e"
+      "sha256": "f75004006c331ad05c0ae8fc5212a508661b2ee456ee684cf6c4de236a5157aa"
      },
      {
       "name": "train-0101-13.json",
       "originAr": "المنصوره",
       "origin": "EL-MNSOURA",
       "rows": 54,
-      "sha256": "02848f76a5b21ee4f8ead78d6b8c621dcac1259686ba8ee7d9e0867b20f5a2cd"
+      "sha256": "7891afb53f8c61a528136a5a4425b358d67b7ff7475bc5c28668c56833125abe"
      },
      {
       "name": "train-0101-14.json",
       "originAr": "المنيا",
       "origin": "EL-MINIA",
       "rows": 847,
-      "sha256": "136aff411ff76da9bd115fac2b89b0570a1e24cc8f8350c2e4fe63e739f74f54"
+      "sha256": "9ec4b84d7269e50de7ff585873a98b846fbcb280d3c0496b7467fbc904ec7029"
      },
      {
       "name": "train-0101-15.json",
       "originAr": "ايتاي البارود",
       "origin": "ITAI EL-BARUD",
       "rows": 218,
-      "sha256": "a7fff3a5c34c5492f943ffdc7f2e1927ba867b0121c8e018119c988b376f33f1"
+      "sha256": "5845ad4889e26e04e2eae4809da0631827e31d1fb23ce315a934878962233afc"
      },
      {
       "name": "train-0101-16.json",
       "originAr": "بركه السبع",
       "origin": "BIRKAT EL-SABA",
       "rows": 229,
-      "sha256": "49cde27249708fc61e02e18008c05b1d3b74887c85022008ca0b50c5fb81c0f4"
+      "sha256": "157ead0325cde2703174d47597cff5d644d095b35f6bc5ca4d5f31c8117d3025"
      },
      {
       "name": "train-0101-17.json",
       "originAr": "بنها",
       "origin": "BANHA",
       "rows": 393,
-      "sha256": "350272dbf2f0fb81248e66021567397b3906f42dd30c92342a7102fb6006d600"
+      "sha256": "e8c40516dd2285e84e0ccde43784eb5d79814ec76c5e48c75c402947d91c258f"
      },
      {
       "name": "train-0101-18.json",
       "originAr": "بني سويف",
       "origin": "BENI SUEF",
       "rows": 746,
-      "sha256": "023dd40db7850791434242ab346e6451bb57691b606af8842d72f12f3c04597d"
+      "sha256": "12a4c948b511e4d09c4990beb9d0974338795e16110b889c72bd7000a362b35c"
      },
      {
       "name": "train-0101-19.json",
       "originAr": "بني مزار",
       "origin": "BANI MAZAR",
       "rows": 268,
-      "sha256": "ffc299714fa2318fae9beef6992904679f4075376375fc2ed3c1ec11dc49fbfb"
+      "sha256": "4c0a60ecefbbc0d6f79d8aa8c74e60673cbeebe0a16d93cc810be7af8962e0cc"
      },
      {
       "name": "train-0101-20.json",
       "originAr": "بورسعيد",
       "origin": "PORT SAID",
       "rows": 54,
-      "sha256": "526af2532dd60348753b4d382a3186a5c595ff401f74f670a254733c5bacc9df"
+      "sha256": "badcb42238404482836998d7cac42feb949d45422e7943895e9f809f2fd58c29"
      },
      {
       "name": "train-0101-21.json",
       "originAr": "جرجا",
       "origin": "GIRGA",
       "rows": 605,
-      "sha256": "f24dce55a5a19d0239e9678a1b144b5e776af9bddecd05ef466b5e4191ff6b39"
+      "sha256": "c23e4e4bce10e253d7b5012ab216aa108bb9bb3db9757355a78b3c5bb4c6a51f"
      },
      {
       "name": "train-0101-22.json",
       "originAr": "دراو",
       "origin": "DARAW",
       "rows": 391,
-      "sha256": "f7df85feaf8fca093b66a858396ebea78129397621a2a2584d513aa5da09c55b"
+      "sha256": "531dfb9bc1f6e52c8b9783ac1e49072dd70cc64054a15a34442d9844b02f4f0c"
      },
      {
       "name": "train-0101-23.json",
       "originAr": "دمنهور",
       "origin": "DAMNHOUR",
       "rows": 374,
-      "sha256": "7321af8fcef92e789d51340cfdd7f5d01d4d50ebaca5909d0a7b71fb187ec7e3"
+      "sha256": "4de69b50ca94b97793d318342c1af6890a4ecb2ad365de9472ef796ee4ffbbc1"
      },
      {
       "name": "train-0101-24.json",
       "originAr": "دمياط",
       "origin": "DAMIETTA",
       "rows": 35,
-      "sha256": "269532cb750e2c3c227a086980896850668c150d550f0669497603bcbb7c49eb"
+      "sha256": "d02e8dde7126734e0a042e8fe9045e5e221fac1e659c6350192e41cb0a4e565f"
      },
      {
       "name": "train-0101-25.json",
       "originAr": "سوهاج",
       "origin": "SOHAG",
       "rows": 841,
-      "sha256": "aaa4cb63a54c09009d3ec35f19eedfb20d4672aa17ab6a4178b00fef8a070c96"
+      "sha256": "fcf15f4161b284adb97debae3bb88062141b0d0c2aaed1ac1982daaa5962b1c4"
      },
      {
       "name": "train-0101-26.json",
       "originAr": "سيدي جابر",
       "origin": "SIDI GABER",
       "rows": 534,
-      "sha256": "7343a617114de9023beeb0a2fa0579fc977bf21fb78cc5313a79226f876138b1"
+      "sha256": "3778bceee1fa3bb03fdb6a9cf2cc3284e89794399e62e362b8cacb1cd152d1b0"
      },
      {
       "name": "train-0101-27.json",
       "originAr": "صعيد مصر",
       "origin": "UPPER EGYPT",
       "rows": 876,
-      "sha256": "5d8e1714e3168a59878f10f708fa3efef607f66f2e0c300d7f603aa88eac2b13"
+      "sha256": "f6733ce1509a241f52e6709541475e8fd05e17f6e33048719c136ef78930409d"
      },
      {
       "name": "train-0101-28.json",
       "originAr": "طما",
       "origin": "TEMA",
       "rows": 598,
-      "sha256": "3791d036259cb37dad5287058b5aed8228e7f08c570acf494f8a1e6031f552ec"
+      "sha256": "cf941dc6d907998ff945dc7eb56a6d423937dcaf3804f5c14e5b17b83b2b0f63"
      },
      {
       "name": "train-0101-29.json",
       "originAr": "طنطا",
       "origin": "TANTA",
       "rows": 556,
-      "sha256": "f80539f618eb688f6591df03de3f3896897aec0d75342b049acc78cd192ade15"
+      "sha256": "18916b919bc1c66377dc63afee65c504d29b550146dce4a07ae120e7d0fc2506"
      },
      {
       "name": "train-0101-30.json",
       "originAr": "طهطا",
       "origin": "TAHTA",
       "rows": 608,
-      "sha256": "df103be496743931187275e576f4aaa0a1533851e0f0fb5bba79f47d5f762f1e"
+      "sha256": "962ff3d67a72f75ebb062831f27b85271272a5600d1886ef2111501ca9c02ca9"
      },
      {
       "name": "train-0101-31.json",
       "originAr": "قنا",
       "origin": "QENA",
       "rows": 746,
-      "sha256": "efb2a2aab5795a92934ff57d4005feb5860c0c8a96c54e70bc7f4016a9e4e2cf"
+      "sha256": "22fed3914452c956be295aef0836d34792e74b4bc53304ec0ea8049f1f87acca"
      },
      {
       "name": "train-0101-32.json",
       "originAr": "قوص",
       "origin": "QUS",
       "rows": 457,
-      "sha256": "7a65fc699fc98ef6e1acc176979bedd5cb591e5820b04210f6dd3999588c31a0"
+      "sha256": "3c95c9d6a8cae2b289686e6b530d68dfce9ce8c4f20243d85802a20ecf09a30d"
      },
      {
       "name": "train-0101-33.json",
       "originAr": "قويسنا",
       "origin": "QUESNA",
       "rows": 219,
-      "sha256": "9e976cc4e92304b5c0eb44b0d186ab3bb1ef89b52c0319e794f6c899178ca12c"
+      "sha256": "8980779ecbaf2354d83484edfe169f2e0e708c0b8ee04e4d89d0f98a998476c6"
      },
      {
       "name": "train-0101-34.json",
       "originAr": "كفر الزيات",
       "origin": "KAFR EL-ZAIAT",
       "rows": 214,
-      "sha256": "ccd8d403c05e404524c0b730bd8a7acdc90dc0bb1ac10e4221da80f37aced81d"
+      "sha256": "6e1919d53ddc78c4476151347ef327de72031cea3137bb9a85e1c3a3e01147d8"
      },
      {
       "name": "train-0101-35.json",
       "originAr": "كلابشه",
       "origin": "KLABSHA",
       "rows": 456,
-      "sha256": "ca23be1c1c75c0eaf2be3c833755f307ef28a7ed200ebf43b5771444e12d6c8d"
+      "sha256": "a2a3c79dadd79d5355239c8db480000af6a1846acb04e36e879833a153088c4e"
      },
      {
       "name": "train-0101-36.json",
       "originAr": "كوم امبو",
       "origin": "KOM OMBO",
       "rows": 593,
-      "sha256": "0c931644ef9b1bafc34e7ec3adc4d3509a826396c440c7950789f1d64abb9583"
+      "sha256": "46981e93d19e175634ca0dd033837aad31e711f292977623f4e82077c72eb724"
      },
      {
       "name": "train-0101-37.json",
       "originAr": "ملوي",
       "origin": "MALLAWI",
       "rows": 481,
-      "sha256": "bce44d010df45b1ab3df332535a189499f40959616045f1d1721a6235b75f6b1"
+      "sha256": "fa23a3208eb8d1f0d81af0d6586b9e46f6338206b03f4edd7e496f71d3363d7f"
      },
      {
       "name": "train-0101-38.json",
       "originAr": "منيه القمح",
       "origin": "MNYH ALQMH",
       "rows": 59,
-      "sha256": "383921a7ae7bfe2a51bb31ddbe29c9642a971ed9687cc353a3b008ca3437b458"
+      "sha256": "bb177e05de6e4d3313b42276308ae102891640f6d86e2295827f6d5e75660320"
      },
      {
       "name": "train-0101-39.json",
       "originAr": "نجع حمادي",
       "origin": "NAG HAMMADI",
       "rows": 758,
-      "sha256": "7f7391f8ee49a80b3cc6f013ce8f45b786b535720bab1cf17c9cb702f482d3b6"
+      "sha256": "61706d2632b5343fe74e471f1df9dcebd51a8336f06ea9d08dace4fb52e15d11"
      }
     ]
    }
@@ -2825,139 +3530,12 @@
  },
  "buses": {
   "dates": [
-   "2026-12-30",
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ],
-  "total": 2709,
+  "total": 4022,
   "sets": {
-   "2026-12-30": {
-    "travelDate": "2026-12-30",
-    "fetchedAt": "2026-12-30",
-    "fetchedAtIso": "2026-12-30T17:35:20.778Z",
-    "fetchedFrom": "2026-12-30",
-    "fetchedTo": "2026-12-30",
-    "readStartedAt": "2026-12-30T16:00:10.696Z",
-    "readFinishedAt": "2026-12-30T17:35:20.778Z",
-    "assembledAt": "",
-    "complete": false,
-    "rows": 96,
-    "total": 96,
-    "origins": [
-     {
-      "origin": "عبد المنعم رياض",
-      "file": "bus-1230-go-bus-01.json",
-      "rows": 26,
-      "operator": "Go Bus",
-      "sha256": "48a815acd39a0f959fba6427c8f1bd2d461edeb9cb045217ddd09910754db69b"
-     },
-     {
-      "origin": "الجيزة",
-      "file": "bus-1230-go-bus-02.json",
-      "rows": 10,
-      "operator": "Go Bus",
-      "sha256": "c9965c57cb274ebc11f6be348921c8880e529ebabf43dc19656ac2cc113df116"
-     },
-     {
-      "origin": "التجمع الخامس",
-      "file": "bus-1230-go-bus-03.json",
-      "rows": 4,
-      "operator": "Go Bus",
-      "sha256": "a5d5c7041e72b9f46e65d13443e5f07e365a8d7ef82be10aff74e3305670f548"
-     },
-     {
-      "origin": "محطة مدينه نصر",
-      "file": "bus-1230-go-bus-04.json",
-      "rows": 20,
-      "operator": "Go Bus",
-      "sha256": "587885de48bb9b508259c7588d9b7f7fca079283bb27b4d50babc6650e475e0a"
-     },
-     {
-      "origin": "ستودا",
-      "file": "bus-1230-go-bus-05.json",
-      "rows": 2,
-      "operator": "Go Bus",
-      "sha256": "c676f6a0f15a3f9c8afa5ba2335d5d570975ff512dedfdcc786e47ad7c6bbf12"
-     },
-     {
-      "origin": "رمسيس",
-      "file": "bus-1230-go-bus-06.json",
-      "rows": 2,
-      "operator": "Go Bus",
-      "sha256": "37e635d8eda7e89ad88aabe9d2bf1b2c57675628781fba6539466af9145e2b3e"
-     },
-     {
-      "origin": "جسر السويس",
-      "file": "bus-1230-go-bus-07.json",
-      "rows": 3,
-      "operator": "Go Bus",
-      "sha256": "97e6a532aca2e519b8cdfb763c56c69dbff405ce9c2cf8c02c131aa7b779e5dc"
-     },
-     {
-      "origin": "مكتب نادي السكة",
-      "file": "bus-1230-go-bus-08.json",
-      "rows": 4,
-      "operator": "Go Bus",
-      "sha256": "b033ac53b14c4e52a7a2aadd80130258b3e49169f04cfcf513cf19e4f644ee3a"
-     },
-     {
-      "origin": "مدينة الرحاب",
-      "file": "bus-1230-go-bus-09.json",
-      "rows": 5,
-      "operator": "Go Bus",
-      "sha256": "229b515463cb6f260b3a76518f4a52c26a9f94864cf076346ee9cfbaadebf997"
-     },
-     {
-      "origin": "مدينتي",
-      "file": "bus-1230-go-bus-10.json",
-      "rows": 5,
-      "operator": "Go Bus",
-      "sha256": "cac82959264c2aa84f5d616cd936a69e4e65b642cf8cb362312405c539462b5c"
-     },
-     {
-      "origin": "القللى",
-      "file": "bus-1230-go-bus-11.json",
-      "rows": 3,
-      "operator": "Go Bus",
-      "sha256": "1ef5f027e94ec77687075bd99e5c5e9cc30d0334b39e2e1894ad59f50fc2b32c"
-     },
-     {
-      "origin": "qulalli",
-      "file": "bus-1230-high-jet-01.json",
-      "rows": 3,
-      "operator": "High Jet",
-      "sha256": "214505acd42e2755de65d3f275f1140e989103d57d521b28027e8c86953bd503"
-     },
-     {
-      "origin": "ahmed helmi",
-      "file": "bus-1230-high-jet-02.json",
-      "rows": 3,
-      "operator": "High Jet",
-      "sha256": "b597966be4a83d1e96a9183a2ea3515316d055c77f271b49f1a875d2c0002624"
-     },
-     {
-      "origin": "nasr city",
-      "file": "bus-1230-high-jet-03.json",
-      "rows": 3,
-      "operator": "High Jet",
-      "sha256": "2aadfa3af110a1f09130474addd187ace3c8f07f27adaad9086b707adbf8c50e"
-     },
-     {
-      "origin": "ghareb",
-      "file": "bus-1230-high-jet-04.json",
-      "rows": 2,
-      "operator": "High Jet",
-      "sha256": "5cd13cbe593022e067b89ca3064aa665a19668234f77ad80c3b45a94bd765402"
-     },
-     {
-      "origin": "الإسكندرية",
-      "file": "bus-1230-blue-bus-01.json",
-      "rows": 1,
-      "operator": "Blue Bus",
-      "sha256": "6141b47ddbfce9c7e70ae4a1e9cde92be17a6d997245bcd84e25ebccbf67d2c6"
-     }
-    ]
-   },
    "2026-12-31": {
     "travelDate": "2026-12-31",
     "fetchedAt": "2026-12-31",
@@ -4366,8 +4944,793 @@
       "sha256": "32727bcdb943557d2290820d8fe6c8b33c829713ccee733213dfc28fb1cbce2a"
      }
     ]
+   },
+   "2027-01-02": {
+    "travelDate": "2027-01-02",
+    "fetchedAt": "2026-12-31",
+    "fetchedAtIso": "2026-12-31T12:37:40.215Z",
+    "fetchedFrom": "2026-12-31",
+    "fetchedTo": "2026-12-31",
+    "readStartedAt": "2026-12-31T10:52:21.162Z",
+    "readFinishedAt": "2026-12-31T12:37:40.215Z",
+    "assembledAt": "",
+    "complete": true,
+    "rows": 1409,
+    "total": 1409,
+    "origins": [
+     {
+      "origin": "المطار",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-01.json",
+      "rows": 1,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "3c5048772666b4c520d57b5aee0c98cb1074a0980dbc18c579678248c5a87225"
+     },
+     {
+      "origin": "الترجمان",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-02.json",
+      "rows": 6,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "77bde1583327daf3c6834c07dcec002b4e5139535a1022fb45a811cb20a4f661"
+     },
+     {
+      "origin": "عبدالمنعم رياض",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-03.json",
+      "rows": 33,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "bc1aadb72ebb9a7d4676d29535a27c69f72f595e949b72391caed914a752a9ef"
+     },
+     {
+      "origin": "الجيزة",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-04.json",
+      "rows": 33,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "aac56b03441be6ddf8d042e2d827dc1b7354a2870ad205ac3ea92c827db198e4"
+     },
+     {
+      "origin": "نادي السكة",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-05.json",
+      "rows": 33,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "0f95b4d4601b4d8d81c9492073e0b5f62b6291ed4b11a52b03a48a74fee13021"
+     },
+     {
+      "origin": "عدلي منصور",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-06.json",
+      "rows": 34,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "77635dc014df02d679e49b65826db7990987d0240d26a1c70a86b1abdd698bc4"
+     },
+     {
+      "origin": "دائري الجديد",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-07.json",
+      "rows": 7,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "d470db1b69c8c63d94a93062977aaf01351aeeea349e7448eae1fc024398fc30"
+     },
+     {
+      "origin": "رمسيس",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-08.json",
+      "rows": 18,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "8bf7e207a7697b1d43fee6a3b69619f747337f9a86935cbf704d740b4d466bc2"
+     },
+     {
+      "origin": "رمسيس محطة مصر",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-09.json",
+      "rows": 7,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "190f0f7d936f9db221908b3fc6999d0c2d9161f928009c4bbbc85221ca9c4c79"
+     },
+     {
+      "origin": "صقر قريش",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-10.json",
+      "rows": 14,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "114da7e69966ca01a79953c5fef9871d79f6f2f6c30be226acf4b9f7d2c03467"
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-11.json",
+      "rows": 21,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "3ad7ed1529c868b28e139b7215f00c937f427613a8f89010a8732fb65c41fd43"
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-12.json",
+      "rows": 8,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "29b3d4161d2e1eb42ab8edc2c1413bed47b31977588da8e99152ac537473f0fe"
+     },
+     {
+      "origin": "العامريه",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-13.json",
+      "rows": 10,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "e30b78dade7efc5a1b2ed000bce0fe6bae82b0ea41769c09c4fb1b20ed094ed6"
+     },
+     {
+      "origin": "مرسي مطروح",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-14.json",
+      "rows": 3,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "0011a32a4010b1aecf58eb30935e29f4a486d6f7599034493d9191b76e455d6c"
+     },
+     {
+      "origin": "بورسعيد",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-15.json",
+      "rows": 7,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "d3b5db1058808adc934dd451c145556ae9cfbfca5417fef1afb3dfb4f7e03c37"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-16.json",
+      "rows": 9,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "61483d76f0f5a2226dc0fbfd80736c701f2534cc3b3971c6e5b86e40d513f8a5"
+     },
+     {
+      "origin": "شرم - الرويسات",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-17.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "c350ffc7fb02789e1e59626943e475868ad49a03c6466dc910542c8c218bc204"
+     },
+     {
+      "origin": "الاقــصر",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-18.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "c69473ae6a56144de73b3adcb76af2b1211003391988ebe3352d15aa408036b5"
+     },
+     {
+      "origin": "سوهاج",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-19.json",
+      "rows": 15,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "4ee0b47187c1adff8b920cf1a59f1b0c2adb6bfe20a5a157e3fc684d7a206d4e"
+     },
+     {
+      "origin": "جرجا",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-20.json",
+      "rows": 8,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "22f1bc184b76a17a2f3fb6ce381ff333375b4a838065704ba1df26a76854a922"
+     },
+     {
+      "origin": "اخميم",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-21.json",
+      "rows": 15,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "a0a6c38aeb23bd3aecc93a427af333a8094e5b3aeedd404866f9fbe0da48e3e3"
+     },
+     {
+      "origin": "البلينا",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-22.json",
+      "rows": 8,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "e89cb8787517350e5cdc217bfc771ee26074fffb4e8100a3eff62808468cf8de"
+     },
+     {
+      "origin": "برديس",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-23.json",
+      "rows": 8,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "7bc6fe39f8dac27de401099697f4d35bd881298939dd045c0ab9a3196deca171"
+     },
+     {
+      "origin": "المنشاه",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-24.json",
+      "rows": 3,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "0d160dcd611ce4e92f706151fc212d9d53bca2bd8616a2057b61c7622693707e"
+     },
+     {
+      "origin": "الخلوه",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-25.json",
+      "rows": 15,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "cfc033435549c4e58069dd19e5ca1647db09bca1551e9bff1545ae857ebe2e5c"
+     },
+     {
+      "origin": "ساقلته",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-26.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "c7c66684a539158acbacf9734b6eb54d092449a7fff26e6900aa64eb1cacb9c5"
+     },
+     {
+      "origin": "طما",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-27.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "936bcce4e35f42553baccb030c4d593e8effb58347fffe1c23072df78b958603"
+     },
+     {
+      "origin": "طهطا",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-28.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "aff0b38283385fe1014aded93c526667cd7485d8a8d3488d0da647fe1424b688"
+     },
+     {
+      "origin": "جيهنه",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-29.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "cc6141d363a138eb0528b5656d0b6d03760f4b7d6a3eea29a5a7361cdbc8c1bf"
+     },
+     {
+      "origin": "المنيا",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-30.json",
+      "rows": 6,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "0955db5c35354eee97820aa5c47c415400bb32121cdd869e3c32069c50f48bb7"
+     },
+     {
+      "origin": "سمالوط",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-31.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "a54173d01feef31c4f40770736dceefc673d4d3aab59b93bcd4bdd29b0814e38"
+     },
+     {
+      "origin": "ملوي",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-32.json",
+      "rows": 6,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "4286fb8643ae2c21f81c6744420a2c4fa8d115ff9f8468dc6598c8d9e70e12a7"
+     },
+     {
+      "origin": "ابو قرقاص",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-33.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "45e928a10b9492b5fbe63d30cdb361becefa8120786a7bab7d5a22a384111471"
+     },
+     {
+      "origin": "قنا",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-34.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "ffb5c0c05f0a88eb85b46e4d2e259ff97ac632299e34e5a5280533e184b83e0a"
+     },
+     {
+      "origin": "قفط",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-35.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "6c9309163cacd7fbd10fe48093d65fbf3c3c78801e97d71806243ff8515298f0"
+     },
+     {
+      "origin": "اسيوط",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-36.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "c41f2b5a4f4686fa66776de1ed1599af0ab99f026aebe967d00d5c7c523088e2"
+     },
+     {
+      "origin": "سفاجا",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-37.json",
+      "rows": 3,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "29b7a961f74d446736c19f2a64e642cefe27cd4a0dc5d8cb4a69097be5f94bf1"
+     },
+     {
+      "origin": "الطور",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-38.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "33cffc15c096aae99ff6f1973276ed0ad22ee6e7c5afd88d0202f0ba3a6a5402"
+     },
+     {
+      "origin": "ارمنت",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-39.json",
+      "rows": 3,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "1b183efadd74813afb6227504d6abacd92888791dfaf23d3f147b3b3f9dc6c6a"
+     },
+     {
+      "origin": "اسنا",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-40.json",
+      "rows": 3,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "b5e39aa886e8252939c6950925d1c427cd06f71454a9d2c39b9cc720d9c64d69"
+     },
+     {
+      "origin": "اسوان",
+      "file": "bus-0102-super-jet-arab-union-for-land-transport-41.json",
+      "rows": 4,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "4e4f9822088e79f16f5507238cb74ef32fac574f9759cc0f25c2424296bd0533"
+     },
+     {
+      "origin": "عبد المنعم رياض",
+      "file": "bus-0102-go-bus-01.json",
+      "rows": 103,
+      "operator": "Go Bus",
+      "sha256": "5afd98ebaad6238c23ff8c55241419bcbbff39e8c5615bf83689e8d40f6cb42d"
+     },
+     {
+      "origin": "الجيزة",
+      "file": "bus-0102-go-bus-02.json",
+      "rows": 35,
+      "operator": "Go Bus",
+      "sha256": "31334e45f621f0cb65a9553e536ebf5d47e2d7492fb269feed357b7ce0eb3011"
+     },
+     {
+      "origin": "التجمع الخامس",
+      "file": "bus-0102-go-bus-03.json",
+      "rows": 61,
+      "operator": "Go Bus",
+      "sha256": "de7343c8ee4577369e7afac18856fd5ac729fb9e70fa676d1d748121c645faf7"
+     },
+     {
+      "origin": "محطة مدينه نصر",
+      "file": "bus-0102-go-bus-04.json",
+      "rows": 81,
+      "operator": "Go Bus",
+      "sha256": "e25a00ecb5dcbe3ba7c97a4fcae7851fe50b79a849a61786a331bf74db614c6a"
+     },
+     {
+      "origin": "ستودا",
+      "file": "bus-0102-go-bus-05.json",
+      "rows": 20,
+      "operator": "Go Bus",
+      "sha256": "554273efeaadb1dccd29e694eb0bd3816a92873b06e31c5aa64e522347222d4e"
+     },
+     {
+      "origin": "جسر السويس",
+      "file": "bus-0102-go-bus-06.json",
+      "rows": 13,
+      "operator": "Go Bus",
+      "sha256": "0026f39feba04e347435e92908d047cd4e036cdd93c4cad82d9f5ec0ef2202d6"
+     },
+     {
+      "origin": "مكتب نادي السكة",
+      "file": "bus-0102-go-bus-07.json",
+      "rows": 35,
+      "operator": "Go Bus",
+      "sha256": "72bd6839211aebba89327b29237ebfe333c70f7deae753455a407709a5731662"
+     },
+     {
+      "origin": "مدينة الرحاب",
+      "file": "bus-0102-go-bus-08.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "6451acb94648566afc08e90a68b9ab9b35bdcb38b071d359b49c17339c5b2140"
+     },
+     {
+      "origin": "مدينتي",
+      "file": "bus-0102-go-bus-09.json",
+      "rows": 26,
+      "operator": "Go Bus",
+      "sha256": "7f04c86ca4974d9eac83a825c0f4c684b7f8d01b528a65b5b8d5e1f2d6437ea7"
+     },
+     {
+      "origin": "القللى",
+      "file": "bus-0102-go-bus-10.json",
+      "rows": 14,
+      "operator": "Go Bus",
+      "sha256": "9df683bc036c5c643dd709d427077e3719a05ce20cc2b31581e3c2a32fe6068b"
+     },
+     {
+      "origin": "السادس من اكتوبر",
+      "file": "bus-0102-go-bus-11.json",
+      "rows": 26,
+      "operator": "Go Bus",
+      "sha256": "8cf9d5c48f55e27aa582420bb563f33bac3e681dbbd05f7f9e6e5fd8ef1220b7"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-0102-go-bus-12.json",
+      "rows": 39,
+      "operator": "Go Bus",
+      "sha256": "bd003c131f5b95472f77c7ef6d5c413b83dcca193106047f9c48b375b9c2cf1b"
+     },
+     {
+      "origin": "مكتب الأحياء",
+      "file": "bus-0102-go-bus-13.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "667cb2e17daa235b6dc2fb4ac7a96f2abccd829d1dcae100674562d9dc07ab06"
+     },
+     {
+      "origin": "الرويسات",
+      "file": "bus-0102-go-bus-14.json",
+      "rows": 30,
+      "operator": "Go Bus",
+      "sha256": "362d8fdc448e68843715bea3be571c97253af00eb743c2c00ea47faf8d657eb6"
+     },
+     {
+      "origin": "محطة جوباص شرم",
+      "file": "bus-0102-go-bus-15.json",
+      "rows": 37,
+      "operator": "Go Bus",
+      "sha256": "a9a05b024d6621d40525bcae38f10fe12a5af9f84def81a7878597ae53dcfc36"
+     },
+     {
+      "origin": "عرب سات - نبق",
+      "file": "bus-0102-go-bus-16.json",
+      "rows": 23,
+      "operator": "Go Bus",
+      "sha256": "dc08df566acf06122b9dc4f763bc7f85fea0e41e94f7f7152f13ac87116238eb"
+     },
+     {
+      "origin": "سيدي جابر _ سموحة",
+      "file": "bus-0102-go-bus-17.json",
+      "rows": 28,
+      "operator": "Go Bus",
+      "sha256": "1300c68d7934eaa63dbcd067a3994a72cf0f28d60589413732e267c1e29acf56"
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-0102-go-bus-18.json",
+      "rows": 26,
+      "operator": "Go Bus",
+      "sha256": "45669eddc2e5f1fc1f441233ce8ef60272ed4b3e3ec965918bfab64c5fc67611"
+     },
+     {
+      "origin": "الكيلو 21",
+      "file": "bus-0102-go-bus-19.json",
+      "rows": 16,
+      "operator": "Go Bus",
+      "sha256": "de1faa2155eca53ac40d1d503b2fd7c874ac058d73f6dbe72e1a632619673799"
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-0102-go-bus-20.json",
+      "rows": 15,
+      "operator": "Go Bus",
+      "sha256": "b75e92e51a4b1c8a404131e59cfef1ae9f737184ccbc0d5b3e1d12aa834ccb03"
+     },
+     {
+      "origin": "مرسى مطروح",
+      "file": "bus-0102-go-bus-21.json",
+      "rows": 12,
+      "operator": "Go Bus",
+      "sha256": "422759614c992efdc1d4a7eb439f4cc5992716c0fde0e6c3605b980e3fa2e888"
+     },
+     {
+      "origin": "سفاجا",
+      "file": "bus-0102-go-bus-22.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "beda066296542b67895339dd493fbeb22cf2b49de7fc73224c27b68fb30d5a29"
+     },
+     {
+      "origin": "مرسى علم",
+      "file": "bus-0102-go-bus-23.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "05c97c0cb6d40330d0fe52b4652bea67675bae29eca8c08553591e379e775d78"
+     },
+     {
+      "origin": "بورتو السخنة",
+      "file": "bus-0102-go-bus-24.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "8633bf7ef1c73d03b062e2e2259af1895ef8af50f5c57e6bf462f2b191002b92"
+     },
+     {
+      "origin": "كانكون",
+      "file": "bus-0102-go-bus-25.json",
+      "rows": 8,
+      "operator": "Go Bus",
+      "sha256": "8639d33c01cc7ac92499470560becf4cac786d6f18af4ec4bc0b1f4ab9d9b03c"
+     },
+     {
+      "origin": "ماونتن فيو 1 (دايره كامب)",
+      "file": "bus-0102-go-bus-26.json",
+      "rows": 8,
+      "operator": "Go Bus",
+      "sha256": "9af9e77c5e907dd983b0303dd3ce2c860cfec4f427bdb7e6f2b10fbb17cd06e2"
+     },
+     {
+      "origin": "جراند اوشن",
+      "file": "bus-0102-go-bus-27.json",
+      "rows": 8,
+      "operator": "Go Bus",
+      "sha256": "3319e09e0acaeaacb0f825b84bedd728fe238712d4a78fe351c9ca0804bc4059"
+     },
+     {
+      "origin": "قنا",
+      "file": "bus-0102-go-bus-28.json",
+      "rows": 17,
+      "operator": "Go Bus",
+      "sha256": "20bf511ea16758c22d84eb966b46bdda7e4a521812538369e044d010f80369df"
+     },
+     {
+      "origin": "الاقصر",
+      "file": "bus-0102-go-bus-29.json",
+      "rows": 19,
+      "operator": "Go Bus",
+      "sha256": "5364e6ef909badb9546b9225766a1c060287c272caa912001345eec515b857d2"
+     },
+     {
+      "origin": "اسيوط المعلمين",
+      "file": "bus-0102-go-bus-30.json",
+      "rows": 15,
+      "operator": "Go Bus",
+      "sha256": "a1e4b72a7790e86d4801cf0648d5a07b17ceedd9cbc4f3d4c499251100a016e4"
+     },
+     {
+      "origin": "اسيوط الهلالي",
+      "file": "bus-0102-go-bus-31.json",
+      "rows": 14,
+      "operator": "Go Bus",
+      "sha256": "0f9637480c908b5d393ecc27b154d3aec5ec6abe3e3957e0f5e33155e3633bcd"
+     },
+     {
+      "origin": "دمياط",
+      "file": "bus-0102-go-bus-32.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "414bb78b60fa80778e8fc50b020bfdda78c4869aa6edc0e66f9c3a278007f0bb"
+     },
+     {
+      "origin": "مكادى",
+      "file": "bus-0102-go-bus-33.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "4fbf7570d6183f425e8c9cdeed3f6442d7f0e195f884a081dd573a21c6679d3e"
+     },
+     {
+      "origin": "مطارما باي_ راس سدر",
+      "file": "bus-0102-go-bus-34.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "25bf238270a159d76e98713d3662f31334fa02c8b969e9edd0eb80e76758982a"
+     },
+     {
+      "origin": "تافيرا_ راس سدر",
+      "file": "bus-0102-go-bus-35.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "263e76086a248744e823e016b98a5190712374eb1fc7c1abb61fee5e294d84d3"
+     },
+     {
+      "origin": "لاهاسيندا_ راس سدر",
+      "file": "bus-0102-go-bus-36.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "449d34b569cd6bc515501ad9335a7b8f7fc1500b8d2c5685c2762db317a4c5ff"
+     },
+     {
+      "origin": "راس سدر",
+      "file": "bus-0102-go-bus-37.json",
+      "rows": 14,
+      "operator": "Go Bus",
+      "sha256": "89f789e40a5327421894eea91affe5958431d80b25805f217d33d59acf93fcf4"
+     },
+     {
+      "origin": "نزهة بيتش _ راس سدر",
+      "file": "bus-0102-go-bus-38.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "9ec581251abc623e5376b720c5be50a085acfb723599a8366fbb1d7c00d19c9a"
+     },
+     {
+      "origin": "دهب",
+      "file": "bus-0102-go-bus-39.json",
+      "rows": 33,
+      "operator": "Go Bus",
+      "sha256": "0313b505ccdcfdf553e65a159addce8d927ee73a7cc5bec89c7b94ae8769c6cf"
+     },
+     {
+      "origin": "نويبع",
+      "file": "bus-0102-go-bus-40.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "d2ed1ef0a26f4bcae977753ba2d43698573dbfd18db89f9877d2c6598528434b"
+     },
+     {
+      "origin": "المنيا",
+      "file": "bus-0102-go-bus-41.json",
+      "rows": 9,
+      "operator": "Go Bus",
+      "sha256": "5f331d3900d692c01b46b5fe953cb03fdfc808612a0d690fefb40e7a451b5104"
+     },
+     {
+      "origin": "طابا هايتس",
+      "file": "bus-0102-go-bus-42.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "256de8ca5bc6598395779b8349a775ee1d0d6dcd0727a2d0c56bdd4b223b7ce6"
+     },
+     {
+      "origin": "سهل حشيش",
+      "file": "bus-0102-go-bus-43.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "307bcba513a2a5306e8a432bfd1d232549cee7ea885ce5761848d971373a98eb"
+     },
+     {
+      "origin": "ملوي",
+      "file": "bus-0102-go-bus-44.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "e75d47f220e1ff1f1e8ca0f0a15b6ad0e8fb73a41cf63431cfd8254c48c6265d"
+     },
+     {
+      "origin": "القصير",
+      "file": "bus-0102-go-bus-45.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "aaf355ab1b9ebf9100988400eeb21ca55e8fc2a76bbc25ba34c4739536198249"
+     },
+     {
+      "origin": "سوما باي",
+      "file": "bus-0102-go-bus-46.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "539b5810d10d7ff0def5d51e26ded98f30681e94aabe1c77b11b6af881446b4a"
+     },
+     {
+      "origin": "المنصورة",
+      "file": "bus-0102-go-bus-47.json",
+      "rows": 14,
+      "operator": "Go Bus",
+      "sha256": "00161eecf276ff51fbcc46af52476aa191ddbf344a304e5d1f48a33e7e425363"
+     },
+     {
+      "origin": "بورسعيد وسط البلد",
+      "file": "bus-0102-go-bus-48.json",
+      "rows": 22,
+      "operator": "Go Bus",
+      "sha256": "80206f07050e1399fc0a039e617194a6a062cdd6f513bf08c231c8cd1c75651d"
+     },
+     {
+      "origin": "بورسعيد",
+      "file": "bus-0102-go-bus-49.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "3d5ec103f62ff862238b5da6cfc42b305f820896fabd97d9e4a204be38c4bb89"
+     },
+     {
+      "origin": "قرية الجونة",
+      "file": "bus-0102-go-bus-50.json",
+      "rows": 35,
+      "operator": "Go Bus",
+      "sha256": "9ead4270d865b531a1b95d758bcd22993a17033e79214089aa6a0a5abce1dd44"
+     },
+     {
+      "origin": "qulalli",
+      "file": "bus-0102-high-jet-01.json",
+      "rows": 3,
+      "operator": "High Jet",
+      "sha256": "ebeb25bef6cff3b712a3cd7c91bd57874ba321b60a94ffcebd2584d76fb21e80"
+     },
+     {
+      "origin": "ahmed helmi",
+      "file": "bus-0102-high-jet-02.json",
+      "rows": 3,
+      "operator": "High Jet",
+      "sha256": "834cc7785e22b2304452083fd03c40e19b9e8f35bd7a1145714d27b222738c10"
+     },
+     {
+      "origin": "nasr city",
+      "file": "bus-0102-high-jet-03.json",
+      "rows": 3,
+      "operator": "High Jet",
+      "sha256": "f04e7efbaab1837f04f0b50835bc6b422569f45f74610fd9baf32e4010c95d3d"
+     },
+     {
+      "origin": "ghareb",
+      "file": "bus-0102-high-jet-04.json",
+      "rows": 2,
+      "operator": "High Jet",
+      "sha256": "7a547a1ef33480521168ea63d3f2915bbde0fa53b25695948fb6f20c715d9911"
+     },
+     {
+      "origin": "القاهرة",
+      "file": "bus-0102-blue-bus-01.json",
+      "rows": 4,
+      "operator": "Blue Bus",
+      "sha256": "7f604a41cf5c3b71becff1b5e0038f5de4155f0ddfedecce9554011b210a4d95"
+     },
+     {
+      "origin": "الإسكندرية",
+      "file": "bus-0102-blue-bus-02.json",
+      "rows": 5,
+      "operator": "Blue Bus",
+      "sha256": "d5419abb0c19a5d2845d1af522459fb73ecdb28e2e23028ad3aacbb95a1b194f"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-0102-blue-bus-03.json",
+      "rows": 4,
+      "operator": "Blue Bus",
+      "sha256": "aa1158733af242ea065f4685dfdedb67776ed67926beae37ce227df8aeb4af65"
+     },
+     {
+      "origin": "احمد حلمي",
+      "file": "bus-0102-horus-01.json",
+      "rows": 2,
+      "operator": "Horus",
+      "sha256": "05d57409ca05c0d2815521f7672976a98a32d725dfbf34ed4b9e6ebd8883cb86"
+     },
+     {
+      "origin": "الجيزة",
+      "file": "bus-0102-horus-02.json",
+      "rows": 3,
+      "operator": "Horus",
+      "sha256": "244636622d48a8a84bccafdf2013e4f0d3cc556a92180635af162091ba588780"
+     },
+     {
+      "origin": "رمسيس",
+      "file": "bus-0102-horus-03.json",
+      "rows": 3,
+      "operator": "Horus",
+      "sha256": "2f469ccdf403270ba6bb669cda5c16986812f964f7f033fbdd1cfdd9af317c31"
+     },
+     {
+      "origin": "نادي السكه",
+      "file": "bus-0102-horus-04.json",
+      "rows": 3,
+      "operator": "Horus",
+      "sha256": "0f88defde8eac4b8b54663244875ef8f504464d2dd479dc2f861fc8986aff2a9"
+     },
+     {
+      "origin": "الاحياء",
+      "file": "bus-0102-horus-05.json",
+      "rows": 1,
+      "operator": "Horus",
+      "sha256": "3a0206b56e44920e103a0cfb9b439446478857472728bd986162021dcd03aa12"
+     },
+     {
+      "origin": "الغردقة ش النصر",
+      "file": "bus-0102-horus-06.json",
+      "rows": 1,
+      "operator": "Horus",
+      "sha256": "71c004772eaedea8cdcfcfbdaab937273e20a27c7ffbba69c1a11069f51f585c"
+     },
+     {
+      "origin": "الغردقه زهران( Hurghada )",
+      "file": "bus-0102-horus-07.json",
+      "rows": 1,
+      "operator": "Horus",
+      "sha256": "e572f38a05d210ded71dea78dd5a3eb5630641a07888c99395a6bfdad80a3d5b"
+     },
+     {
+      "origin": "اسيوط ( الهلالى )",
+      "file": "bus-0102-horus-08.json",
+      "rows": 1,
+      "operator": "Horus",
+      "sha256": "b5b0c55be9c78181f38ca45280482a3f92a9fdf8de51b6bacdfa35c80b99659b"
+     },
+     {
+      "origin": "صقر قريش",
+      "file": "bus-0102-horus-09.json",
+      "rows": 1,
+      "operator": "Horus",
+      "sha256": "e5e2e95d7e80773405a633269ad16249ae9fcb7a4c1f7f66152e4cf4b477eaa6"
+     },
+     {
+      "origin": "سوهاج   (الشهيد )",
+      "file": "bus-0102-horus-10.json",
+      "rows": 1,
+      "operator": "Horus",
+      "sha256": "c72d284f47d7f16b829562e7e325db04a41f162f7017fb6c69730b59d7d0aa91"
+     },
+     {
+      "origin": "سوهاج اخميم ( الخلوة )",
+      "file": "bus-0102-horus-11.json",
+      "rows": 1,
+      "operator": "Horus",
+      "sha256": "4505282d7dba339c1e28fa624368db8025973f36bdc6c842f192ee9fff6339fe"
+     },
+     {
+      "origin": "سوهاج اخميم ( الري )",
+      "file": "bus-0102-horus-12.json",
+      "rows": 1,
+      "operator": "Horus",
+      "sha256": "7df205c4812b6fe9469688708305c02d5d47441fb88d1aaf72ebb4724fb215e5"
+     }
+    ]
    }
   },
-  "note": "one bus set per travel date (2026-12-31, 2027-01-01), each carrying its own origins and files; a row never appears under a date it was not read for. The scalar pair names the opening day: today if held, otherwise the newest held day. A same-day read before 10:00 is partial (measured on 2026-12-16: a 07:15 read returned no trips, a 09:43 re-read of the same 75 origin-destination pairs returned trips on 38 of them)."
+  "note": "one bus set per travel date (2026-12-31, 2027-01-01, 2027-01-02), each carrying its own origins and files; a row never appears under a date it was not read for. The scalar pair names the opening day: today if held, otherwise the newest held day. A same-day read before 10:00 is partial (measured on 2026-12-16: a 07:15 read returned no trips, a 09:43 re-read of the same 75 origin-destination pairs returned trips on 38 of them)."
  }
 }
