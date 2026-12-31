@@ -28,7 +28,7 @@ function Link({ state, desk, readOnly, set }) {
   const copy = async () => { try { await navigator.clipboard.writeText(state.redirect); setCopied(true) } catch { setCopied(false) } }
   return (
     <Panel title="ربط إيميل التطبيق" wide more={state.linked ? <span className="tmt-soft">مربوط {ago(state.linked)}</span> : null}>
-      <p className="tmt-soft">الإيميلات بتطلع من <bdi dir="ltr">{state.address}</bdi> ببلاش عن طريق Gmail. أي حساب تاني بيترفض، عشان مفيش إيميل شخصي يتربط بالغلط.</p>
+      <p className="tmt-soft">الإيميلات بتطلع من <bdi dir="ltr">{state.address}</bdi> ببلاش عن طريق Gmail. أي حساب تاني بيترفض، عشان إيميلك الشخصي ما يتربطش بالغلط.</p>
       {!state.linked && (
         <details className="tmt-words" open={!state.client}>
           <summary><b>الخطوات في Google Cloud</b></summary>

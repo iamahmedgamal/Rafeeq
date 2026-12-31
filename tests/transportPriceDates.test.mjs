@@ -82,7 +82,9 @@ test('the read range matches the read dates actually in each set\'s own chunks',
     ...idx.buses.dates.map(d => ['bus', idx.buses.sets[d].origins, priceDatesFor(idx, 'bus', d)])
   ]
   for (const [mode, origins, dates] of sets) {
-    const rows = load(mode, origins)
+    // A Horus row carries the marketplace's own moment, which can be days older than our read and is shown on the row
+    // itself; the set's range is about when this app read its sources, so those rows are not part of it (31 Dec 2026).
+    const rows = load(mode, origins).filter(r => r.operator !== 'Horus')
     const read = [...new Set(rows.map(r => String(r.priceFetchedAt)))].sort()
     const rr = readRange(dates)
     // A read stamped on or after the day it is for was not recorded: the stored value is the travel date standing in

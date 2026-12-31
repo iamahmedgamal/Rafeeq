@@ -138,6 +138,7 @@ jobs:
           let late = false;
           let startOpenDay = false;
           let pick = "";
+          let pickRead = "core";
 
           if (!idx) {
             reasons.push("the published index could not be read; not starting a read blind");
@@ -156,11 +157,13 @@ jobs:
             const acceptedShort = [];
             const topUps = [];
             const settledDays = [];
-            // Nearly whole: at least nine in ten of the origins the baseline names are there.
+            // Nearly whole: at least eight in ten of the origins the baseline names are there. The baseline grows with
+            // the fullest day read (90 to 97 origins on 31 Dec 2026, which put a today of 1,224 rows at 89.7%), so the
+            // line sits well below a good day.
             const baseline = [...new Set(idx?.meta?.busesBaseline?.origins || [])];
             const nearlyWhole = (set) => {
               const have = new Set((Array.isArray(set.origins) ? set.origins : []).map((o) => String(o?.origin ?? o)));
-              return baseline.length > 0 && baseline.filter((o) => have.has(o)).length >= baseline.length * 0.9;
+              return baseline.length > 0 && baseline.filter((o) => have.has(o)).length >= baseline.length * 0.8;
             };
             // From today, not from tomorrow. Until 29 Dec 2026 the queue started at D+1, so the moment Cairo passed
             // midnight the day that had never been published - 2026-12-29 - fell out of it: no read was owed for it
@@ -174,6 +177,16 @@ jobs:
               const keepLast = (why) => { reservedDays.push({ day, why: `${why}; last attempt reserved until ${LAST_ATTEMPT_EARLIEST_Z}:00Z` }); };
               const bus = buses[day] || null;
               const train = trains[day] || null;
+              // The buses are there and only the trains are not. ENR answers for tomorrow alone, so a later day simply
+              // waits for its turn, tomorrow needs the six-minute train read and not two hours of buses, and today can
+              // no longer be read at all (31 Dec 2026: 2 January went out with 1,409 bus rows and was read again).
+              const busesIn = Boolean(bus && rows(bus) > 0 && (bus.complete === true || nearlyWhole(bus)));
+              if (busesIn && !(train && rows(train) > 0)) {
+                if (i === 0) { late = true; settledDays.push({ day, why: "its trains never arrived, and the railway does not answer for today" }); }
+                else if (i === 1) owed.push({ day, why: "its trains are not read yet", read: "trains" });
+                else settledDays.push({ day, why: "its buses are in; its trains are read the day before" });
+                continue;
+              }
               const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
               if (!published) {
                 if (attemptsForDay(day) >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: "never published after the cap" }); continue; }
@@ -227,7 +240,7 @@ jobs:
             // (00:35Z gave 532 rows over 67 origins; the read that started 02:30Z gave 670 over 89).
             if (!owed.length && topUps.length) owed.push(topUps[0]);
             const first = owed[0] || null;
-            if (first && hourZ >= 2.5) { pick = first.day; reasons.push(`${first.day} is owed: ${first.why}`); }
+            if (first && hourZ >= 2.5) { pick = first.day; pickRead = first.read || "core"; reasons.push(`${first.day} is owed: ${first.why}`); }
             if (first && hourZ < 2.5) reasons.push(`${first.day} is owed but it is before 02:30Z`);
             if (!first) reasons.push("every day in the horizon is published and complete");
             if (FORCE && !pick) { pick = addDays(today, 1); reasons.push("forced"); }
@@ -258,6 +271,7 @@ jobs:
           const set = (k, v) => appendFileSync(out, `${k}=${v}\n`);
           set("daily", pick ? "true" : "false");
           set("day", pick);
+          set("read", pickRead);
           set("openday", startOpenDay ? "true" : "false");
           set("late", late ? "true" : "false");
           set("today", today);
@@ -312,7 +326,7 @@ jobs:
         if: steps.decide.outputs.daily == 'true' && steps.busy.outputs.daily == '0'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run transport-daily.yml --repo "$GITHUB_REPOSITORY" --ref main -f date='${{ steps.decide.outputs.day }}'
+        run: gh workflow run transport-daily.yml --repo "$GITHUB_REPOSITORY" --ref main -f date='${{ steps.decide.outputs.day }}' -f read='${{ steps.decide.outputs.read || 'core' }}'
 
       - name: Start the open-day rewrite
         if: steps.decide.outputs.openday == 'true' && steps.busy.outputs.openday == '0'

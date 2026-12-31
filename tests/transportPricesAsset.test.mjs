@@ -20,8 +20,10 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
   // and one train day, so two days is the shape that ships: 142,657 bytes raw and 31,627 gzipped, measured on this
   // date. The limit is set above that shape, and the day count is asserted below so the file cannot grow a third day
   // without someone noticing.
-  assert.ok(statSync('src/data/transportPrices.index.json').size < 165000)
-  assert.ok(gzipSync(readFileSync('src/data/transportPrices.index.json'), { level: 9 }).length < 36000, 'the bundled index is too big to ship')
+  // 31 Dec 2026: the nightly sync keeps three bus days, and for the first time all three were whole (1,224, 1,389 and
+  // 1,409 rows): 206,119 bytes raw and 44,356 gzipped. The day count below is still what stops a fourth day.
+  assert.ok(statSync('src/data/transportPrices.index.json').size < 235000)
+  assert.ok(gzipSync(readFileSync('src/data/transportPrices.index.json'), { level: 9 }).length < 50000, 'the bundled index is too big to ship')
   // 30 Dec 2026: transport-daily syncs the bundle with --keep-buses 3, so three is the shape that ships.
   assert.ok(busSets.length <= 3, `the bundle carries ${busSets.length} bus days; the nightly sync keeps three`)
   // 23 Dec 2026: the bundle used to carry one train day, chosen as "today", so on the 23rd it shipped the 23rd while the
