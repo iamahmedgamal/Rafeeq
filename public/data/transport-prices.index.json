@@ -1,8 +1,8 @@
 {
  "meta": {
-  "dateScope": "This file holds one bus set per travel date (2026-12-27, 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02) and one train set per travel date (2026-12-27, 2026-12-28, 2026-12-30, 2026-12-31, 2027-01-01). A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. The picker selects the day and the default is today when the index holds today.",
+  "dateScope": "This file holds one bus set per travel date (2026-12-27, 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02) and one train set per travel date (2026-12-27, 2026-12-28, 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02). A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. The picker selects the day and the default is today when the index holds today.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
-  "trainsNote": "قطارات: 2026-12-27, 2026-12-28, 2026-12-30, 2026-12-31, 2027-01-01. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيشير لليوم اللي القسم بيفتح عليه (2027-01-01): النهاردة لو محمول، وإلا أحدث يوم محمول.",
+  "trainsNote": "قطارات: 2026-12-27, 2026-12-28, 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيشير لليوم اللي القسم بيفتح عليه (2027-01-01): النهاردة لو محمول، وإلا أحدث يوم محمول.",
   "superjetNote": "Super Jet: صف واحد لكل زوج محطات × درجة، من محرّك الحجز بتاع المشغّل نفسه (superjet-eg.com/api/booking/search-trips، من غير مفتاح). الانطلاقات محفوظة في departureCount، والدرجات زي ما المصدر بيسميها، وVIP مش مستبعد لأن المصدر بينشر سعره. مفيش أسماء محطات إنجليزي عند المصدر، فالصفوف فيها originAr/destinationAr/stopsAr بس ومفيش اسم مخترع. الأعداد في المجموعة نفسها، مش في السطر ده.",
   "noCoordinates": true,
   "noGovernorate": true,
@@ -5380,10 +5380,298 @@
        "sha256": "61706d2632b5343fe74e471f1df9dcebd51a8336f06ea9d08dace4fb52e15d11"
       }
      ]
+    },
+    "2027-01-02": {
+     "travelDate": "2027-01-02",
+     "fetchedAt": "2027-01-01",
+     "fetchedAtIso": "2027-01-01T07:52:30+00:00",
+     "fetchedFrom": "2027-01-01",
+     "fetchedTo": "2027-01-01",
+     "readStartedAt": "2027-01-01T07:47:32+00:00",
+     "readFinishedAt": "2027-01-01T07:52:30+00:00",
+     "assembledAt": "",
+     "complete": true,
+     "rows": 19847,
+     "total": 19847,
+     "files": [
+      {
+       "name": "train-0102-01.json",
+       "originAr": "ابوتشت",
+       "origin": "ABU TISHT",
+       "rows": 432,
+       "sha256": "327a3e85b4baeae240fde350d06fdf01b3981a631272b2db2d947e3f34fc9762"
+      },
+      {
+       "name": "train-0102-02.json",
+       "originAr": "ادفو",
+       "origin": "IDFU",
+       "rows": 580,
+       "sha256": "714b3bfa44ba06052cd700445d308e9eb21a2fc2081572c9c57c24a798d030aa"
+      },
+      {
+       "name": "train-0102-03.json",
+       "originAr": "اسنا",
+       "origin": "ISNA",
+       "rows": 535,
+       "sha256": "fc6998b03d55f9afabb30c26d387c3c4803077870ef8baeaf3a7b6029708c5aa"
+      },
+      {
+       "name": "train-0102-04.json",
+       "originAr": "اسوان",
+       "origin": "ASWAN",
+       "rows": 596,
+       "sha256": "132e873c75fd004c4dcde64774964175e1b9bd23d96fb1b83b832aa9cc751794"
+      },
+      {
+       "name": "train-0102-05.json",
+       "originAr": "اسيوط",
+       "origin": "ASYUT",
+       "rows": 892,
+       "sha256": "92c4a1e7638821cc1f825f6133adb165d0c9a7c3107aca3d08f0722fc6669afa"
+      },
+      {
+       "name": "train-0102-06.json",
+       "originAr": "الاسكندريه",
+       "origin": "ALEXANDRIA",
+       "rows": 566,
+       "sha256": "8ac1d3ed97f3b0b34a14184a406b722bba66befaf25a99733b7a6a7f9e81f0f4"
+      },
+      {
+       "name": "train-0102-07.json",
+       "originAr": "الاقصر",
+       "origin": "LUXOR",
+       "rows": 735,
+       "sha256": "03b3f4771d00a4eaf095a8f33d58dc6080f09dd2cc327e5d60b65df314b20700"
+      },
+      {
+       "name": "train-0102-08.json",
+       "originAr": "البلينا",
+       "origin": "EL-BALYANA",
+       "rows": 430,
+       "sha256": "3ea4b42aff80fe6502d2d4a946593022232620f43150a360eeccb4af64088fe6"
+      },
+      {
+       "name": "train-0102-09.json",
+       "originAr": "الجيزه",
+       "origin": "EL-GIZA",
+       "rows": 917,
+       "sha256": "c6fd8647a9973e82312ea4fc2b8e1776c27c62b3c8c6b034428dbb0a6b5b3d45"
+      },
+      {
+       "name": "train-0102-10.json",
+       "originAr": "الزقازيق",
+       "origin": "EL-ZQAZYQ",
+       "rows": 74,
+       "sha256": "1f837388e030cd60d136c234c2cc9172fc82376ca33dc1612594a8c8117793ad"
+      },
+      {
+       "name": "train-0102-11.json",
+       "originAr": "القاهره",
+       "origin": "CAIRO",
+       "rows": 1240,
+       "sha256": "c36ef298edf2b04c890fe68ce240fdf659c1b169e5705c883d8cfc48d2c2a63f"
+      },
+      {
+       "name": "train-0102-12.json",
+       "originAr": "المراغه",
+       "origin": "EL-MARAGHA",
+       "rows": 398,
+       "sha256": "c9285b6f590303b35468a28913128d8138b533c0fadade31ec2273f8cc0f1bd0"
+      },
+      {
+       "name": "train-0102-13.json",
+       "originAr": "المنصوره",
+       "origin": "EL-MNSOURA",
+       "rows": 63,
+       "sha256": "504f760d9ff65d1449042bdda0f7dac32cccf117544c7b35de3d3a3dca5aa31f"
+      },
+      {
+       "name": "train-0102-14.json",
+       "originAr": "المنيا",
+       "origin": "EL-MINIA",
+       "rows": 847,
+       "sha256": "9aa1ddbf75fd750dc6751dfde553623b20a6b78edccbfb0d17d7a0351cdb2153"
+      },
+      {
+       "name": "train-0102-15.json",
+       "originAr": "ايتاي البارود",
+       "origin": "ITAI EL-BARUD",
+       "rows": 245,
+       "sha256": "bcdfb1f446f6b6e76a815ab35c4ee659d6c54007f1af2536f49b95b6314a2bc5"
+      },
+      {
+       "name": "train-0102-16.json",
+       "originAr": "بركه السبع",
+       "origin": "BIRKAT EL-SABA",
+       "rows": 261,
+       "sha256": "0d4e659b53904369b16dd0a76f612ab9f7a072e0d4600c67106f9de89b8620aa"
+      },
+      {
+       "name": "train-0102-17.json",
+       "originAr": "بنها",
+       "origin": "BANHA",
+       "rows": 432,
+       "sha256": "9ce3d05a16b947752d22c401c64882397b716f9dacb4727b2965bd6157b32c79"
+      },
+      {
+       "name": "train-0102-18.json",
+       "originAr": "بني سويف",
+       "origin": "BENI SUEF",
+       "rows": 746,
+       "sha256": "516c88d7de7d4474f1cb27c08f17fda9a594be69c6dd58205835bc3f8efb2d10"
+      },
+      {
+       "name": "train-0102-19.json",
+       "originAr": "بني مزار",
+       "origin": "BANI MAZAR",
+       "rows": 268,
+       "sha256": "fc9afec900869920c01ba8145c411125540103963a1a2b2fedcb37b47f02227a"
+      },
+      {
+       "name": "train-0102-20.json",
+       "originAr": "بورسعيد",
+       "origin": "PORT SAID",
+       "rows": 54,
+       "sha256": "1ba506062210a8b73b19317855458e5636c08b7cad0cf4e4e76102a9ef5f44c3"
+      },
+      {
+       "name": "train-0102-21.json",
+       "originAr": "جرجا",
+       "origin": "GIRGA",
+       "rows": 605,
+       "sha256": "da6da11a0655d21f7abf6aa69d0b145414f9a455a40012e702ca6ec4bacaa461"
+      },
+      {
+       "name": "train-0102-22.json",
+       "originAr": "دراو",
+       "origin": "DARAW",
+       "rows": 391,
+       "sha256": "fe85cd59e39a69c0337fecb7320f9c0ae3aa1c42054b0026f99eb48d7d895714"
+      },
+      {
+       "name": "train-0102-23.json",
+       "originAr": "دمنهور",
+       "origin": "DAMNHOUR",
+       "rows": 401,
+       "sha256": "6b548998052de72303cea0ab1862842905549b6bf927f9490bf3d12e42ba6b7e"
+      },
+      {
+       "name": "train-0102-24.json",
+       "originAr": "دمياط",
+       "origin": "DAMIETTA",
+       "rows": 35,
+       "sha256": "16dc0b7c523796b0ec675ce994929457761d5260948f80294f571cba83b8c747"
+      },
+      {
+       "name": "train-0102-25.json",
+       "originAr": "سوهاج",
+       "origin": "SOHAG",
+       "rows": 838,
+       "sha256": "7721ce980e95992dcd0f15eb98b584bf6192af7cbcffc0afe6a5e952bf86c18e"
+      },
+      {
+       "name": "train-0102-26.json",
+       "originAr": "سيدي جابر",
+       "origin": "SIDI GABER",
+       "rows": 562,
+       "sha256": "556d958d3106695534bc5aae32f390fe64dfc064e983d16ea6719f4a976d34ec"
+      },
+      {
+       "name": "train-0102-27.json",
+       "originAr": "صعيد مصر",
+       "origin": "UPPER EGYPT",
+       "rows": 889,
+       "sha256": "ac0d540a0513f0322f15088adf387c7bfcbfbfa230d921e8ab87ad0269972ef9"
+      },
+      {
+       "name": "train-0102-28.json",
+       "originAr": "طما",
+       "origin": "TEMA",
+       "rows": 598,
+       "sha256": "741ef7e1ffebbcdfea4e4675c70a795a22fb672e88626b1cafca12047dc24f67"
+      },
+      {
+       "name": "train-0102-29.json",
+       "originAr": "طنطا",
+       "origin": "TANTA",
+       "rows": 590,
+       "sha256": "0f02f43820efad02c6679e82c6eba2237f505236f34d0b5bdea0ff60a156dbaf"
+      },
+      {
+       "name": "train-0102-30.json",
+       "originAr": "طهطا",
+       "origin": "TAHTA",
+       "rows": 608,
+       "sha256": "072ee04a6a82518d33a3df34270b3bf123bc15a4b62125ddcfedd3cbf4744212"
+      },
+      {
+       "name": "train-0102-31.json",
+       "originAr": "قنا",
+       "origin": "QENA",
+       "rows": 733,
+       "sha256": "8d8d343e1fdcd14f9e329ea930af2142ac275602d8caf4d76943c4515d9da843"
+      },
+      {
+       "name": "train-0102-32.json",
+       "originAr": "قوص",
+       "origin": "QUS",
+       "rows": 457,
+       "sha256": "2901eb9202f5126b277d91b5ccf8f7f4ef453f9ea1533a0dc4b095b9972d1205"
+      },
+      {
+       "name": "train-0102-33.json",
+       "originAr": "قويسنا",
+       "origin": "QUESNA",
+       "rows": 251,
+       "sha256": "2ad802396ca7a1215be8abf327b622adc092a964ba20553ca701d55fb7cc088c"
+      },
+      {
+       "name": "train-0102-34.json",
+       "originAr": "كفر الزيات",
+       "origin": "KAFR EL-ZAIAT",
+       "rows": 241,
+       "sha256": "1a133614789b7fc71d8059aca3d26bb9c9670489c39e5621b8ee303961c2ab29"
+      },
+      {
+       "name": "train-0102-35.json",
+       "originAr": "كلابشه",
+       "origin": "KLABSHA",
+       "rows": 456,
+       "sha256": "57603dd4124d38165e31979dee427ae225fdbc1ba82726606f5b86a6905e46df"
+      },
+      {
+       "name": "train-0102-36.json",
+       "originAr": "كوم امبو",
+       "origin": "KOM OMBO",
+       "rows": 580,
+       "sha256": "17daf9f484131fba194b4a622004fb3f56b48068074f43a36a4192ebbaf02b73"
+      },
+      {
+       "name": "train-0102-37.json",
+       "originAr": "ملوي",
+       "origin": "MALLAWI",
+       "rows": 481,
+       "sha256": "4d14e8fdc64ecc2d3c341562dcd58c88aa79ba36fb1a4c65ea62d668a80b0d51"
+      },
+      {
+       "name": "train-0102-38.json",
+       "originAr": "منيه القمح",
+       "origin": "MNYH ALQMH",
+       "rows": 62,
+       "sha256": "6337f866492706a7003e259550dbfb2e96c7a632b8efb2220fb7c59bc62d691c"
+      },
+      {
+       "name": "train-0102-39.json",
+       "originAr": "نجع حمادي",
+       "origin": "NAG HAMMADI",
+       "rows": 758,
+       "sha256": "a3f5078df5a3e1dad5e8b4a2c746fa362a4a45b60a3699d8bc282f209d2f272d"
+      }
+     ]
     }
    }
   },
-  "dateNote": "مجموعة أتوبيسات لكل يوم سفر (2026-12-27, 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02) ومجموعة قطارات لكل يوم سفر (2026-12-27, 2026-12-28, 2026-12-30, 2026-12-31, 2027-01-01). أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.",
+  "dateNote": "مجموعة أتوبيسات لكل يوم سفر (2026-12-27, 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02) ومجموعة قطارات لكل يوم سفر (2026-12-27, 2026-12-28, 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02). أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.",
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
   "travelDateBuses": "2027-01-01",
   "fetchedAtBuses": "2026-12-31",
@@ -5470,7 +5758,7 @@
     }
    }
   },
-  "readFinishedAt": "2026-12-31T12:37:40.215Z",
+  "readFinishedAt": "2027-01-01T07:52:30.000Z",
   "busesNetwork": {
    "operators": {
     "Go Bus": 57,
@@ -5693,6 +5981,11 @@
     "state": "merged",
     "at": "2026-12-31T03:58:45.026Z",
     "rows": 19525
+   },
+   "2027-01-02": {
+    "state": "merged",
+    "at": "2027-01-01T07:52:33.150Z",
+    "rows": 19847
    }
   },
   "readAttempts": {
@@ -5830,23 +6123,23 @@
     }
    },
    "2027-01-02": {
-    "attempts": 1,
-    "lastAt": "2026-12-31T12:37:40.995Z",
+    "attempts": 2,
+    "lastAt": "2027-01-01T07:52:36.568Z",
     "baselineSize": 110,
     "missing": [],
     "missingCount": 0,
     "presentInBaseline": 110,
     "presentCount": 97,
-    "complete": false,
+    "complete": true,
     "rows": 1409,
     "trains": {
-     "state": "missing",
-     "at": "2026-12-31T12:37:40.996Z"
+     "state": "merged",
+     "at": "2027-01-01T07:52:36.569Z"
     }
    }
   },
   "dataThrough": "2027-01-02",
-  "todayCairo": "2026-12-31",
+  "todayCairo": "2027-01-01",
   "guard": {
    "ok": false,
    "failedAt": "2026-12-31T23:44:45.717Z",
@@ -5864,7 +6157,7 @@
   }
  },
  "trains": {
-  "total": 96451,
+  "total": 116298,
   "origins": [
    {
     "origin": "ابوتشت",
@@ -6101,13 +6394,14 @@
     "sha256": "61706d2632b5343fe74e471f1df9dcebd51a8336f06ea9d08dace4fb52e15d11"
    }
   ],
-  "note": "قطارات: 2026-12-27, 2026-12-28, 2026-12-30, 2026-12-31, 2027-01-01 — 96451 صفًّا في الملف. أحدث يوم 2027-01-01: 19525 صفًّا على 39 نقطة قيام، قراءة 2026-12-31.",
+  "note": "قطارات: 2026-12-27, 2026-12-28, 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02 — 116298 صفًّا في الملف. أحدث يوم 2027-01-02: 19847 صفًّا على 39 نقطة قيام، قراءة 2027-01-01.",
   "dates": [
    "2026-12-27",
    "2026-12-28",
    "2026-12-30",
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ],
   "sets": {
    "2026-12-27": {
@@ -7547,6 +7841,294 @@
       "origin": "NAG HAMMADI",
       "rows": 758,
       "sha256": "61706d2632b5343fe74e471f1df9dcebd51a8336f06ea9d08dace4fb52e15d11"
+     }
+    ]
+   },
+   "2027-01-02": {
+    "travelDate": "2027-01-02",
+    "fetchedAt": "2027-01-01",
+    "fetchedAtIso": "2027-01-01T07:52:30+00:00",
+    "fetchedFrom": "2027-01-01",
+    "fetchedTo": "2027-01-01",
+    "readStartedAt": "2027-01-01T07:47:32+00:00",
+    "readFinishedAt": "2027-01-01T07:52:30+00:00",
+    "assembledAt": "",
+    "complete": true,
+    "rows": 19847,
+    "total": 19847,
+    "files": [
+     {
+      "name": "train-0102-01.json",
+      "originAr": "ابوتشت",
+      "origin": "ABU TISHT",
+      "rows": 432,
+      "sha256": "327a3e85b4baeae240fde350d06fdf01b3981a631272b2db2d947e3f34fc9762"
+     },
+     {
+      "name": "train-0102-02.json",
+      "originAr": "ادفو",
+      "origin": "IDFU",
+      "rows": 580,
+      "sha256": "714b3bfa44ba06052cd700445d308e9eb21a2fc2081572c9c57c24a798d030aa"
+     },
+     {
+      "name": "train-0102-03.json",
+      "originAr": "اسنا",
+      "origin": "ISNA",
+      "rows": 535,
+      "sha256": "fc6998b03d55f9afabb30c26d387c3c4803077870ef8baeaf3a7b6029708c5aa"
+     },
+     {
+      "name": "train-0102-04.json",
+      "originAr": "اسوان",
+      "origin": "ASWAN",
+      "rows": 596,
+      "sha256": "132e873c75fd004c4dcde64774964175e1b9bd23d96fb1b83b832aa9cc751794"
+     },
+     {
+      "name": "train-0102-05.json",
+      "originAr": "اسيوط",
+      "origin": "ASYUT",
+      "rows": 892,
+      "sha256": "92c4a1e7638821cc1f825f6133adb165d0c9a7c3107aca3d08f0722fc6669afa"
+     },
+     {
+      "name": "train-0102-06.json",
+      "originAr": "الاسكندريه",
+      "origin": "ALEXANDRIA",
+      "rows": 566,
+      "sha256": "8ac1d3ed97f3b0b34a14184a406b722bba66befaf25a99733b7a6a7f9e81f0f4"
+     },
+     {
+      "name": "train-0102-07.json",
+      "originAr": "الاقصر",
+      "origin": "LUXOR",
+      "rows": 735,
+      "sha256": "03b3f4771d00a4eaf095a8f33d58dc6080f09dd2cc327e5d60b65df314b20700"
+     },
+     {
+      "name": "train-0102-08.json",
+      "originAr": "البلينا",
+      "origin": "EL-BALYANA",
+      "rows": 430,
+      "sha256": "3ea4b42aff80fe6502d2d4a946593022232620f43150a360eeccb4af64088fe6"
+     },
+     {
+      "name": "train-0102-09.json",
+      "originAr": "الجيزه",
+      "origin": "EL-GIZA",
+      "rows": 917,
+      "sha256": "c6fd8647a9973e82312ea4fc2b8e1776c27c62b3c8c6b034428dbb0a6b5b3d45"
+     },
+     {
+      "name": "train-0102-10.json",
+      "originAr": "الزقازيق",
+      "origin": "EL-ZQAZYQ",
+      "rows": 74,
+      "sha256": "1f837388e030cd60d136c234c2cc9172fc82376ca33dc1612594a8c8117793ad"
+     },
+     {
+      "name": "train-0102-11.json",
+      "originAr": "القاهره",
+      "origin": "CAIRO",
+      "rows": 1240,
+      "sha256": "c36ef298edf2b04c890fe68ce240fdf659c1b169e5705c883d8cfc48d2c2a63f"
+     },
+     {
+      "name": "train-0102-12.json",
+      "originAr": "المراغه",
+      "origin": "EL-MARAGHA",
+      "rows": 398,
+      "sha256": "c9285b6f590303b35468a28913128d8138b533c0fadade31ec2273f8cc0f1bd0"
+     },
+     {
+      "name": "train-0102-13.json",
+      "originAr": "المنصوره",
+      "origin": "EL-MNSOURA",
+      "rows": 63,
+      "sha256": "504f760d9ff65d1449042bdda0f7dac32cccf117544c7b35de3d3a3dca5aa31f"
+     },
+     {
+      "name": "train-0102-14.json",
+      "originAr": "المنيا",
+      "origin": "EL-MINIA",
+      "rows": 847,
+      "sha256": "9aa1ddbf75fd750dc6751dfde553623b20a6b78edccbfb0d17d7a0351cdb2153"
+     },
+     {
+      "name": "train-0102-15.json",
+      "originAr": "ايتاي البارود",
+      "origin": "ITAI EL-BARUD",
+      "rows": 245,
+      "sha256": "bcdfb1f446f6b6e76a815ab35c4ee659d6c54007f1af2536f49b95b6314a2bc5"
+     },
+     {
+      "name": "train-0102-16.json",
+      "originAr": "بركه السبع",
+      "origin": "BIRKAT EL-SABA",
+      "rows": 261,
+      "sha256": "0d4e659b53904369b16dd0a76f612ab9f7a072e0d4600c67106f9de89b8620aa"
+     },
+     {
+      "name": "train-0102-17.json",
+      "originAr": "بنها",
+      "origin": "BANHA",
+      "rows": 432,
+      "sha256": "9ce3d05a16b947752d22c401c64882397b716f9dacb4727b2965bd6157b32c79"
+     },
+     {
+      "name": "train-0102-18.json",
+      "originAr": "بني سويف",
+      "origin": "BENI SUEF",
+      "rows": 746,
+      "sha256": "516c88d7de7d4474f1cb27c08f17fda9a594be69c6dd58205835bc3f8efb2d10"
+     },
+     {
+      "name": "train-0102-19.json",
+      "originAr": "بني مزار",
+      "origin": "BANI MAZAR",
+      "rows": 268,
+      "sha256": "fc9afec900869920c01ba8145c411125540103963a1a2b2fedcb37b47f02227a"
+     },
+     {
+      "name": "train-0102-20.json",
+      "originAr": "بورسعيد",
+      "origin": "PORT SAID",
+      "rows": 54,
+      "sha256": "1ba506062210a8b73b19317855458e5636c08b7cad0cf4e4e76102a9ef5f44c3"
+     },
+     {
+      "name": "train-0102-21.json",
+      "originAr": "جرجا",
+      "origin": "GIRGA",
+      "rows": 605,
+      "sha256": "da6da11a0655d21f7abf6aa69d0b145414f9a455a40012e702ca6ec4bacaa461"
+     },
+     {
+      "name": "train-0102-22.json",
+      "originAr": "دراو",
+      "origin": "DARAW",
+      "rows": 391,
+      "sha256": "fe85cd59e39a69c0337fecb7320f9c0ae3aa1c42054b0026f99eb48d7d895714"
+     },
+     {
+      "name": "train-0102-23.json",
+      "originAr": "دمنهور",
+      "origin": "DAMNHOUR",
+      "rows": 401,
+      "sha256": "6b548998052de72303cea0ab1862842905549b6bf927f9490bf3d12e42ba6b7e"
+     },
+     {
+      "name": "train-0102-24.json",
+      "originAr": "دمياط",
+      "origin": "DAMIETTA",
+      "rows": 35,
+      "sha256": "16dc0b7c523796b0ec675ce994929457761d5260948f80294f571cba83b8c747"
+     },
+     {
+      "name": "train-0102-25.json",
+      "originAr": "سوهاج",
+      "origin": "SOHAG",
+      "rows": 838,
+      "sha256": "7721ce980e95992dcd0f15eb98b584bf6192af7cbcffc0afe6a5e952bf86c18e"
+     },
+     {
+      "name": "train-0102-26.json",
+      "originAr": "سيدي جابر",
+      "origin": "SIDI GABER",
+      "rows": 562,
+      "sha256": "556d958d3106695534bc5aae32f390fe64dfc064e983d16ea6719f4a976d34ec"
+     },
+     {
+      "name": "train-0102-27.json",
+      "originAr": "صعيد مصر",
+      "origin": "UPPER EGYPT",
+      "rows": 889,
+      "sha256": "ac0d540a0513f0322f15088adf387c7bfcbfbfa230d921e8ab87ad0269972ef9"
+     },
+     {
+      "name": "train-0102-28.json",
+      "originAr": "طما",
+      "origin": "TEMA",
+      "rows": 598,
+      "sha256": "741ef7e1ffebbcdfea4e4675c70a795a22fb672e88626b1cafca12047dc24f67"
+     },
+     {
+      "name": "train-0102-29.json",
+      "originAr": "طنطا",
+      "origin": "TANTA",
+      "rows": 590,
+      "sha256": "0f02f43820efad02c6679e82c6eba2237f505236f34d0b5bdea0ff60a156dbaf"
+     },
+     {
+      "name": "train-0102-30.json",
+      "originAr": "طهطا",
+      "origin": "TAHTA",
+      "rows": 608,
+      "sha256": "072ee04a6a82518d33a3df34270b3bf123bc15a4b62125ddcfedd3cbf4744212"
+     },
+     {
+      "name": "train-0102-31.json",
+      "originAr": "قنا",
+      "origin": "QENA",
+      "rows": 733,
+      "sha256": "8d8d343e1fdcd14f9e329ea930af2142ac275602d8caf4d76943c4515d9da843"
+     },
+     {
+      "name": "train-0102-32.json",
+      "originAr": "قوص",
+      "origin": "QUS",
+      "rows": 457,
+      "sha256": "2901eb9202f5126b277d91b5ccf8f7f4ef453f9ea1533a0dc4b095b9972d1205"
+     },
+     {
+      "name": "train-0102-33.json",
+      "originAr": "قويسنا",
+      "origin": "QUESNA",
+      "rows": 251,
+      "sha256": "2ad802396ca7a1215be8abf327b622adc092a964ba20553ca701d55fb7cc088c"
+     },
+     {
+      "name": "train-0102-34.json",
+      "originAr": "كفر الزيات",
+      "origin": "KAFR EL-ZAIAT",
+      "rows": 241,
+      "sha256": "1a133614789b7fc71d8059aca3d26bb9c9670489c39e5621b8ee303961c2ab29"
+     },
+     {
+      "name": "train-0102-35.json",
+      "originAr": "كلابشه",
+      "origin": "KLABSHA",
+      "rows": 456,
+      "sha256": "57603dd4124d38165e31979dee427ae225fdbc1ba82726606f5b86a6905e46df"
+     },
+     {
+      "name": "train-0102-36.json",
+      "originAr": "كوم امبو",
+      "origin": "KOM OMBO",
+      "rows": 580,
+      "sha256": "17daf9f484131fba194b4a622004fb3f56b48068074f43a36a4192ebbaf02b73"
+     },
+     {
+      "name": "train-0102-37.json",
+      "originAr": "ملوي",
+      "origin": "MALLAWI",
+      "rows": 481,
+      "sha256": "4d14e8fdc64ecc2d3c341562dcd58c88aa79ba36fb1a4c65ea62d668a80b0d51"
+     },
+     {
+      "name": "train-0102-38.json",
+      "originAr": "منيه القمح",
+      "origin": "MNYH ALQMH",
+      "rows": 62,
+      "sha256": "6337f866492706a7003e259550dbfb2e96c7a632b8efb2220fb7c59bc62d691c"
+     },
+     {
+      "name": "train-0102-39.json",
+      "originAr": "نجع حمادي",
+      "origin": "NAG HAMMADI",
+      "rows": 758,
+      "sha256": "a3f5078df5a3e1dad5e8b4a2c746fa362a4a45b60a3699d8bc282f209d2f272d"
      }
     ]
    }
