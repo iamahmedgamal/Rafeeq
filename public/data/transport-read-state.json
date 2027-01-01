@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2027-01-01T15:08:16.460Z",
+ "updatedAt": "2027-01-01T23:53:01.880Z",
  "days": {
   "2026-12-29": {
    "attempts": 1,
@@ -70,7 +70,12 @@
  "dataThrough": "2026-12-28",
  "todayCairo": "2026-12-29",
  "guard": {
-  "ok": true,
-  "checkedAt": "2027-01-01T15:08:16.460Z"
+  "ok": false,
+  "failedAt": "2027-01-01T23:53:01.880Z",
+  "gaps": [
+   "buses 2027-01-03: no set for this day",
+   "trains 2027-01-03: no set for this day",
+   "2 gap(s): the site is not serving 2027-01-03. Nothing was repaired here - run the read and say so."
+  ]
  }
 }
