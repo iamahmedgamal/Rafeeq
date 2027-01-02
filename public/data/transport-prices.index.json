@@ -6142,7 +6142,7 @@
   "todayCairo": "2027-01-01",
   "guard": {
    "ok": false,
-   "failedAt": "2027-01-01T23:53:01.880Z",
+   "failedAt": "2027-01-02T13:53:34.642Z",
    "gaps": [
     "buses 2027-01-03: no set for this day",
     "trains 2027-01-03: no set for this day",

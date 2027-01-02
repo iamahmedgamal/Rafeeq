@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2027-01-01T23:53:01.880Z",
+ "updatedAt": "2027-01-02T13:53:34.642Z",
  "days": {
   "2026-12-29": {
    "attempts": 1,
@@ -71,7 +71,7 @@
  "todayCairo": "2026-12-29",
  "guard": {
   "ok": false,
-  "failedAt": "2027-01-01T23:53:01.880Z",
+  "failedAt": "2027-01-02T13:53:34.642Z",
   "gaps": [
    "buses 2027-01-03: no set for this day",
    "trains 2027-01-03: no set for this day",
