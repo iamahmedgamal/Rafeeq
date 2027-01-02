@@ -1,0 +1,86 @@
+[
+ {
+  "id": "superjet-own-184-3-5stars-2027-01-03",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "ملوي",
+  "destination": "رمسيس",
+  "originAr": "ملوي",
+  "destinationAr": "رمسيس",
+  "stopsAr": [
+   "ملوي",
+   "رمسيس"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:15",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=3&date=2027-01-03",
+  "startFrom": 250,
+  "departureCount": 9,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-184-6-5stars-2027-01-03",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "ملوي",
+  "destination": "الجيزة",
+  "originAr": "ملوي",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "ملوي",
+   "الجيزة"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:15",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=6&date=2027-01-03",
+  "startFrom": 250,
+  "departureCount": 9,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-184-144-5stars-2027-01-03",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "ملوي",
+  "destination": "نادي السكة",
+  "originAr": "ملوي",
+  "destinationAr": "نادي السكة",
+  "stopsAr": [
+   "ملوي",
+   "نادي السكة"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:15",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=144&date=2027-01-03",
+  "startFrom": 250,
+  "departureCount": 9,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-184-188-5stars-2027-01-03",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "ملوي",
+  "destination": "عدلي منصور",
+  "originAr": "ملوي",
+  "destinationAr": "عدلي منصور",
+  "stopsAr": [
+   "ملوي",
+   "عدلي منصور"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:15",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=184&station_to_id=188&date=2027-01-03",
+  "startFrom": 250,
+  "departureCount": 9,
+  "seatsAvailable": 49
+ }
+]

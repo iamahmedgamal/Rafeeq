@@ -1,0 +1,86 @@
+[
+ {
+  "id": "superjet-own-209-3-5stars-2027-01-03",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "ابو قرقاص",
+  "destination": "رمسيس",
+  "originAr": "ابو قرقاص",
+  "destinationAr": "رمسيس",
+  "stopsAr": [
+   "ابو قرقاص",
+   "رمسيس"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:45",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=209&station_to_id=3&date=2027-01-03",
+  "startFrom": 250,
+  "departureCount": 9,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-209-6-5stars-2027-01-03",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "ابو قرقاص",
+  "destination": "الجيزة",
+  "originAr": "ابو قرقاص",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "ابو قرقاص",
+   "الجيزة"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:45",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=209&station_to_id=6&date=2027-01-03",
+  "startFrom": 250,
+  "departureCount": 9,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-209-144-5stars-2027-01-03",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "ابو قرقاص",
+  "destination": "نادي السكة",
+  "originAr": "ابو قرقاص",
+  "destinationAr": "نادي السكة",
+  "stopsAr": [
+   "ابو قرقاص",
+   "نادي السكة"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:45",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=209&station_to_id=144&date=2027-01-03",
+  "startFrom": 250,
+  "departureCount": 9,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-209-188-5stars-2027-01-03",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "ابو قرقاص",
+  "destination": "عدلي منصور",
+  "originAr": "ابو قرقاص",
+  "destinationAr": "عدلي منصور",
+  "stopsAr": [
+   "ابو قرقاص",
+   "عدلي منصور"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:45",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=209&station_to_id=188&date=2027-01-03",
+  "startFrom": 250,
+  "departureCount": 9,
+  "seatsAvailable": 49
+ }
+]
