@@ -1,0 +1,86 @@
+[
+ {
+  "id": "gobus-98-1-2027-01-03-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "السادس من اكتوبر",
+  "destination": "الغردقة",
+  "originAr": "السادس من اكتوبر",
+  "destinationAr": "الغردقة",
+  "stopsAr": [
+   "السادس من اكتوبر",
+   "الغردقة"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "03:15",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=98&to=1&tripDate=03/01/2027",
+  "startFrom": 600,
+  "departureCount": 1,
+  "seatsAvailable": 28
+ },
+ {
+  "id": "gobus-98-1-2027-01-03-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "السادس من اكتوبر",
+  "destination": "الغردقة",
+  "originAr": "السادس من اكتوبر",
+  "destinationAr": "الغردقة",
+  "stopsAr": [
+   "السادس من اكتوبر",
+   "الغردقة"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "04:30",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=98&to=1&tripDate=03/01/2027",
+  "startFrom": 850,
+  "departureCount": 2,
+  "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-98-51-2027-01-03-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "السادس من اكتوبر",
+  "destination": "محطة جوباص شرم",
+  "originAr": "السادس من اكتوبر",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "السادس من اكتوبر",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "03:00",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=98&to=51&tripDate=03/01/2027",
+  "startFrom": 600,
+  "departureCount": 1,
+  "seatsAvailable": 54
+ },
+ {
+  "id": "gobus-98-51-2027-01-03-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "السادس من اكتوبر",
+  "destination": "محطة جوباص شرم",
+  "originAr": "السادس من اكتوبر",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "السادس من اكتوبر",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "23:50",
+  "priceTravelDate": "2027-01-03",
+  "priceFetchedAt": "2027-01-02",
+  "priceFetchedAtIso": "2027-01-02T16:48:37.726Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=98&to=51&tripDate=03/01/2027",
+  "startFrom": 950,
+  "departureCount": 1,
+  "seatsAvailable": 23
+ }
+]
